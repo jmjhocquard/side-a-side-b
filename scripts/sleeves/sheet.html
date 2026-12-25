@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>SIDE A print sheet</title>
+<style>html,body{margin:0;background:#d9d2c0;overflow:hidden}svg{display:block}</style><body>
+<script src="kit.js"></script><script src="press.js"></script><script src="catalogue.js"></script><script src="releases.js"></script><script src="covers_kept.js"></script><script src="covers_a.js"></script><script src="covers_b.js"></script><script src="covers_c.js"></script><script src="covers_d.js"></script><script src="covers_e.js"></script><script src="covers_f.js"></script><script src="plates.js"></script><script src="house.js"></script><script src="sheet.js"></script><script src="heroes.js"></script>
+<script>
+// ?sheet=a|b|c&x=0&y=0&w=4096&h=4096 one tile at full size; ?map=1 the layout as JSON; ?hero=slug one hero release: front, back, inner sleeve, centre label, spine, stacked
+const q = new URLSearchParams(location.search), n = (k, d) => +(q.get(k) ?? d);
+loadKit('../../assets').then(async () => {
+  if (q.get('map')) { await sheet('a', [0, 0, 0, 0], 1); const e = document.createElement('pre'); e.id = 'map'; e.textContent = JSON.stringify(q.get('map') === 'heroes' ? heroMap() : MAP); document.body.replaceChildren(e); }
+  else if (q.get('hero')) document.body.innerHTML = await hero(q.get('hero'));
+  else { const T = [n('x', 0), n('y', 0), n('w', 4096), n('h', 4096)], s = await sheet(q.get('sheet') || 'a', T); document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${T[2]}" height="${T[3]}" viewBox="${T.join(' ')}">${s}</svg>`; }
+  await Promise.all([...document.querySelectorAll('image')].map(im => { const i = new Image(); i.src = im.getAttribute('href'); return i.decode().catch(() => 0); })); document.title = 'READY';
+}).catch(e => { document.body.innerHTML = '<pre id="map">ERROR ' + e.message + '\n' + e.stack + '</pre>'; document.title = 'ERROR'; });
+</script>

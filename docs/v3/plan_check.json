@@ -1,0 +1,764 @@
+{
+ "doors": {
+  "Street entrance, left leaf": {
+   "kind": "slide",
+   "leaf_m": 0.9,
+   "touches": []
+  },
+  "Street entrance, right leaf": {
+   "kind": "slide",
+   "leaf_m": 0.9,
+   "touches": []
+  },
+  "Washroom": {
+   "kind": "slide",
+   "leaf_m": 0.95,
+   "touches": []
+  },
+  "Accessible WC": {
+   "kind": "slide",
+   "leaf_m": 1.1,
+   "touches": []
+  },
+  "Lobby door to the stair": {
+   "kind": "swing",
+   "leaf_m": 1.09,
+   "touches": []
+  },
+  "Cubicle 1": {
+   "kind": "swing",
+   "leaf_m": 0.75,
+   "touches": []
+  },
+  "Cubicle 2": {
+   "kind": "swing",
+   "leaf_m": 0.75,
+   "touches": []
+  },
+  "Cleaning cupboard": {
+   "kind": "swing",
+   "leaf_m": 0.6,
+   "touches": []
+  },
+  "Sound lobby, leaf 1": {
+   "kind": "swing",
+   "leaf_m": 0.95,
+   "touches": []
+  },
+  "Sound lobby, leaf 2": {
+   "kind": "swing",
+   "leaf_m": 0.45,
+   "touches": []
+  },
+  "Cloak and chair store": {
+   "kind": "swing",
+   "leaf_m": 0.8,
+   "touches": []
+  },
+  "SIDE B second exit": {
+   "kind": "swing",
+   "leaf_m": 1.1,
+   "touches": []
+  },
+  "Court door": {
+   "kind": "swing",
+   "leaf_m": 1.1,
+   "touches": []
+  },
+  "Bar gate": {
+   "kind": "swing",
+   "leaf_m": 0.9,
+   "touches": []
+  },
+  "Drinks store, bar side": {
+   "kind": "slide",
+   "leaf_m": 0.95,
+   "touches": []
+  },
+  "Drinks store, corridor side": {
+   "kind": "swing",
+   "leaf_m": 0.9,
+   "touches": []
+  },
+  "Backstage": {
+   "kind": "swing",
+   "leaf_m": 1.0,
+   "touches": []
+  },
+  "Green room": {
+   "kind": "swing",
+   "leaf_m": 0.85,
+   "touches": []
+  },
+  "Lift, SIDE B, leaf 1": {
+   "kind": "slide",
+   "leaf_m": 0.47,
+   "touches": []
+  },
+  "Lift, SIDE B, leaf 2": {
+   "kind": "slide",
+   "leaf_m": 0.47,
+   "touches": []
+  },
+  "Lift, SIDE A, leaf 1": {
+   "kind": "slide",
+   "leaf_m": 0.47,
+   "touches": []
+  },
+  "Lift, SIDE A, leaf 2": {
+   "kind": "slide",
+   "leaf_m": 0.47,
+   "touches": []
+  },
+  "To lift and rear exit": {
+   "kind": "swing",
+   "leaf_m": 1.2,
+   "touches": []
+  },
+  "Rear entrance": {
+   "kind": "swing",
+   "leaf_m": 1.2,
+   "touches": []
+  },
+  "Stock room, counter side": {
+   "kind": "slide",
+   "leaf_m": 1.01,
+   "touches": []
+  },
+  "Stock room, corridor side": {
+   "kind": "swing",
+   "leaf_m": 1.0,
+   "touches": []
+  },
+  "Staff room": {
+   "kind": "swing",
+   "leaf_m": 0.8,
+   "touches": []
+  },
+  "Staff WC": {
+   "kind": "swing",
+   "leaf_m": 0.7,
+   "touches": []
+  },
+  "Counter gate, left": {
+   "kind": "swing",
+   "leaf_m": 0.8,
+   "touches": []
+  },
+  "Counter gate, right": {
+   "kind": "swing",
+   "leaf_m": 1.04,
+   "touches": []
+  },
+  "Loft stair gate": {
+   "kind": "swing",
+   "leaf_m": 1.42,
+   "touches": []
+  },
+  "Listening room": {
+   "kind": "slide",
+   "leaf_m": 1.15,
+   "touches": []
+  }
+ },
+ "stairs": {
+  "SIDE B, upper flight": {
+   "risers": 10,
+   "riser_mm": 172.5,
+   "going_mm": 280,
+   "width_m": 1.4,
+   "pitch_deg": 31.6,
+   "ok": true
+  },
+  "SIDE B, lower flight": {
+   "risers": 10,
+   "riser_mm": 172.5,
+   "going_mm": 280,
+   "width_m": 1.4,
+   "pitch_deg": 31.6,
+   "ok": true
+  },
+  "Loft, lower flight": {
+   "risers": 9,
+   "riser_mm": 172.2,
+   "going_mm": 280,
+   "width_m": 1.4,
+   "pitch_deg": 31.6,
+   "ok": true
+  },
+  "Loft, upper flight": {
+   "risers": 9,
+   "riser_mm": 172.2,
+   "going_mm": 280,
+   "width_m": 1.4,
+   "pitch_deg": 31.6,
+   "ok": true
+  },
+  "Court, lower flight": {
+   "risers": 10,
+   "riser_mm": 172.5,
+   "going_mm": 260,
+   "width_m": 1.0,
+   "pitch_deg": 33.6,
+   "ok": true
+  },
+  "Court, upper flight": {
+   "risers": 10,
+   "riser_mm": 172.5,
+   "going_mm": 260,
+   "width_m": 1.0,
+   "pitch_deg": 33.6,
+   "ok": true
+  },
+  "least headroom": [
+   2.18,
+   "SIDE B, lower flight",
+   "Step chest bearer",
+   2.59,
+   6.37
+  ]
+ },
+ "routes": {
+  "Street to checkout": {
+   "aim_m": 1.2,
+   "empty": [
+    1.58,
+    "G 3.95,4.30"
+   ],
+   "in use": [
+    1.58,
+    "G 3.95,4.30"
+   ]
+  },
+  "Browsing, middle aisle": {
+   "aim_m": 1.2,
+   "empty": [
+    1.36,
+    "G 4.76,2.65"
+   ],
+   "in use": [
+    1.36,
+    "G 4.76,2.65"
+   ]
+  },
+  "Browsing, right aisle": {
+   "aim_m": 1.2,
+   "empty": [
+    1.62,
+    "G 8.75,3.30"
+   ],
+   "in use": [
+    1.62,
+    "G 8.75,3.30"
+   ]
+  },
+  "Singles": {
+   "aim_m": 1.0,
+   "empty": [
+    1.22,
+    "G 2.78,9.22"
+   ],
+   "in use": [
+    1.22,
+    "G 2.78,9.22"
+   ]
+  },
+  "Listening bar": {
+   "aim_m": 1.0,
+   "empty": [
+    1.36,
+    "G 4.80,2.65"
+   ],
+   "in use": [
+    1.36,
+    "G 4.80,2.65"
+   ]
+  },
+  "Street to listening loft": {
+   "aim_m": 0.95,
+   "empty": [
+    1.0,
+    "L 7.38,2.00"
+   ],
+   "in use": [
+    1.0,
+    "L 7.38,2.00"
+   ]
+  },
+  "Street to SIDE B": {
+   "aim_m": 1.0,
+   "empty": [
+    1.14,
+    "B 2.89,3.59"
+   ],
+   "in use": [
+    1.14,
+    "B 2.89,3.59"
+   ]
+  },
+  "SIDE B to bar": {
+   "aim_m": 1.07,
+   "empty": [
+    1.62,
+    "B 4.73,8.82"
+   ],
+   "in use": [
+    1.56,
+    "B 3.95,10.30"
+   ]
+  },
+  "SIDE B to washroom": {
+   "aim_m": 0.7,
+   "empty": [
+    0.78,
+    "B 0.38,1.90"
+   ],
+   "in use": [
+    0.78,
+    "B 0.38,1.90"
+   ]
+  },
+  "SIDE B to accessible WC": {
+   "aim_m": 0.9,
+   "empty": [
+    1.02,
+    "B 3.75,2.36"
+   ],
+   "in use": [
+    1.02,
+    "B 3.75,2.36"
+   ]
+  },
+  "Second way out of SIDE B": {
+   "aim_m": 0.9,
+   "empty": [
+    1.02,
+    "G 4.70,18.05"
+   ],
+   "in use": [
+    1.02,
+    "G 4.70,18.05"
+   ]
+  },
+  "Shop to lift and rear exit": {
+   "aim_m": 1.1,
+   "empty": [
+    1.24,
+    "G 3.85,13.04"
+   ],
+   "in use": [
+    1.24,
+    "G 3.85,13.04"
+   ]
+  },
+  "Shop into the lift": {
+   "aim_m": 0.85,
+   "empty": [
+    0.92,
+    "G 1.60,15.27"
+   ],
+   "in use": [
+    0.92,
+    "G 1.60,15.27"
+   ]
+  },
+  "Rear lane to SIDE B, step-free": {
+   "aim_m": 0.85,
+   "empty": [
+    0.92,
+    "B 1.60,15.27"
+   ],
+   "in use": [
+    0.92,
+    "B 1.60,15.27"
+   ]
+  },
+  "Lift to SIDE B seats": {
+   "aim_m": 0.85,
+   "empty": [
+    0.92,
+    "B 1.60,15.27"
+   ],
+   "in use": [
+    0.92,
+    "B 1.60,15.27"
+   ]
+  },
+  "Bartender into the bar": {
+   "aim_m": 0.75,
+   "empty": [
+    0.88,
+    "B 1.90,12.36"
+   ],
+   "in use": [
+    0.88,
+    "B 1.90,12.36"
+   ]
+  },
+  "Drinks: lift to bar": {
+   "aim_m": 0.8,
+   "empty": [
+    0.86,
+    "B 1.59,13.48"
+   ],
+   "in use": [
+    0.86,
+    "B 1.59,13.48"
+   ]
+  },
+  "Bottles and waste: bar to lane": {
+   "aim_m": 0.8,
+   "empty": [
+    0.86,
+    "B 1.59,13.48"
+   ],
+   "in use": [
+    0.86,
+    "B 1.59,13.48"
+   ]
+  },
+  "Musicians: lift to stage": {
+   "aim_m": 0.8,
+   "empty": [
+    0.98,
+    "B 5.46,12.95"
+   ],
+   "in use": [
+    0.98,
+    "B 5.46,12.95"
+   ]
+  },
+  "Instruments: lift to the backstage step": {
+   "aim_m": 0.8,
+   "empty": [
+    1.02,
+    "B 4.75,15.12"
+   ],
+   "in use": [
+    1.02,
+    "B 4.75,15.12"
+   ]
+  },
+  "Tables into the store for a concert": {
+   "aim_m": 0.7,
+   "empty": [
+    0.8,
+    "B 0.70,4.40"
+   ],
+   "in use": [
+    0.8,
+    "B 0.70,4.40"
+   ]
+  },
+  "Green room to stage": {
+   "aim_m": 0.7,
+   "empty": [
+    0.88,
+    "B 6.28,15.25"
+   ],
+   "in use": [
+    0.88,
+    "B 6.28,15.25"
+   ]
+  },
+  "Drummer to the stool": {
+   "aim_m": 0.5,
+   "empty": [
+    0.52,
+    "B 7.52,11.62"
+   ],
+   "in use": [
+    0.52,
+    "B 7.52,11.62"
+   ]
+  },
+  "Selector": {
+   "aim_m": 0.8,
+   "empty": [
+    0.98,
+    "B 5.85,1.48"
+   ],
+   "in use": [
+    0.98,
+    "B 5.85,1.48"
+   ]
+  },
+  "Delivery: lane to stock room": {
+   "aim_m": 0.9,
+   "empty": [
+    1.02,
+    "G 4.57,14.90"
+   ],
+   "in use": [
+    1.02,
+    "G 4.57,14.90"
+   ]
+  },
+  "Staff: stock room to counter": {
+   "aim_m": 0.85,
+   "empty": [
+    0.92,
+    "G 9.02,13.00"
+   ],
+   "in use": [
+    0.92,
+    "G 9.02,13.00"
+   ]
+  },
+  "Staff: shop floor to counter": {
+   "aim_m": 0.75,
+   "empty": [
+    0.82,
+    "G 4.65,11.95"
+   ],
+   "in use": [
+    0.82,
+    "G 4.65,11.95"
+   ]
+  }
+ },
+ "reach": {
+  "G, small adult": {
+   "places": 57,
+   "missed": [],
+   "free_floor_m2": 90.5
+  },
+  "G, large adult": {
+   "places": 57,
+   "missed": [],
+   "free_floor_m2": 79.7
+  },
+  "G, wheelchair, 0.80 wide": {
+   "places": 57,
+   "missed": [],
+   "free_floor_m2": 66.3
+  },
+  "B, small adult": {
+   "places": 11,
+   "missed": [],
+   "free_floor_m2": 60.3
+  },
+  "B, large adult": {
+   "places": 11,
+   "missed": [],
+   "free_floor_m2": 48.3
+  },
+  "B, wheelchair, 0.80 wide": {
+   "places": 9,
+   "missed": [],
+   "free_floor_m2": 33.6
+  },
+  "L, small adult": {
+   "places": 4,
+   "missed": [],
+   "free_floor_m2": 27.6
+  },
+  "L, large adult": {
+   "places": 4,
+   "missed": [],
+   "free_floor_m2": 23.2
+  }
+ },
+ "work": {
+  "bar aisle m": 1.29,
+  "left beside an open refrigerator door 0.55 m": 0.74,
+  "left beside the open glass washer 0.50 m": 0.79,
+  "behind the checkout m": 1.52,
+  "bar counter height": 1.06,
+  "bar top depth m": 0.48,
+  "reach from the working edge to the guest's edge m": 0.83,
+  "bar gate m": 0.92,
+  "bar stool pitch": 0.6,
+  "passage behind the checkout return m": 0.82
+ },
+ "sight": {
+  "banquette": {
+   "distance_m": 5.7,
+   "angle_off_stage_axis": 44,
+   "blocked_by": []
+  },
+  "table 1": {
+   "distance_m": 2.6,
+   "angle_off_stage_axis": 18,
+   "blocked_by": [
+    "Chair 1a"
+   ]
+  },
+  "table 2": {
+   "distance_m": 3.2,
+   "angle_off_stage_axis": 34,
+   "blocked_by": [
+    "Chair 2b"
+   ]
+  },
+  "table 3": {
+   "distance_m": 5.1,
+   "angle_off_stage_axis": 9,
+   "blocked_by": []
+  },
+  "table 4": {
+   "distance_m": 5.4,
+   "angle_off_stage_axis": 19,
+   "blocked_by": []
+  },
+  "bar stool 1": {
+   "distance_m": 4.4,
+   "angle_off_stage_axis": 79,
+   "blocked_by": []
+  },
+  "standing, rear": {
+   "distance_m": 6.8,
+   "angle_off_stage_axis": 1,
+   "blocked_by": []
+  },
+  "selector": {
+   "distance_m": 9.6,
+   "angle_off_stage_axis": 0,
+   "blocked_by": []
+  }
+ },
+ "listening": {
+  "between_speakers": 2.6,
+  "to_listener": 2.86,
+  "angle": 54
+ },
+ "sight with a full room, share of the four players seen": {
+  "14 standing": {
+   "seats": 0.99,
+   "worst": [
+    "banquette",
+    0.96
+   ],
+   "standing": 0.76,
+   "engineer": 0.89,
+   "by_place": {
+    "banquette": 0.96,
+    "banquette chair": 1.0,
+    "table 1": 1.0,
+    "table 2": 1.0,
+    "table 3": 1.0,
+    "table 4": 1.0,
+    "bar stool": 1.0
+   }
+  },
+  "and 3 in front of the stage": {
+   "seats": 0.85,
+   "worst": [
+    "table 2",
+    0.67
+   ],
+   "standing": 0.71,
+   "engineer": 0.85,
+   "by_place": {
+    "banquette": 0.9,
+    "banquette chair": 0.84,
+    "table 1": 0.71,
+    "table 2": 0.67,
+    "table 3": 0.83,
+    "table 4": 0.82,
+    "bar stool": 1.0
+   }
+  },
+  "and 3 in the aisle": {
+   "seats": 0.94,
+   "worst": [
+    "banquette chair",
+    0.78
+   ],
+   "standing": 0.75,
+   "engineer": 0.84,
+   "by_place": {
+    "banquette": 0.94,
+    "banquette chair": 0.78,
+    "table 1": 1.0,
+    "table 2": 1.0,
+    "table 3": 0.96,
+    "table 4": 1.0,
+    "bar stool": 1.0
+   }
+  },
+  "rejected first layout": {
+   "seats": 0.55,
+   "worst": [
+    "banquette chair",
+    0.2
+   ],
+   "standing": 0.86,
+   "engineer": 0.8,
+   "by_place": {
+    "banquette": 0.63,
+    "banquette chair": 0.2,
+    "table 1": 0.48,
+    "table 2": 0.52,
+    "table 3": 0.39,
+    "table 4": 0.36,
+    "bar stool": 1.0
+   }
+  }
+ },
+ "edges without guard": {},
+ "members": {
+  "Loft beam, steel H 300 x 150": {
+   "span_m": 6.5,
+   "load_kN_per_m": 12.6,
+   "stress_N_mm2": 138.3,
+   "limit": 156,
+   "sag_mm_with_creep": 19.8,
+   "sag_ratio": "1/328"
+  },
+  "Loft edge beam, glulam 150 x 450": {
+   "span_m": 6.5,
+   "load_kN_per_m": 6.3,
+   "stress_N_mm2": 6.6,
+   "limit": 10,
+   "sag_mm_with_creep": 24.5,
+   "sag_ratio": "1/265"
+  },
+  "Clerestory beam, steel H 400 x 200": {
+   "span_m": 6.5,
+   "load_kN_per_m": 13.3,
+   "stress_N_mm2": 60.0,
+   "limit": 156,
+   "sag_mm_with_creep": 6.4,
+   "sag_ratio": "1/1013"
+  },
+  "Step chest bearer, steel channel 100 x 50": {
+   "span_m": 2.24,
+   "load_kN_per_m": 1.4,
+   "stress_N_mm2": 41.8,
+   "limit": 156,
+   "sag_mm_with_creep": 2.1,
+   "sag_ratio": "1/1061"
+  },
+  "Roof beam, steel H 294 x 200": {
+   "span_m": 6.5,
+   "load_kN_per_m": 11.4,
+   "stress_N_mm2": 79.6,
+   "limit": 156,
+   "sag_mm_with_creep": 11.6,
+   "sag_ratio": "1/558"
+  },
+  "Ridge beam, glulam 150 x 450": {
+   "span_m": 6.5,
+   "load_kN_per_m": 5.2,
+   "stress_N_mm2": 5.4,
+   "limit": 10,
+   "sag_mm_with_creep": 20.2,
+   "sag_ratio": "1/322"
+  },
+  "Loft joists, 100 x 220 at 0.48": {
+   "span_m": 4.4,
+   "load_kN_per_m": 2.0,
+   "stress_N_mm2": 6.0,
+   "limit": 10,
+   "sag_mm_with_creep": 12.6,
+   "sag_ratio": "1/350"
+  }
+ },
+ "capacity": {
+  "seats": 20,
+  "standing_area_m2": 6.6,
+  "standing_at_0_45_m2": 14
+ },
+ "failures": []
+}

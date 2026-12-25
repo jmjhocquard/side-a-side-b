@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIDE A / SIDE B, a record shop with a listening bar below</title>
+<meta name="description" content="A model of a Japanese record shop with a listening loft and a jazz bar in the basement. Turn it, cut it open, walk through every floor by day or night and look at the records.">
+<meta name="theme-color" content="#b9bfb2">
+<meta property="og:title" content="SIDE A / SIDE B"><meta property="og:description" content="A record shop with a listening bar below. Walk through every floor."><meta property="og:type" content="website"><meta property="og:url" content="{{SITEURL}}"><meta property="og:image" content="{{SITEURL}}media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{{SITEURL}}">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/zen-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip the 3D model</a>
+<main>
+<div id="stage" data-state="loading" data-mode="orbit" data-time="day" role="region" aria-label="3D model of the house">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="media/poster_tall.webp" width="1000" height="1800"><img class="still" src="media/poster.webp" alt="The whole house, cut open along the right-hand wall: listening loft, record shop and basement bar" fetchpriority="high" width="1920" height="1200"></picture>
+  <div id="frame"><canvas id="view" tabindex="0" role="application" aria-label="3D model. Outside: arrow keys turn it, plus and minus zoom. Inside: arrow keys walk and turn, Escape goes back out."></canvas></div>
+  <div class="head"><h1 class="vh">SIDE A / SIDE B</h1><svg viewBox="0 0 374 228" aria-hidden="true"><path d="M54.4 22.8L52.5 19.0L49.8 15.6L46.4 12.7L42.4 10.5L38.0 9.1L33.3 8.4L28.6 8.6L24.1 9.6L19.8 11.4L16.0 13.9L12.9 17.0L10.5 20.6L9.0 24.5L8.4 28.6L8.7 32.7L10.0 36.7L12.1 40.4L15.1 43.7L18.7 46.4L22.8 48.4L27.3 49.6L32.0 50.0L36.7 50.4L41.2 51.6L45.3 53.6L48.9 56.3L51.9 59.6L54.0 63.3L55.3 67.3L55.6 71.4L55.0 75.5L53.5 79.4L51.1 83.0L48.0 86.1L44.2 88.6L39.9 90.4L35.4 91.4L30.7 91.6L26.0 90.9L21.6 89.5L17.6 87.3L14.2 84.4L11.5 81.0L9.6 77.2M85.4 100.0L85.4 0.0M115.2 91.6L128.8 91.6L134.7 91.2L140.5 89.9L146.1 87.8L151.3 85.0L156.0 81.4L160.2 77.2L163.8 72.5L166.6 67.3L168.7 61.7L170.0 55.9L170.4 50.0L170.0 44.1L168.7 38.3L166.6 32.7L163.8 27.5L160.2 22.8L156.0 18.6L151.3 15.0L146.1 12.2L140.5 10.1L134.7 8.8L128.8 8.4L115.2 8.4ZM200.2 100.0L200.2 0.0M200.2 91.6L245.8 91.6M200.2 50.0L240.4 50.0M200.2 8.4L245.8 8.4M54.4 150.8L52.5 147.0L49.8 143.6L46.4 140.7L42.4 138.5L38.0 137.1L33.3 136.4L28.6 136.6L24.1 137.6L19.8 139.4L16.0 141.9L12.9 145.0L10.5 148.6L9.0 152.5L8.4 156.6L8.7 160.7L10.0 164.7L12.1 168.4L15.1 171.7L18.7 174.4L22.8 176.4L27.3 177.6L32.0 178.0L36.7 178.4L41.2 179.6L45.3 181.6L48.9 184.3L51.9 187.6L54.0 191.3L55.3 195.3L55.6 199.4L55.0 203.5L53.5 207.4L51.1 211.0L48.0 214.1L44.2 216.6L39.9 218.4L35.4 219.4L30.7 219.6L26.0 218.9L21.6 217.5L17.6 215.3L14.2 212.4L11.5 209.0L9.6 205.2M85.4 228.0L85.4 128.0M115.2 219.6L128.8 219.6L134.7 219.2L140.5 217.9L146.1 215.8L151.3 213.0L156.0 209.4L160.2 205.2L163.8 200.5L166.6 195.3L168.7 189.7L170.0 183.9L170.4 178.0L170.0 172.1L168.7 166.3L166.6 160.7L163.8 155.5L160.2 150.8L156.0 146.6L151.3 143.0L146.1 140.2L140.5 138.1L134.7 136.8L128.8 136.4L115.2 136.4ZM200.2 228.0L200.2 128.0M200.2 219.6L245.8 219.6M200.2 178.0L240.4 178.0M200.2 136.4L245.8 136.4M304.2 219.6L333.4 219.6L336.2 219.4L339.0 218.8L341.7 217.7L344.2 216.3L346.5 214.5L348.5 212.4L350.2 210.0L351.6 207.4L352.6 204.7L353.2 201.8L353.4 198.8L353.2 195.8L352.6 192.9L351.6 190.2L350.2 187.6L348.5 185.2L346.5 183.1L344.2 181.3L341.7 179.9L339.0 178.8L336.2 178.2L333.4 178.0L304.2 178.0ZM304.2 178.0L330.4 178.0L333.2 177.8L336.0 177.2L338.7 176.1L341.2 174.7L343.5 172.9L345.5 170.8L347.2 168.4L348.6 165.8L349.6 163.1L350.2 160.2L350.4 157.2L350.2 154.2L349.6 151.3L348.6 148.6L347.2 146.0L345.5 143.6L343.5 141.5L341.2 139.7L338.7 138.3L336.0 137.2L333.2 136.6L330.4 136.4L304.2 136.4Z" fill="none" stroke="currentColor" stroke-width="16.8" stroke-linejoin="miter"/><path d="M295.8 100.0L313.6 100.0L334.8 28.1L334.8 0.0L325.3 0.0ZM373.8 100.0L356.0 100.0L334.8 28.1L334.8 0.0L344.3 0.0ZM317.6 83.0L352.0 83.0L347.3 67.0L322.3 67.0Z" fill="currentColor"/></svg><p>A record shop on the street, a room for listening above it, a jazz bar below.</p></div>
+  <div id="where" class="panel in" aria-live="polite"><b></b><span></span></div>
+  <figure id="plan" class="in"><canvas aria-hidden="true"></canvas><figcaption></figcaption></figure>
+  <button id="pick" type="button" class="out" hidden></button>
+  <p id="hint" class="panel" role="status" hidden></p>
+  <div id="dock">
+    <div class="panel out" role="group" aria-label="Floors"><button type="button" data-floor="all" aria-pressed="true" disabled>Whole house</button><button type="button" data-floor="loft" aria-pressed="false" disabled>Loft</button><button type="button" data-floor="shop" aria-pressed="false" disabled>SIDE A</button><button type="button" data-floor="venue" aria-pressed="false" disabled>SIDE B</button></div>
+    <div class="panel out" id="cutset"><label for="cut">Cut</label><input id="cut" type="range" aria-label="Height of the horizontal cut" min="-3.3" max="12.2" step="0.01" value="12.2" disabled></div>
+    <div class="panel out" id="wallset"><button type="button" id="wall" aria-pressed="false" disabled>Close the wall</button></div>
+    <div class="panel"><button type="button" data-time-to="0" aria-pressed="true" disabled>Day</button><input id="night" type="range" min="0" max="1" step="0.01" value="0" aria-label="From day to night" disabled><button type="button" data-time-to="1" aria-pressed="false" disabled>Night</button><button type="button" id="motion" aria-pressed="true" disabled>Motion</button></div>
+    <div class="panel out"><select id="views" aria-label="Look at the house" disabled><option value="Hero">From the corner</option><option value="Front">From the street</option><option value="Cut">Straight at the cut</option><option value="Lane">From the rear lane</option></select><button type="button" data-zoom="1.18" aria-label="Smaller" disabled>−</button><button type="button" data-zoom="0.85" aria-label="Larger" disabled>+</button></div>
+    <div class="panel out"><button type="button" class="main" id="enter" data-wait disabled>Go inside</button></div>
+    <div class="panel in"><button type="button" class="main" id="leave">Back outside</button><select id="go" aria-label="Go to a place"></select><button type="button" id="guide">Guided walk</button></div>
+    <div class="panel in" id="tour" hidden><button type="button" id="pause">Pause</button><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position in the guided walk"></div>
+    <span id="loadtext">Loading the house</span>
+  </div>
+  <div id="pad" class="in" role="group" aria-label="Walk"><button type="button" data-hold="tl" aria-label="Turn left">↶</button><button type="button" data-hold="f" aria-label="Forward">↑</button><button type="button" data-hold="tr" aria-label="Turn right">↷</button><button type="button" data-hold="l" aria-label="Step left">←</button><button type="button" data-hold="b" aria-label="Back">↓</button><button type="button" data-hold="r" aria-label="Step right">→</button></div>
+  <div id="fallback" hidden><p id="why"></p><button type="button" id="again" class="go" hidden></button></div>
+  <div id="load" aria-hidden="true" data-first="{{FIRST}}" data-all="{{ALL}}"><i></i></div>
+</div>
+<nav id="menu" aria-label="On this page"><a href="#records">Records</a>{{FILMLINK}}<a href="#pictures">Pictures</a><a href="#plans">Plans</a><a href="#checks">Walk test</a><a href="#credits">Files</a></nav>
+<noscript><p style="padding:20px">The 3D model needs JavaScript. The pictures, films and plans below work without it.</p></noscript>
+<p class="vh" id="live" role="status"></p>
+
+<section id="about" class="wood"><div class="w lead">
+  <div><h2>One house, two sides</h2><p>The shop on the street sells records. Up a yellow stair there is a quiet room with two good loudspeakers and a sofa. Down the same stair, behind two doors, the shop turns over: the same shapes in dark green and walnut, a bar, some tables and a small stage.</p><p>The house does not exist. It was drawn to the centimetre first, with real furniture sizes and real aisle widths, and then built in Blender. The right-hand wall is taken away so that every room can be seen where it is.</p>
+  <p class="row"><button type="button" class="go" data-goto="Shop">Stand in the shop</button><button type="button" class="go" data-goto="Venue">Stand in the bar</button></p></div>
+  <dl class="facts"><dt>9.6 × 16 m</dt><dd>inside, on three floors</dd><dt>{{SLEEVES}}</dt><dd>records on the shelves, from 120 invented releases on 13 invented labels</dd><dt>1.45–1.70 m</dt><dd>between the record browsers</dd><dt>1.29 m</dt><dd>to work in behind the bar</dd><dt>4.68 × 3.00 m</dt><dd>stage for four players</dd><dt>20 + 14</dt><dd>seats and standing places in the bar with every way out kept clear</dd></dl>
+</div></section>
+
+<section id="records" class="green"><div class="w"><h2>The records</h2><p>Sixty covers were drawn for the shop, each for its own band, label and style. Open one to see the reverse side with its track list. Twelve of them also have an inner sleeve and a centre label.</p><div class="chips" id="styles" role="group" aria-label="Style"></div><div id="crate"></div><noscript><p>The covers need JavaScript.</p></noscript></div></section>
+
+{{FILMS}}
+
+<section id="pictures"><div class="w"><h2>Pictures</h2><div class="stills">{{STILLS}}</div></div></section>
+
+<section id="plans" class="sage"><div class="w"><h2>Plans and sections</h2><p>All drawings are made from the same numbers as the model. Measurements are in metres.</p><div class="sheets">{{SHEETS}}</div></div></section>
+
+<section id="checks"><div class="w lead">
+  <div><h2>Can people really use it?</h2><p>To find out, bodies of six sizes were moved through the finished model along {{ROUTES}} routes, in steps of four centimetres: from a child of 1.15 m to a large adult with a shoulder bag, and a wheelchair on every step-free route. All doors swing. Every chair is taken in one run, and in another the bar is full for a concert. Nothing is left out of the test.</p><p>{{WALKRESULT}}</p><p>This is a plausible building, not a certified one. No engineer or authority has checked it. The lift does not reach the loft, and the stage has steps and no ramp.</p></div>
+  <div class="tab"><table><caption class="vh">Clear widths measured in the model</caption><thead><tr><th>Way</th><th>Narrowest</th><th>Goal</th></tr></thead><tbody>{{WIDTHS}}</tbody></table></div>
+</div></section>
+
+<section id="versions" class="wood"><div class="w"><h2>Three versions</h2><p>The house was drawn three times. Everything on this page shows version 3. The first two are kept for comparison only.</p><div class="vers">{{VERSIONS}}</div></div></section>
+
+<section id="credits"><div class="w"><h2>Files and credits</h2><p class="row">{{DOWNLOADS}}</p><div class="two">{{CREDITS}}</div></div></section>
+</main>
+<footer>SIDE A / SIDE B, version 3, model {{REVISION}}. This page sets no cookies, counts no visitors and loads nothing from other servers.</footer>
+
+<dialog id="record" aria-labelledby="r-title"><button type="button" class="close" aria-label="Close">×</button><div class="g"><div id="r-pic"><img id="r-img" alt=""></div><div class="t"><div><h2 id="r-title"></h2><p id="r-artist"></p></div><div class="chips" id="r-sides" role="group" aria-label="Side"></div><dl id="r-facts"></dl><img id="r-spine" alt="Spine" hidden><p class="row chips"><button type="button" id="r-zoom" aria-pressed="false">Enlarge</button><button type="button" id="r-prev">Previous</button><button type="button" id="r-next">Next</button></p></div></div></dialog>
+<dialog id="large" aria-label="Large picture"><button type="button" class="close" aria-label="Close">×</button><img alt=""><div><button type="button" id="l-prev" aria-label="Previous">←</button><p></p><button type="button" id="l-next" aria-label="Next">→</button></div></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

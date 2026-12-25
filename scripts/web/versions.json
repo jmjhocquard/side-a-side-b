@@ -1,0 +1,25 @@
+[
+ {
+  "file": "v1",
+  "old": 1,
+  "src": "docs/versions/v1_hero.png",
+  "title": "Version 1, archived",
+  "text": "A miniature shop box. The rooms were too small for people.",
+  "alt": "Version 1 of the model"
+ },
+ {
+  "file": "v2",
+  "old": 1,
+  "src": "docs/versions/v2_hero.png",
+  "title": "Version 2, archived",
+  "text": "Three floors, but only 7.0 × 4.5 m. The bar was cramped and the stairs steep.",
+  "alt": "Version 2 of the model"
+ },
+ {
+  "file": "v3",
+  "src": "renders/Hero.png",
+  "title": "Version 3, this page",
+  "text": "9.6 × 16 m, drawn around the people who use it.",
+  "alt": "Version 3 of the model"
+ }
+]

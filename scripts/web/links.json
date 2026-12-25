@@ -1,0 +1,23 @@
+{
+ "sleeves": 10391,
+ "routes": 27,
+ "walk": "In the end every route, door and seat came out free. Goods are moved as well: loaded trolleys on five of the routes, and a table on its way to the store.",
+ "downloads": [
+  {
+   "url": "https://github.com/jmjhocquard/side-a-side-b/releases/latest/download/side_a.blend",
+   "text": "Blender scene"
+  },
+  {
+   "url": "https://github.com/jmjhocquard/side-a-side-b/releases/latest/download/side_a_side_b.glb",
+   "text": "3D model, GLB"
+  },
+  {
+   "url": "https://github.com/jmjhocquard/side-a-side-b/releases/latest/download/stills.zip",
+   "text": "All pictures in full size"
+  },
+  {
+   "url": "https://github.com/jmjhocquard/side-a-side-b",
+   "text": "Scripts and drawings"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+[
+ {
+  "file": "01_plan_side_b",
+  "text": "Plan, SIDE B, basement",
+  "alt": "Drawing: Plan, SIDE B, basement"
+ },
+ {
+  "file": "02_plan_side_a",
+  "text": "Plan, SIDE A, street level",
+  "alt": "Drawing: Plan, SIDE A, street level"
+ },
+ {
+  "file": "03_plan_loft",
+  "text": "Plan, listening loft",
+  "alt": "Drawing: Plan, listening loft"
+ },
+ {
+  "file": "04_section_long_front",
+  "text": "Long section through shop and bar",
+  "alt": "Drawing: Long section through shop and bar"
+ },
+ {
+  "file": "05_section_stair_outer",
+  "text": "Section through the outer stair flight",
+  "alt": "Drawing: Section through the outer stair flight"
+ },
+ {
+  "file": "06_section_stair_inner",
+  "text": "Section through the inner stair flight",
+  "alt": "Drawing: Section through the inner stair flight"
+ },
+ {
+  "file": "07_section_cross_front",
+  "text": "Cross section, loft and selector's desk",
+  "alt": "Drawing: Cross section, loft and selector's desk"
+ },
+ {
+  "file": "08_section_cross_shop",
+  "text": "Cross section, shop and banquette",
+  "alt": "Drawing: Cross section, shop and banquette"
+ },
+ {
+  "file": "09_section_cross_bar",
+  "text": "Cross section, bar and stage",
+  "alt": "Drawing: Cross section, bar and stage"
+ },
+ {
+  "file": "10_section_cross_rear",
+  "text": "Cross section, rear rooms",
+  "alt": "Drawing: Cross section, rear rooms"
+ },
+ {
+  "file": "11_routes_side_b",
+  "text": "Ways through SIDE B",
+  "alt": "Drawing: Ways through SIDE B"
+ },
+ {
+  "file": "12_routes_side_a",
+  "text": "Ways through SIDE A",
+  "alt": "Drawing: Ways through SIDE A"
+ },
+ {
+  "file": "13_routes_loft",
+  "text": "Ways through the loft",
+  "alt": "Drawing: Ways through the loft"
+ }
+]

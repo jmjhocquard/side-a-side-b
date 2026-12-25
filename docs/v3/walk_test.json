@@ -1,0 +1,1602 @@
+{
+ "scene": "side_a.blend",
+ "revision": "V3-4820052b",
+ "triangles": 3284326,
+ "doors": {
+  "Street entrance, left leaf": {
+   "travel_m": 0.85,
+   "touches": {}
+  },
+  "Street entrance, right leaf": {
+   "travel_m": 0.85,
+   "touches": {}
+  },
+  "Counter gate, left": {
+   "travel_m": 1.13,
+   "touches": {}
+  },
+  "Counter gate, right": {
+   "travel_m": 1.46,
+   "touches": {}
+  },
+  "Listening room": {
+   "travel_m": 1.12,
+   "touches": {}
+  },
+  "Bar gate": {
+   "travel_m": 1.22,
+   "touches": {}
+  },
+  "Lift, SIDE B, leaf 1": {
+   "travel_m": 0.45,
+   "touches": {}
+  },
+  "Lift, SIDE B, leaf 2": {
+   "travel_m": 0.9,
+   "touches": {}
+  },
+  "Lift, SIDE A, leaf 1": {
+   "travel_m": 0.45,
+   "touches": {}
+  },
+  "Lift, SIDE A, leaf 2": {
+   "travel_m": 0.9,
+   "touches": {}
+  },
+  "Washroom": {
+   "travel_m": 0.9,
+   "touches": {}
+  },
+  "Accessible WC": {
+   "travel_m": 1.04,
+   "touches": {}
+  },
+  "Lobby door to the stair": {
+   "travel_m": 1.5,
+   "touches": {}
+  },
+  "Cubicle 1": {
+   "travel_m": 1.1,
+   "touches": {}
+  },
+  "Cubicle 2": {
+   "travel_m": 1.1,
+   "touches": {}
+  },
+  "Cleaning cupboard": {
+   "travel_m": 0.81,
+   "touches": {}
+  },
+  "Sound lobby, leaf 1": {
+   "travel_m": 1.33,
+   "touches": {}
+  },
+  "Sound lobby, leaf 2": {
+   "travel_m": 0.63,
+   "touches": {}
+  },
+  "Cloak and chair store": {
+   "travel_m": 1.09,
+   "touches": {}
+  },
+  "SIDE B second exit": {
+   "travel_m": 1.51,
+   "touches": {}
+  },
+  "Court door": {
+   "travel_m": 1.51,
+   "touches": {}
+  },
+  "Drinks store, bar side": {
+   "travel_m": 0.9,
+   "touches": {}
+  },
+  "Drinks store, corridor side": {
+   "travel_m": 1.23,
+   "touches": {}
+  },
+  "Backstage": {
+   "travel_m": 1.37,
+   "touches": {}
+  },
+  "Green room": {
+   "travel_m": 1.16,
+   "touches": {}
+  },
+  "To lift and rear exit": {
+   "travel_m": 1.66,
+   "touches": {}
+  },
+  "Rear entrance": {
+   "travel_m": 1.66,
+   "touches": {}
+  },
+  "Stock room, counter side": {
+   "travel_m": 0.95,
+   "touches": {}
+  },
+  "Stock room, corridor side": {
+   "travel_m": 1.37,
+   "touches": {}
+  },
+  "Staff room": {
+   "travel_m": 1.09,
+   "touches": {}
+  },
+  "Staff WC": {
+   "travel_m": 0.95,
+   "touches": {}
+  },
+  "Loft stair gate": {
+   "travel_m": 2.01,
+   "touches": {}
+  }
+ },
+ "routes": {
+  "Street to checkout": {
+   "who": "public",
+   "aim_m": 1.2,
+   "aim_from": "main way of a small shop: two people pass, wheelchair and person pass",
+   "length_m": 12.6,
+   "highest_step_mm": 7,
+   "step_free": true,
+   "headroom_m": 2.2,
+   "headroom_at": "Front_Bays at 1.80,-0.18",
+   "width_m": 1.54,
+   "width_at": "Loft_Frame / Browser_Island_1 at 3.95,6.19 h 0.75",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.05
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    }
+   },
+   "parts_the_noren": true
+  },
+  "Browsing, middle aisle": {
+   "who": "public",
+   "aim_m": 1.2,
+   "aim_from": "main way of a small shop: two people pass, wheelchair and person pass",
+   "length_m": 8.2,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.65,
+   "headroom_at": "Loft_Frame at 6.28,6.27",
+   "width_m": 1.37,
+   "width_at": "Browser_Island_1 / New_Arrivals at 4.81,2.65 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Browsing, right aisle": {
+   "who": "public",
+   "aim_m": 1.2,
+   "aim_from": "main way of a small shop: two people pass, wheelchair and person pass",
+   "length_m": 12.4,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.65,
+   "headroom_at": "Loft_Frame at 8.75,6.19",
+   "width_m": 1.7,
+   "width_at": "Browser_Island_2 / Right_Party_Wall at 8.75,7.51 h 0.75",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.05
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.05
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Singles": {
+   "who": "public",
+   "aim_m": 1.0,
+   "aim_from": "one wheelchair with room to steer",
+   "length_m": 8.5,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.85,
+   "headroom_at": "Structure at 2.06,8.94",
+   "width_m": 1.26,
+   "width_at": "Singles_Wall / Singles_Table at 1.12,10.86 h 0.75",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.05
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.05
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.2
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.2
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Listening bar": {
+   "who": "public",
+   "aim_m": 1.0,
+   "aim_from": "one wheelchair with room to steer",
+   "length_m": 5.1,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.72,
+   "headroom_at": "Shop_Fittings at 6.71,2.25",
+   "width_m": 1.37,
+   "width_at": "Browser_Island_1 / New_Arrivals at 4.81,2.65 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Street to listening loft": {
+   "who": "public",
+   "aim_m": 0.95,
+   "aim_from": "stair and loft: one person and a hand on the rail",
+   "length_m": 29.5,
+   "highest_step_mm": 175,
+   "step_free": false,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 3.03,0.62",
+   "width_m": 0.97,
+   "width_at": "Listening_Room / Tatami_Platform at 7.38,2.27 h 0.16",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": true
+  },
+  "Street to SIDE B": {
+   "who": "public",
+   "aim_m": 1.0,
+   "aim_from": "one wheelchair with room to steer",
+   "length_m": 27.3,
+   "highest_step_mm": 175,
+   "step_free": false,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 2.96,3.58",
+   "width_m": 1.07,
+   "width_at": "Door_Linings / Door_Lobby_door_to_the_stair at 2.92,3.58 h 0.16",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    }
+   },
+   "parts_the_noren": true
+  },
+  "SIDE B to bar": {
+   "who": "public",
+   "aim_m": 1.07,
+   "aim_from": "aisle in front of a bar with stools",
+   "length_m": 3.9,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.47,
+   "headroom_at": "Ventilation at 3.95,10.82",
+   "width_m": 1.72,
+   "width_at": "SideB_Bar / SideB_Stage at 3.95,10.90 h 0.35",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "SIDE B to washroom": {
+   "who": "public",
+   "aim_m": 0.7,
+   "aim_from": "one person, door of a cubicle, or one person carrying a cafe table",
+   "length_m": 9.7,
+   "highest_step_mm": 7,
+   "step_free": true,
+   "headroom_m": 2.07,
+   "headroom_at": "Door_Linings at 0.53,2.98",
+   "width_m": 0.71,
+   "width_at": "Door_Linings / Door_Linings at 1.57,1.29 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: the accessible WC is the door beside it"
+   },
+   "parts_the_noren": false
+  },
+  "SIDE B to accessible WC": {
+   "who": "public",
+   "aim_m": 0.9,
+   "aim_from": "one wheelchair, straight on; way out for this number of guests",
+   "length_m": 4.1,
+   "highest_step_mm": 7,
+   "step_free": true,
+   "headroom_m": 2.07,
+   "headroom_at": "Door_Linings at 3.75,2.44",
+   "width_m": 0.96,
+   "width_at": "Door_Linings / Door_Linings at 3.75,2.40 h 0.35",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Second way out of SIDE B": {
+   "who": "public",
+   "aim_m": 0.9,
+   "aim_from": "one wheelchair, straight on; way out for this number of guests",
+   "length_m": 19.5,
+   "highest_step_mm": 173,
+   "step_free": false,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 3.88,16.22",
+   "width_m": 1.0,
+   "width_at": "Court_Stair / Court_Stair at 6.59,16.90 h 0.90",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Shop to lift and rear exit": {
+   "who": "public",
+   "aim_m": 1.1,
+   "aim_from": "wheelchair with room at the hands, door on the way",
+   "length_m": 10.5,
+   "highest_step_mm": 4,
+   "step_free": true,
+   "headroom_m": 2.07,
+   "headroom_at": "Door_Linings at 3.85,16.06",
+   "width_m": 1.16,
+   "width_at": "Door_Linings / Door_Linings at 3.85,16.10 h 0.75",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Shop into the lift": {
+   "who": "public",
+   "aim_m": 0.85,
+   "aim_from": "wheelchair through a door or beside a post, straight on",
+   "length_m": 4.5,
+   "highest_step_mm": 2,
+   "step_free": true,
+   "headroom_m": 2.08,
+   "headroom_at": "Lift at 1.67,15.27",
+   "width_m": 0.86,
+   "width_at": "Lift / Lift at 1.63,15.27 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Rear lane to SIDE B, step-free": {
+   "who": "public",
+   "aim_m": 0.85,
+   "aim_from": "wheelchair through a door or beside a post, straight on",
+   "length_m": 17.3,
+   "highest_step_mm": 6,
+   "step_free": true,
+   "headroom_m": 2.07,
+   "headroom_at": "Door_Linings at 3.81,16.08",
+   "width_m": 0.86,
+   "width_at": "Lift / Lift at 1.64,15.27 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Lift to SIDE B seats": {
+   "who": "public",
+   "aim_m": 0.85,
+   "aim_from": "wheelchair through a door or beside a post, straight on",
+   "length_m": 10.4,
+   "highest_step_mm": 2,
+   "step_free": true,
+   "headroom_m": 2.08,
+   "headroom_at": "Lift at 1.64,15.27",
+   "width_m": 0.86,
+   "width_at": "Lift / Lift at 1.64,15.27 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "concert": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Bartender into the bar": {
+   "who": "staff",
+   "aim_m": 0.75,
+   "aim_from": "one person working",
+   "length_m": 6.7,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.47,
+   "headroom_at": "Ventilation at 3.87,11.54",
+   "width_m": 0.85,
+   "width_at": "SideB_Bar / Door_Bar_gate at 1.88,12.36 h 0.08",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.15
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.15
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.2
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.25
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: working space behind the counter, 0.90 m wide at the column"
+   },
+   "parts_the_noren": false
+  },
+  "Drinks: lift to bar": {
+   "who": "staff",
+   "aim_m": 0.8,
+   "aim_from": "one person with a crate, or a hand truck",
+   "length_m": 7.5,
+   "highest_step_mm": 2,
+   "step_free": true,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 3.13,13.57",
+   "width_m": 0.81,
+   "width_at": "Door_Linings / Door_Linings at 1.13,12.98 h 1.45",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: storage way, tested with a loaded hand truck",
+    "staff with a loaded hand truck, 0.50 x 0.95 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Bottles and waste: bar to lane": {
+   "who": "staff",
+   "aim_m": 0.8,
+   "aim_from": "one person with a crate, or a hand truck",
+   "length_m": 15.0,
+   "highest_step_mm": 6,
+   "step_free": true,
+   "headroom_m": 2.07,
+   "headroom_at": "Door_Linings at 3.85,16.15",
+   "width_m": 0.81,
+   "width_at": "Door_Linings / Door_Linings at 1.13,12.99 h 0.90",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: storage way, tested with a loaded hand truck",
+    "staff with a loaded hand truck, 0.50 x 0.95 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Musicians: lift to stage": {
+   "who": "staff",
+   "aim_m": 0.8,
+   "aim_from": "one person with a crate, or a hand truck",
+   "length_m": 6.4,
+   "highest_step_mm": 181,
+   "step_free": false,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 4.55,15.24",
+   "width_m": 0.91,
+   "width_at": "Door_Linings / Door_Linings at 5.46,12.91 h 0.75",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Instruments: lift to the backstage step": {
+   "who": "staff",
+   "aim_m": 0.8,
+   "aim_from": "one person with a crate, or a hand truck",
+   "length_m": 3.3,
+   "highest_step_mm": 2,
+   "step_free": true,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 4.54,15.17",
+   "width_m": 0.98,
+   "width_at": "Door_Backstage / Door_Linings at 4.62,15.15 h 0.16",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "staff with a loaded hand truck, 0.50 x 0.95 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Tables into the store for a concert": {
+   "who": "staff",
+   "aim_m": 0.7,
+   "aim_from": "one person, door of a cubicle, or one person carrying a cafe table",
+   "length_m": 9.7,
+   "highest_step_mm": 3,
+   "step_free": true,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 0.69,4.42",
+   "width_m": 0.76,
+   "width_at": "Door_Linings / Door_Linings at 0.69,4.42 h 0.25",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: a store",
+    "one person carrying a table, 0.70 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Green room to stage": {
+   "who": "staff",
+   "aim_m": 0.7,
+   "aim_from": "one person, door of a cubicle, or one person carrying a cafe table",
+   "length_m": 5.8,
+   "highest_step_mm": 181,
+   "step_free": false,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 5.46,12.98",
+   "width_m": 0.81,
+   "width_at": "Door_Linings / Door_Linings at 6.32,15.25 h 0.75",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.05
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free",
+     "steps aside by m": 0.1
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Drummer to the stool": {
+   "who": "staff",
+   "aim_m": 0.5,
+   "aim_from": "one player between instruments",
+   "length_m": 4.1,
+   "highest_step_mm": 9,
+   "step_free": true,
+   "headroom_m": 2.43,
+   "headroom_at": "SideB_Stage at 7.52,12.38",
+   "width_m": 0.65,
+   "width_at": "SideB_Stage / SideB_Stage at 7.52,11.90 h 0.35",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: place of one player between the instruments; the stage has two steps"
+   },
+   "parts_the_noren": false
+  },
+  "Selector": {
+   "who": "staff",
+   "aim_m": 0.8,
+   "aim_from": "one person with a crate, or a hand truck",
+   "length_m": 3.6,
+   "highest_step_mm": 201,
+   "step_free": false,
+   "headroom_m": 2.16,
+   "headroom_at": "SideB_Selector at 5.85,1.80",
+   "width_m": 0.95,
+   "width_at": "SideB_Selector / Structure at 5.85,1.44 h 0.16",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Delivery: lane to stock room": {
+   "who": "staff",
+   "aim_m": 0.9,
+   "aim_from": "one wheelchair, straight on; way out for this number of guests",
+   "length_m": 7.2,
+   "highest_step_mm": 6,
+   "step_free": true,
+   "headroom_m": 2.07,
+   "headroom_at": "Door_Linings at 3.85,16.04",
+   "width_m": 0.96,
+   "width_at": "Door_Linings / Door_Linings at 4.64,14.90 h 0.08",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "staff with a loaded hand truck, 0.50 x 0.95 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Staff: stock room to counter": {
+   "who": "staff",
+   "aim_m": 0.85,
+   "aim_from": "wheelchair through a door or beside a post, straight on",
+   "length_m": 7.8,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.08,
+   "headroom_at": "Door_Linings at 9.02,13.08",
+   "width_m": 0.87,
+   "width_at": "Door_Linings / Door_Linings at 9.02,13.08 h 0.55",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": "not tested: comes in by the left gate, from the shop floor",
+    "staff with a loaded hand truck, 0.50 x 0.95 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  },
+  "Staff: shop floor to counter": {
+   "who": "staff",
+   "aim_m": 0.75,
+   "aim_from": "one person working",
+   "length_m": 4.4,
+   "highest_step_mm": 1,
+   "step_free": true,
+   "headroom_m": 2.76,
+   "headroom_at": "Shop_Fittings at 5.31,11.95",
+   "width_m": 0.8,
+   "width_at": "Door_Counter_gate_left / Checkout_Counter at 4.67,11.95 h 0.90",
+   "bodies": {
+    "child, 1.15 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "small adult, 1.50 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "average adult, 1.68 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "tall adult, 1.92 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "large adult with shoulder bag, 1.80 m": {
+     "as drawn": "free",
+     "in use": "free"
+    },
+    "wheelchair user, chair 0.70 x 1.20 m": {
+     "as drawn": "free",
+     "in use": "free"
+    }
+   },
+   "parts_the_noren": false
+  }
+ },
+ "bodies": {},
+ "stairs": {
+  "SIDE B": {
+   "risers": 20,
+   "riser_mm": [
+    173,
+    175
+   ],
+   "going_mm": [
+    280,
+    305
+   ],
+   "clear_width_m": 1.4,
+   "headroom_m": 2.63,
+   "handrail_over_nosing_m": [
+    0.85,
+    0.86
+   ],
+   "nosings_with_rail": "40 of 40 hands"
+  },
+  "Loft": {
+   "risers": 18,
+   "riser_mm": [
+    172,
+    175
+   ],
+   "going_mm": [
+    280,
+    305
+   ],
+   "clear_width_m": 1.46,
+   "headroom_m": 2.58,
+   "handrail_over_nosing_m": [
+    0.85,
+    0.86
+   ],
+   "nosings_with_rail": "36 of 36 hands"
+  },
+  "Court": {
+   "risers": 20,
+   "riser_mm": [
+    172,
+    177
+   ],
+   "going_mm": [
+    260,
+    270
+   ],
+   "clear_width_m": 1.04,
+   "headroom_m": 3.25,
+   "handrail_over_nosing_m": [
+    0.85,
+    0.85
+   ],
+   "nosings_with_rail": "40 of 40 hands"
+  }
+ },
+ "guards": {
+  "Stair guard, shop side G 2.94,6.64": {
+   "lowest_m": 1.12,
+   "plan_top_m": 1.1
+  },
+  "Landing guard, shop side G 2.94,6.64": {
+   "lowest_m": 2.67,
+   "plan_top_m": 2.65
+  },
+  "Landing guard, rear G 0.00,8.04": {
+   "lowest_m": 2.67,
+   "plan_top_m": 2.65
+  },
+  "Post under the landing G 2.94,7.96": {
+   "lowest_m": 1.36,
+   "plan_top_m": 1.35
+  },
+  "Stair guard, rear G 0.00,8.32": {
+   "lowest_m": 1.12,
+   "plan_top_m": 1.1
+  },
+  "Slat screen between the flights G 1.45,4.45": {
+   "lowest_m": 4.22,
+   "plan_top_m": 4.2
+  },
+  "Stair guard, loft L 1.40,4.34": {
+   "lowest_m": 1.12,
+   "plan_top_m": 1.1
+  },
+  "Flight guard, shop side G 2.94,4.45": {
+   "lowest_m": 0.98,
+   "plan_top_m": 1.29
+  },
+  "Flight guard, shop side G 2.94,4.96": {
+   "lowest_m": 0.96,
+   "plan_top_m": 1.64
+  },
+  "Flight guard, shop side G 2.94,5.52": {
+   "lowest_m": 0.96,
+   "plan_top_m": 1.98
+  },
+  "Flight guard, shop side G 2.94,6.08": {
+   "lowest_m": 0.96,
+   "plan_top_m": 2.33
+  },
+  "Kick board under step chest 3 G 2.94,6.09": {
+   "lowest_m": 0.23,
+   "plan_top_m": 0.2
+  },
+  "Street lattice before the loft windows L 0.30,-0.30": {
+   "lowest_m": 1.6,
+   "plan_top_m": 1.6
+  },
+  "Court landing guard, between the flights B 6.99,17.44": {
+   "lowest_m": 2.84,
+   "plan_top_m": 2.83
+  },
+  "Bridge guard G 4.64,16.20": {
+   "lowest_m": 1.12,
+   "plan_top_m": 1.1
+  },
+  "Lane guard G 4.70,18.62": {
+   "lowest_m": 1.11,
+   "plan_top_m": 1.1
+  },
+  "Court landing guard, end B 8.24,16.38": {
+   "lowest_m": 2.84,
+   "plan_top_m": 2.83
+  },
+  "Court landing guard, wall side B 7.04,16.35": {
+   "lowest_m": 2.84,
+   "plan_top_m": 2.83
+  },
+  "Court stair guard B 4.70,17.41": {
+   "lowest_m": 0.99,
+   "plan_top_m": 1.47
+  },
+  "Court stair guard B 5.48,17.41": {
+   "lowest_m": 0.99,
+   "plan_top_m": 1.99
+  },
+  "Court stair guard B 6.26,17.41": {
+   "lowest_m": 0.99,
+   "plan_top_m": 2.5
+  },
+  "Court stair guard B 4.70,16.35": {
+   "lowest_m": 0.99,
+   "plan_top_m": 1.47
+  },
+  "Court stair guard B 5.48,16.35": {
+   "lowest_m": 0.99,
+   "plan_top_m": 1.99
+  },
+  "Court stair guard B 6.26,16.35": {
+   "lowest_m": 0.99,
+   "plan_top_m": 2.5
+  },
+  "Court stair guard B 6.26,17.49": {
+   "lowest_m": 0.99,
+   "plan_top_m": 3.19
+  },
+  "Court stair guard B 5.48,17.49": {
+   "lowest_m": 0.99,
+   "plan_top_m": 3.71
+  },
+  "Court stair guard B 4.70,17.49": {
+   "lowest_m": 0.99,
+   "plan_top_m": 4.23
+  }
+ },
+ "rooms": {
+  "G Entrance hall": {
+   "lowest_m": 3.08,
+   "usual_m": 3.08
+  },
+  "G Record shop": {
+   "lowest_m": 2.75,
+   "usual_m": 3.05
+  },
+  "G Checkout": {
+   "lowest_m": 3.0,
+   "usual_m": 3.0
+  },
+  "G Singles": {
+   "lowest_m": 3.0,
+   "usual_m": 3.0
+  },
+  "G Corridor": {
+   "lowest_m": 2.94,
+   "usual_m": 3.0
+  },
+  "G Stock room": {
+   "lowest_m": 3.0,
+   "usual_m": 3.0
+  },
+  "G Staff lobby": {
+   "lowest_m": 2.07,
+   "usual_m": 3.0
+  },
+  "G Staff WC": {
+   "lowest_m": 2.94,
+   "usual_m": 3.0
+  },
+  "B Arrival": {
+   "lowest_m": 2.8,
+   "usual_m": 3.2
+  },
+  "B Sound lobby": {
+   "lowest_m": 2.49,
+   "usual_m": 3.2
+  },
+  "B Washroom": {
+   "lowest_m": 3.15,
+   "usual_m": 3.2
+  },
+  "B WC 1": {
+   "lowest_m": 2.5,
+   "usual_m": 3.2
+  },
+  "B WC 2": {
+   "lowest_m": 2.48,
+   "usual_m": 3.2
+  },
+  "B Accessible WC": {
+   "lowest_m": 2.5,
+   "usual_m": 3.2
+  },
+  "B Selector": {
+   "lowest_m": 3.2,
+   "usual_m": 3.2
+  },
+  "B Standing room": {
+   "lowest_m": 3.2,
+   "usual_m": 3.2
+  },
+  "B Listening bar and venue": {
+   "lowest_m": 3.2,
+   "usual_m": 3.2
+  },
+  "B Bar": {
+   "lowest_m": 3.2,
+   "usual_m": 3.2
+  },
+  "B Drinks store": {
+   "lowest_m": 2.55,
+   "usual_m": 3.2
+  },
+  "B Corridor": {
+   "lowest_m": 2.4,
+   "usual_m": 2.47
+  },
+  "B Backstage": {
+   "lowest_m": 3.2,
+   "usual_m": 3.2
+  },
+  "B Green room": {
+   "lowest_m": 3.2,
+   "usual_m": 3.2
+  },
+  "L Library": {
+   "lowest_m": 2.58,
+   "usual_m": 3.32
+  },
+  "L Listening room": {
+   "lowest_m": 2.8,
+   "usual_m": 3.75
+  }
+ },
+ "people": 84,
+ "pull_side": {
+  "Sound lobby, leaf 1": {
+   "beside_the_handle_m": 0.45,
+   "next_to": "Door_Sound_lobby_leaf_2",
+   "powered": false
+  },
+  "SIDE B second exit": {
+   "beside_the_handle_m": 0.13,
+   "next_to": "Door_Linings",
+   "powered": true
+  },
+  "To lift and rear exit": {
+   "beside_the_handle_m": 0.13,
+   "next_to": "Door_Linings",
+   "powered": true
+  },
+  "Rear entrance": {
+   "beside_the_handle_m": 1.15,
+   "next_to": "Rear_Lane",
+   "powered": false
+  }
+ },
+ "stored_for_a_concert": {
+  "table 1": "free",
+  "table 2": "free",
+  "chair 1": "free",
+  "chair 2": "free",
+  "chair 3": "free",
+  "chair 4": "free"
+ },
+ "concert": {
+  "seated_in_the_room": 16,
+  "standing": 24,
+  "routes": [
+   "Street to SIDE B",
+   "SIDE B to bar",
+   "SIDE B to washroom",
+   "SIDE B to accessible WC",
+   "Second way out of SIDE B",
+   "Lift to SIDE B seats",
+   "Rear lane to SIDE B, step-free"
+  ]
+ },
+ "turns": {
+  "WC 1": {
+   "body": "large adult",
+   "turns_at": [
+    1.95,
+    1.32
+   ]
+  },
+  "WC 2": {
+   "body": "large adult",
+   "turns_at": [
+    1.95,
+    2.4
+   ]
+  },
+  "accessible WC": {
+   "body": "wheelchair user",
+   "turns_at": [
+    4.18,
+    1.58
+   ]
+  },
+  "refuge beside the lift": {
+   "body": "wheelchair user",
+   "turns_at": [
+    2.3,
+    15.15
+   ]
+  },
+  "in front of the bar, low ledge": {
+   "body": "wheelchair user",
+   "turns_at": [
+    3.95,
+    11.5
+   ]
+  },
+  "before the checkout": {
+   "body": "wheelchair user",
+   "turns_at": [
+    5.2,
+    9.35
+   ]
+  },
+  "listening bar, low place": {
+   "body": "wheelchair user",
+   "turns_at": [
+    8.7,
+    1.75
+   ]
+  },
+  "rear entrance, at the bell": {
+   "body": "wheelchair user",
+   "turns_at": [
+    3.1,
+    17.35
+   ]
+  }
+ },
+ "parked": {
+  "beside the pan in the accessible WC": "free",
+  "at the bell of the rear entrance": "free",
+  "in the refuge": "free",
+  "at the low listening place": "free"
+ },
+ "failures": []
+}

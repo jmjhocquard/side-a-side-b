@@ -1,0 +1,11 @@
+__pycache__/
+*.blend
+*.blend1
+*.glb.tmp
+blender/
+renders/
+animation/
+exports/
+build_web/
+audio/*_mix.wav
+!site/data/*.glb

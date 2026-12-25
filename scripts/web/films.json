@@ -1,0 +1,24 @@
+[
+ {
+  "file": "showcase",
+  "src": "showcase.mp4",
+  "at": 2,
+  "title": "The house in one minute.",
+  "text": "With music by the Leandro Perpiñán Quartet."
+ },
+ {
+  "file": "walkthrough",
+  "src": "walkthrough.mp4",
+  "at": 30,
+  "title": "One walk through every floor.",
+  "text": "Street, shop, loft, bar and court without a cut."
+ },
+ {
+  "file": "loop",
+  "src": "loop.mp4",
+  "at": 0,
+  "loop": 1,
+  "title": "Day to night, nine seconds, endless.",
+  "text": "Silent."
+ }
+]

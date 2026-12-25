@@ -1,0 +1,140 @@
+[
+ {
+  "file": "Hero",
+  "size": "big",
+  "text": "The whole house, cut along the right-hand wall.",
+  "alt": "The whole house, cut along the right-hand wall."
+ },
+ {
+  "file": "Entrance",
+  "size": "",
+  "text": "The street entrance. A record turns in the round window.",
+  "alt": "The street entrance. A record turns in the round window."
+ },
+ {
+  "file": "Shop",
+  "size": "",
+  "text": "SIDE A with its two islands and the yellow stair wall.",
+  "alt": "SIDE A with its two islands and the yellow stair wall."
+ },
+ {
+  "file": "Aisle",
+  "size": "big",
+  "text": "The middle aisle, 1.45 m wide, towards the checkout.",
+  "alt": "The middle aisle, 1.45 m wide, towards the checkout."
+ },
+ {
+  "file": "Ledges",
+  "size": "half",
+  "text": "New records face out along the party wall.",
+  "alt": "New records face out along the party wall."
+ },
+ {
+  "file": "Macro_Browser",
+  "size": "half",
+  "text": "A bay of the browsers: dividers, price stickers and clear outer sleeves.",
+  "alt": "Close view into a record bin with genre dividers, price stickers and clear outer sleeves."
+ },
+ {
+  "file": "Sleeves_Fronts",
+  "size": "big",
+  "text": "Twelve of the sixty sleeves. Every artist, label and title was invented for this shop.",
+  "alt": "Twelve record covers laid out in three rows."
+ },
+ {
+  "file": "Stair_Landing",
+  "size": "",
+  "text": "The yellow stair: up to the loft, down to SIDE B, records under the steps.",
+  "alt": "Steel and oak stair with a half landing in front of a yellow wall; shelves with records are built under the lower steps."
+ },
+ {
+  "file": "Loft_Listener",
+  "size": "big",
+  "text": "The listening loft from the sofa.",
+  "alt": "The listening loft from the sofa."
+ },
+ {
+  "file": "Singles",
+  "size": "",
+  "text": "Seven and ten inch records.",
+  "alt": "Seven and ten inch records."
+ },
+ {
+  "file": "Venue",
+  "size": "",
+  "text": "SIDE B from the standing area.",
+  "alt": "SIDE B from the standing area."
+ },
+ {
+  "file": "Stage",
+  "size": "big",
+  "text": "The stage, set for a quartet.",
+  "alt": "The stage, set for a quartet."
+ },
+ {
+  "file": "Bar",
+  "size": "half",
+  "text": "The bar, guest side.",
+  "alt": "The bar, guest side."
+ },
+ {
+  "file": "Bar_Staff",
+  "size": "half",
+  "text": "The bar, staff side, with 1.29 m to work in.",
+  "alt": "The bar, staff side, with 1.29 m to work in."
+ },
+ {
+  "file": "Selector",
+  "size": "",
+  "text": "The selector's desk and the house collection.",
+  "alt": "The selector's desk and the house collection."
+ },
+ {
+  "file": "Macro_Bar",
+  "size": "",
+  "text": "Glasses and coasters on the bar.",
+  "alt": "Glasses and coasters on the bar."
+ },
+ {
+  "file": "Macro_Arrivals",
+  "size": "",
+  "text": "New arrivals beside the entrance.",
+  "alt": "Close view of new records standing face out on the arrivals table."
+ },
+ {
+  "file": "Shop_People",
+  "size": "half",
+  "text": "Customers for scale, among them a wheelchair user at the singles wall.",
+  "alt": "The shop with clay-coloured figures: people at the bins and a wheelchair user in the open aisle."
+ },
+ {
+  "file": "Stage_People",
+  "size": "half",
+  "text": "A singer and a trio for scale, seen from the rear tables.",
+  "alt": "The stage with figures of a singer, a pianist, a bass player and a drummer, and a guest at a table."
+ },
+ {
+  "file": "Section",
+  "size": "big",
+  "text": "Straight at the cut: loft, shop and bar.",
+  "alt": "Straight at the cut: loft, shop and bar."
+ },
+ {
+  "file": "Rear",
+  "size": "",
+  "text": "The lane, the delivery door and the sunken court.",
+  "alt": "The lane, the delivery door and the sunken court."
+ },
+ {
+  "file": "Street_night",
+  "size": "half",
+  "text": "The street front at night, with the grille down and the bar open.",
+  "alt": "The street front at night, with the grille down and the bar open."
+ },
+ {
+  "file": "Hero_night",
+  "size": "half",
+  "text": "The whole house at night.",
+  "alt": "The whole house at night."
+ }
+]

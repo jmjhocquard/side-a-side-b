@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 2320" font-family="Zen Kaku Gothic New, Segoe UI, Arial, sans-serif"><rect width="100%" height="100%" fill="#FBF7EE"/>
+<text x="130" y="72" font-size="40" font-weight="700" fill="#22302F">SIDE B, plan at -3.45</text>
+<text x="130" y="108" font-size="19" fill="#22302F">Listening bar and venue under the shop. Main stair, lift and an open court with the second stair.</text>
+<text x="130" y="2274" font-size="15" fill="#8A928E">SIDE A / SIDE B, version 3. Drawn from scripts/plan.py, the same data the model is built from. Metres. A design for a model: plausible, not checked by an authority.</text>
+<g transform="translate(760 2216)"><rect x="0" width="100" height="9" fill="#22302F" stroke="#22302F"/><text x="0" y="28" font-size="14" text-anchor="middle" fill="#22302F">0</text><rect x="100" width="100" height="9" fill="#FBF7EE" stroke="#22302F"/><text x="100" y="28" font-size="14" text-anchor="middle" fill="#22302F">1</text><rect x="200" width="100" height="9" fill="#22302F" stroke="#22302F"/><text x="200" y="28" font-size="14" text-anchor="middle" fill="#22302F">2</text><rect x="300" width="100" height="9" fill="#FBF7EE" stroke="#22302F"/><text x="300" y="28" font-size="14" text-anchor="middle" fill="#22302F">3</text><rect x="400" width="100" height="9" fill="#22302F" stroke="#22302F"/><text x="400" y="28" font-size="14" text-anchor="middle" fill="#22302F">4</text><text x="418" y="28" font-size="14">metres</text></g>
+<rect x="520.0" y="250.0" width="660.0" height="240.0" fill="#EEF1EA" stroke="#22302F" stroke-width="1.5" />
+<rect x="220.0" y="1418.0" width="140.0" height="252.0" fill="#F4EDDD" stroke="#22302F" stroke-width="1.2" />
+<polyline points="220.0,1446.0 360.0,1446.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1474.0 360.0,1474.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1502.0 360.0,1502.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1530.0 360.0,1530.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1558.0 360.0,1558.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1586.0 360.0,1586.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1614.0 360.0,1614.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1642.0 360.0,1642.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="220.0,1670.0 360.0,1670.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="290.0,1438.2 290.0,1649.8" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="299.6,1633.8 290.0,1649.8 280.4,1633.8" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="322.0" y="1548.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >up 10 x 173</text>
+<rect x="374.0" y="1418.0" width="140.0" height="252.0" fill="#F4EDDD" stroke="#22302F" stroke-width="1.2" />
+<polyline points="374.0,1670.0 514.0,1670.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1642.0 514.0,1642.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1614.0 514.0,1614.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1586.0 514.0,1586.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1558.0 514.0,1558.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1530.0 514.0,1530.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1502.0 514.0,1502.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1474.0 514.0,1474.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="374.0,1446.0 514.0,1446.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="444.0,1649.8 444.0,1438.2" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="434.4,1454.2 444.0,1438.2 453.6,1454.2" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="476.0" y="1548.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >up 10 x 173</text>
+<rect x="690.0" y="370.0" width="234.0" height="100.0" fill="#F4EDDD" stroke="#22302F" stroke-width="1.2" />
+<polyline points="690.0,470.0 690.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="716.0,470.0 716.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="742.0,470.0 742.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="768.0,470.0 768.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="794.0,470.0 794.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="820.0,470.0 820.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="846.0,470.0 846.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="872.0,470.0 872.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="898.0,470.0 898.0,370.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="708.7,420.0 905.3,420.0" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="889.3,410.4 905.3,420.0 889.3,429.6" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="807.0" y="404.6" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >up 10 x 173</text>
+<rect x="690.0" y="255.0" width="234.0" height="100.0" fill="#F4EDDD" stroke="#22302F" stroke-width="1.2" />
+<polyline points="898.0,355.0 898.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="872.0,355.0 872.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="846.0,355.0 846.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="820.0,355.0 820.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="794.0,355.0 794.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="768.0,355.0 768.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="742.0,355.0 742.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="716.0,355.0 716.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="690.0,355.0 690.0,255.0" fill="none" stroke="#22302F" stroke-width="1" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="905.3,305.0 708.7,305.0" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="724.7,314.6 708.7,305.0 724.7,295.4" fill="none" stroke="#22302F" stroke-width="2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="807.0" y="289.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >up 10 x 173</text>
+<rect x="220.0" y="1278.0" width="294.0" height="140.0" fill="#F4EDDD" stroke="#22302F" stroke-width="1.2" />
+<text x="367.0" y="1352.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >landing -1.73</text>
+<rect x="924.0" y="255.0" width="120.0" height="215.0" fill="#F4EDDD" stroke="#22302F" stroke-width="1.2" />
+<text x="984.0" y="367.0" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >landing -1.73</text>
+<rect x="685.0" y="700.0" width="160.0" height="30.0" fill="#E7D6B8" stroke="#22302F" stroke-width="1.3" />
+<rect x="840.0" y="1885.0" width="260.0" height="185.0" fill="#E7D6B8" stroke="#22302F" stroke-width="1.3" />
+<rect x="710.0" y="820.0" width="468.0" height="300.0" fill="#E7D6B8" stroke="#22302F" stroke-width="1.3" />
+<rect x="685.0" y="730.0" width="160.0" height="80.0" fill="#E7D6B8" stroke="#22302F" stroke-width="1.3" />
+<rect x="450.0" y="1959.0" width="70.0" height="38.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="450.0" y="1854.0" width="70.0" height="38.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="712.0" y="940.0" width="5.5" height="140.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="530.0" y="1285.0" width="60.0" height="360.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<circle cx="980.0" cy="575.0" r="17.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.4"/>
+<circle cx="1070.0" cy="575.0" r="17.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.4"/>
+<rect x="566.0" y="2035.0" width="38.0" height="75.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="715.0" y="1122.0" width="55.0" height="50.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="1075.0" y="260.0" width="95.0" height="110.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="475.0" y="2050.0" width="45.0" height="50.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="904.0" y="1082.0" width="50.0" height="30.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="1019.0" y="1082.0" width="50.0" height="30.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="598.0" y="1555.0" width="55.0" height="60.0" fill="#F3E7CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="598.0" y="1435.0" width="55.0" height="60.0" fill="#F3E7CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="598.0" y="1315.0" width="55.0" height="60.0" fill="#F3E7CF" stroke="#22302F" stroke-width="1.3" />
+<circle cx="935.0" cy="1255.0" r="32.5" fill="#F3E7CF" stroke="#22302F" stroke-width="1.4"/>
+<circle cx="1100.0" cy="1255.0" r="32.5" fill="#F3E7CF" stroke="#22302F" stroke-width="1.4"/>
+<circle cx="935.0" cy="1510.0" r="32.5" fill="#F3E7CF" stroke="#22302F" stroke-width="1.4"/>
+<circle cx="1100.0" cy="1510.0" r="32.5" fill="#F3E7CF" stroke="#22302F" stroke-width="1.4"/>
+<rect x="1015.0" y="725.0" width="150.0" height="80.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<circle cx="518.0" cy="1136.0" r="18.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.4"/>
+<circle cx="518.0" cy="1077.0" r="18.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.4"/>
+<circle cx="518.0" cy="1018.0" r="18.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.4"/>
+<rect x="950.0" y="512.0" width="190.0" height="46.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="530.0" y="1986.0" width="28.0" height="32.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="470.0" y="915.0" width="45.0" height="85.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="692.0" y="2045.0" width="43.0" height="50.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="662.0" y="1563.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="662.0" y="1443.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="662.0" y="1323.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="855.0" y="1275.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="947.0" y="1291.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="1020.0" y="1275.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="1112.0" y="1291.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="855.0" y="1530.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="947.0" y="1546.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="1020.0" y="1530.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="1112.0" y="1546.0" width="44.0" height="44.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="742.0" y="978.0" width="34.0" height="72.0" fill="#E3B9A6" stroke="#22302F" stroke-width="1.3" />
+<rect x="225.0" y="2068.0" width="82.0" height="42.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="223.0" y="748.0" width="57.0" height="56.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="409.0" y="1145.0" width="48.0" height="120.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="409.0" y="1105.0" width="48.0" height="40.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="409.0" y="1045.0" width="48.0" height="60.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="409.0" y="975.0" width="48.0" height="70.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="409.0" y="915.0" width="48.0" height="60.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="842.0" y="832.0" width="40.0" height="30.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="220.0" y="820.0" width="60.0" height="445.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<circle cx="1140.0" cy="1800.0" r="30.0" fill="#F3E7CF" stroke="#22302F" stroke-width="1.4"/>
+<rect x="444.0" y="1000.0" width="48.0" height="265.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="444.0" y="915.0" width="23.0" height="85.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="828.0" y="820.0" width="10.0" height="8.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="840.0" y="1890.0" width="240.0" height="75.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="220.0" y="2035.0" width="11.0" height="26.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="792.0" y="948.0" width="35.0" height="132.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="448.0" y="1185.0" width="36.0" height="32.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="350.0" y="686.0" width="75.0" height="36.0" fill="#EAD9BC" stroke="#22302F" stroke-width="1.3" />
+<rect x="690.0" y="364.0" width="78.0" height="5.0" fill="#22302F" stroke="#22302F" stroke-width="1.3" />
+<rect x="690.0" y="470.0" width="78.0" height="5.0" fill="#22302F" stroke="#22302F" stroke-width="1.3" />
+<rect x="990.0" y="844.0" width="170.0" height="163.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="540.0" y="1666.0" width="140.0" height="22.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="926.0" y="736.0" width="76.0" height="70.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="858.0" y="655.0" width="60.0" height="150.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<circle cx="1015.0" cy="1055.0" r="13.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.4"/>
+<rect x="768.0" y="364.0" width="78.0" height="5.0" fill="#22302F" stroke="#22302F" stroke-width="1.3" />
+<rect x="768.0" y="470.0" width="78.0" height="5.0" fill="#22302F" stroke="#22302F" stroke-width="1.3" />
+<rect x="780.0" y="2072.0" width="370.0" height="36.0" fill="#EAD9BC" stroke="#22302F" stroke-width="1.3" />
+<rect x="225.0" y="686.0" width="120.0" height="34.0" fill="#EAD9BC" stroke="#22302F" stroke-width="1.3" />
+<rect x="220.0" y="820.0" width="30.0" height="445.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="889.0" y="902.0" width="50.0" height="50.0" fill="#D7D5CF" stroke="#22302F" stroke-width="1.3" />
+<rect x="530.0" y="1290.0" width="10.0" height="350.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="846.0" y="364.0" width="78.0" height="5.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="846.0" y="470.0" width="78.0" height="5.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="820.0" y="1920.0" width="30.0" height="30.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="1070.0" y="1920.0" width="30.0" height="30.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="915.0" y="820.0" width="190.0" height="10.0" fill="#CFDACB" stroke="#22302F" stroke-width="1.3" />
+<rect x="548.0" y="1850.0" width="16.0" height="136.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="282.0" y="1970.0" width="266.0" height="16.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="415.0" y="1882.0" width="133.0" height="16.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="430.0" y="742.0" width="110.0" height="16.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="540.0" y="710.0" width="32.0" height="1140.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="576.0" y="710.0" width="32.0" height="940.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="550.0" y="485.0" width="100.0" height="95.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="538.0" y="1700.0" width="36.0" height="90.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="919.0" y="358.8" width="5.0" height="7.5" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="1044.0" y="255.0" width="5.0" height="217.5" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="924.0" y="470.0" width="122.5" height="5.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="540.0" y="580.0" width="125.0" height="130.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="782.0" y="1135.0" width="310.0" height="6.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="830.0" y="854.0" width="285.0" height="4.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="715.0" y="1125.0" width="50.0" height="40.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="1105.0" y="1125.0" width="50.0" height="40.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="846.0" y="356.0" width="78.0" height="5.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="768.0" y="356.0" width="78.0" height="5.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="690.0" y="356.0" width="78.0" height="5.0" fill="none" stroke="#22302F" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="230.0" y="528.0" width="140.0" height="110.0" fill="#fff" stroke="#22302F" stroke-width="1.4" />
+<polyline points="230.0,638.0 370.0,528.0" fill="none" stroke="#22302F" stroke-width="0.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="230.0,528.0 370.0,638.0" fill="none" stroke="#22302F" stroke-width="0.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="300.0" y="592.9" font-size="14" text-anchor="middle" font-weight="700" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >LIFT</text>
+<circle cx="638.0" cy="1955.0" r="75.0" fill="none" stroke="#2F6E8E" stroke-width="1.4"/>
+<text x="638.0" y="2004.2" font-size="12" text-anchor="middle" font-weight="400" fill="#2F6E8E" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >turning 1.50</text>
+<rect x="195.0" y="490.0" width="25.0" height="1650.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="195.0" y="2110.0" width="985.0" height="30.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="220.0" y="490.0" width="325.0" height="20.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="655.0" y="490.0" width="395.0" height="20.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="1050.0" y="490.0" width="115.0" height="20.0" fill="#DCEBF0" stroke="#22302F" stroke-width="1" />
+<rect x="1165.0" y="490.0" width="15.0" height="20.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="220.0" y="1810.0" width="12.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="317.0" y="1810.0" width="213.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="370.0" y="2102.0" width="10.0" height="8.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="370.0" y="2020.0" width="10.0" height="22.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="370.0" y="1905.0" width="10.0" height="40.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="370.0" y="1820.0" width="10.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="380.0" y="2028.0" width="140.0" height="7.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="380.0" y="1921.0" width="140.0" height="7.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="520.0" y="1820.0" width="10.0" height="290.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="520.0" y="1803.0" width="10.0" height="7.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="520.0" y="1679.0" width="10.0" height="11.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="530.0" y="1865.0" width="14.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="644.0" y="1865.0" width="101.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="735.0" y="1875.0" width="10.0" height="235.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="760.0" y="1835.0" width="10.0" height="40.0" fill="#6FA0AE" stroke="#6FA0AE" stroke-width="1" />
+<rect x="760.0" y="1656.0" width="10.0" height="39.0" fill="#6FA0AE" stroke="#6FA0AE" stroke-width="1" />
+<rect x="745.0" y="1865.0" width="15.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="530.0" y="1656.0" width="230.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="195.0" y="480.0" width="295.0" height="10.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="515.0" y="1265.0" width="15.0" height="405.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="360.0" y="1418.0" width="14.0" height="252.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="220.0" y="1662.0" width="30.0" height="8.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="330.0" y="1662.0" width="30.0" height="8.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="220.0" y="1265.0" width="300.0" height="10.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="220.0" y="810.0" width="70.0" height="10.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="375.0" y="810.0" width="170.0" height="10.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="655.0" y="810.0" width="65.0" height="10.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="815.0" y="810.0" width="365.0" height="10.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="520.0" y="790.0" width="10.0" height="20.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="520.0" y="675.0" width="10.0" height="25.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="220.0" y="675.0" width="310.0" height="10.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="380.0" y="625.0" width="10.0" height="50.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="380.0" y="510.0" width="10.0" height="25.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="675.0" y="635.0" width="10.0" height="175.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="675.0" y="510.0" width="10.0" height="25.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="845.0" y="625.0" width="10.0" height="185.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="845.0" y="510.0" width="10.0" height="30.0" fill="#5B6664" stroke="#5B6664" stroke-width="1" />
+<rect x="515.0" y="1650.0" width="21.0" height="29.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="515.0" y="1222.0" width="21.0" height="43.0" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<rect x="515.0" y="796.2" width="21.0" height="29.8" fill="#22302F" stroke="#22302F" stroke-width="1" />
+<polyline points="1180.0,2170.0 1180.0,200.0" fill="none" stroke="#B4472B" stroke-width="3" stroke-dasharray="26 8 6 8" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1197.0" y="354.9" font-size="14" text-anchor="middle" font-weight="400" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(90 1197.0 350.0)">section plane of the model</text>
+<polyline points="530.0,1685.0 1180.0,1685.0" fill="none" stroke="#8A928E" stroke-width="1" stroke-dasharray="10 6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="530.0,1655.0 1180.0,1655.0" fill="none" stroke="#8A928E" stroke-width="1" stroke-dasharray="10 6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="530.0,1255.0 1180.0,1255.0" fill="none" stroke="#8A928E" stroke-width="1" stroke-dasharray="10 6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="530.0,1225.0 1180.0,1225.0" fill="none" stroke="#8A928E" stroke-width="1" stroke-dasharray="10 6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="530.0,825.0 1180.0,825.0" fill="none" stroke="#8A928E" stroke-width="1" stroke-dasharray="10 6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="530.0,795.0 1180.0,795.0" fill="none" stroke="#8A928E" stroke-width="1" stroke-dasharray="10 6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="775.0" y="1615.0" width="115.0" height="250.0" fill="#4F8A4C" stroke="#4F8A4C" stroke-width="1.4" fill-opacity=".13" stroke-dasharray="8 5"/>
+<text x="878.0" y="1744.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4F8A4C" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 878.0 1740.0)">kept clear for the way out</text>
+<rect x="400.0" y="525.0" width="90.0" height="140.0" fill="#4F8A4C" stroke="#4F8A4C" stroke-width="1.4" fill-opacity=".13" stroke-dasharray="8 5"/>
+<text x="445.0" y="599.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4F8A4C" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >refuge,</text>
+<text x="445.0" y="613.4" font-size="12" text-anchor="middle" font-weight="400" fill="#4F8A4C" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >call point</text>
+<rect x="667.0" y="816.5" width="14.0" height="7.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1" />
+<text x="684.0" y="839.8" font-size="11" text-anchor="start" font-weight="400" fill="#2F6E8E" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >push pad, door drive</text>
+<rect x="526.5" y="679.5" width="7.0" height="14.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1" />
+<rect x="227.0" y="1805.0" width="95.0" height="4.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1" />
+<rect x="317.0" y="1805.0" width="95.0" height="4.0" fill="none" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="539.0" y="1859.0" width="110.0" height="5.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1" />
+<rect x="643.0" y="1859.0" width="110.0" height="5.0" fill="none" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="520.0,1801.0 520.0,1692.0 512.9,1692.2 505.8,1692.9 498.7,1694.1 491.8,1695.7 485.0,1697.8 478.3,1700.3 471.8,1703.2 465.5,1706.6 459.4,1710.4 453.6,1714.5 448.1,1719.0 442.9,1723.9 438.0,1729.1 433.5,1734.6 429.4,1740.4 425.6,1746.5 422.2,1752.8 419.3,1759.3 416.8,1766.0 414.7,1772.8 413.1,1779.7 411.9,1786.8 411.2,1793.9 411.0,1801.0 520.0,1801.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="520.0,1801.0 411.0,1801.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="370.0,2020.0 370.0,1945.0 364.6,1945.2 359.1,1945.8 353.8,1946.8 348.5,1948.2 343.3,1949.9 338.3,1952.0 333.4,1954.5 328.8,1957.3 324.3,1960.5 320.1,1964.0 316.2,1967.7 312.5,1971.8 309.2,1976.1 306.2,1980.6 303.5,1985.4 301.1,1990.3 299.2,1995.4 297.6,2000.6 296.3,2005.9 295.5,2011.3 295.1,2016.7 295.0,2022.2 295.4,2027.6 296.1,2033.0 370.0,2020.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="370.0,2020.0 296.1,2033.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="370.0,1905.0 370.0,1830.0 364.6,1830.2 359.1,1830.8 353.8,1831.8 348.5,1833.2 343.3,1834.9 338.3,1837.0 333.4,1839.5 328.8,1842.3 324.3,1845.5 320.1,1849.0 316.2,1852.7 312.5,1856.8 309.2,1861.1 306.2,1865.6 303.5,1870.4 301.1,1875.3 299.2,1880.4 297.6,1885.6 296.3,1890.9 295.5,1896.3 295.1,1901.7 295.0,1907.2 295.4,1912.6 296.1,1918.0 370.0,1905.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="370.0,1905.0 296.1,1918.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="370.0,2102.0 370.0,2042.0 366.1,2042.1 362.2,2042.5 358.3,2043.2 354.5,2044.0 350.7,2045.2 347.0,2046.6 343.5,2048.2 340.0,2050.0 336.7,2052.1 333.5,2054.4 330.4,2056.9 327.6,2059.6 324.9,2062.4 322.4,2065.5 320.1,2068.7 318.0,2072.0 316.2,2075.5 314.6,2079.0 313.2,2082.7 312.0,2086.5 311.2,2090.3 310.5,2094.2 310.1,2098.1 310.0,2102.0 370.0,2102.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="370.0,2102.0 310.0,2102.0" fill="none" stroke="#2F6E8E" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="760.0,1835.0 760.0,1740.0 753.8,1740.2 747.6,1740.8 741.5,1741.8 735.4,1743.2 729.5,1745.0 723.6,1747.2 718.0,1749.8 712.5,1752.7 707.2,1756.0 702.2,1759.6 697.4,1763.6 692.8,1767.8 688.6,1772.4 684.6,1777.2 681.0,1782.2 677.7,1787.5 674.8,1793.0 672.2,1798.6 670.0,1804.5 668.2,1810.4 666.8,1816.5 665.8,1822.6 665.2,1828.8 665.0,1835.0 760.0,1835.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="760.0,1835.0 665.0,1835.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="760.0,1695.0 760.0,1740.0 757.1,1739.9 754.1,1739.6 751.2,1739.1 748.4,1738.5 745.5,1737.6 742.8,1736.6 740.1,1735.4 737.5,1734.0 735.0,1732.4 732.6,1730.7 730.3,1728.8 728.2,1726.8 726.2,1724.7 724.3,1722.4 722.6,1720.0 721.0,1717.5 719.6,1714.9 718.4,1712.2 717.4,1709.5 716.5,1706.6 715.9,1703.8 715.4,1700.9 715.1,1697.9 715.0,1695.0 760.0,1695.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="760.0,1695.0 715.0,1695.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="250.0,1670.0 330.0,1670.0 329.8,1675.2 329.3,1680.4 328.5,1685.6 327.3,1690.7 325.8,1695.7 323.9,1700.6 321.7,1705.4 319.3,1710.0 316.5,1714.4 313.5,1718.7 310.1,1722.7 306.6,1726.6 302.7,1730.1 298.7,1733.5 294.4,1736.5 290.0,1739.3 285.4,1741.7 280.6,1743.9 275.7,1745.8 270.7,1747.3 265.6,1748.5 260.4,1749.3 255.2,1749.8 250.0,1750.0 250.0,1670.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="250.0,1670.0 250.0,1750.0" fill="none" stroke="#2F6E8E" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="655.0,810.0 545.0,810.0 545.2,802.8 545.9,795.6 547.1,788.5 548.7,781.5 550.8,774.6 553.4,767.9 556.3,761.3 559.7,755.0 563.5,748.9 567.7,743.0 572.3,737.5 577.2,732.2 582.5,727.3 588.0,722.7 593.9,718.5 600.0,714.7 606.3,711.3 612.9,708.4 619.6,705.8 626.5,703.7 633.5,702.1 640.6,700.9 647.8,700.2 655.0,700.0 655.0,810.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="655.0,810.0 655.0,700.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="545.0,490.0 655.0,490.0 654.8,482.8 654.1,475.6 652.9,468.5 651.3,461.5 649.2,454.6 646.6,447.9 643.7,441.3 640.3,435.0 636.5,428.9 632.3,423.0 627.7,417.5 622.8,412.2 617.5,407.3 612.0,402.7 606.1,398.5 600.0,394.7 593.7,391.3 587.1,388.4 580.4,385.8 573.5,383.7 566.5,382.1 559.4,380.9 552.2,380.2 545.0,380.0 545.0,490.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="545.0,490.0 545.0,380.0" fill="none" stroke="#E0A21B" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="467.5,823.5 467.5,913.5 461.9,913.3 456.4,912.8 450.9,912.0 445.5,910.8 440.1,909.2 434.9,907.4 429.8,905.2 424.8,902.7 420.0,899.9 415.3,896.8 410.9,893.5 406.7,889.9 402.7,886.0 399.0,881.9 395.5,877.5 392.3,873.0 389.4,868.2 386.8,863.3 384.5,858.2 382.5,853.0 380.8,847.7 379.5,842.3 378.5,836.9 377.8,831.3 467.5,823.5" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="467.5,823.5 377.8,831.3" fill="none" stroke="#2F6E8E" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="285.0" y="805.0" width="95.0" height="4.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1" />
+<rect x="375.0" y="805.0" width="95.0" height="4.0" fill="none" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="520.0,700.0 520.0,790.0 514.1,789.8 508.3,789.2 502.4,788.3 496.7,786.9 491.1,785.2 485.6,783.1 480.2,780.7 475.0,777.9 470.0,774.8 465.2,771.4 460.7,767.7 456.4,763.6 452.3,759.3 448.6,754.8 445.2,750.0 442.1,745.0 439.3,739.8 436.9,734.4 434.8,728.9 433.1,723.3 431.7,717.6 430.8,711.7 430.2,705.9 430.0,700.0 520.0,700.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="520.0,700.0 430.0,700.0" fill="none" stroke="#2F6E8E" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="685.0,535.0 685.0,635.0 691.5,634.8 698.1,634.1 704.5,633.1 710.9,631.6 717.1,629.7 723.3,627.4 729.2,624.7 735.0,621.6 740.6,618.1 745.9,614.3 750.9,610.2 755.7,605.7 760.2,600.9 764.3,595.9 768.1,590.6 771.6,585.0 774.7,579.2 777.4,573.3 779.7,567.1 781.6,560.9 783.1,554.5 784.1,548.1 784.8,541.5 785.0,535.0 685.0,535.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="685.0,535.0 785.0,535.0" fill="none" stroke="#2F6E8E" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="855.0,540.0 855.0,625.0 860.6,624.8 866.1,624.3 871.6,623.4 877.0,622.1 882.3,620.5 887.5,618.5 892.6,616.2 897.5,613.6 902.2,610.7 906.7,607.4 911.0,603.9 915.1,600.1 918.9,596.0 922.4,591.7 925.7,587.2 928.6,582.5 931.2,577.6 933.5,572.5 935.5,567.3 937.1,562.0 938.4,556.6 939.3,551.1 939.8,545.6 940.0,540.0 855.0,540.0" fill="#2F6E8E" stroke="#2F6E8E" stroke-width="1.4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" fill-opacity=".14"/>
+<polyline points="855.0,540.0 940.0,540.0" fill="none" stroke="#2F6E8E" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="376.5" y="579.0" width="2.5" height="47.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1" />
+<rect x="376.5" y="624.0" width="2.5" height="47.0" fill="none" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="373.0" y="534.0" width="2.5" height="47.0" fill="#E0A21B" stroke="#E0A21B" stroke-width="1" />
+<rect x="373.0" y="624.0" width="2.5" height="47.0" fill="none" stroke="#E0A21B" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="485.0" y="1982.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Pan 1</text>
+<text x="485.0" y="1877.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Pan 2</text>
+<text x="497.5" y="2072.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Cleaner's</text>
+<text x="497.5" y="2085.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >sink</text>
+<text x="266.0" y="2092.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Washroom basin</text>
+<text x="225.5" y="2051.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 225.5 2048.0)">Hand</text>
+<text x="225.5" y="2064.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 225.5 2048.0)">dryer</text>
+<text x="585.0" y="2076.3" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 585.0 2072.5)">Accessible</text>
+<text x="585.0" y="2089.3" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 585.0 2072.5)">pan</text>
+<text x="544.0" y="1999.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Hand rinse</text>
+<text x="544.0" y="2012.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >basin</text>
+<text x="713.5" y="2073.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Washbasin</text>
+<text x="610.0" y="1681.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Coat hooks</text>
+<text x="965.0" y="2094.6" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Selector's records</text>
+<text x="960.0" y="1932.0" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Selector and sound desk</text>
+<text x="560.0" y="1469.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Banquette</text>
+<text x="625.5" y="1589.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >table</text>
+<text x="625.5" y="1469.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >table</text>
+<text x="625.5" y="1349.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >table</text>
+<text x="935.0" y="1259.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Table 1</text>
+<text x="1100.0" y="1259.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Table 2</text>
+<text x="935.0" y="1514.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Table 3</text>
+<text x="1100.0" y="1514.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Table 4</text>
+<text x="1140.0" y="1797.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Standing</text>
+<text x="1140.0" y="1810.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >table</text>
+<text x="250.0" y="1047.0" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 250.0 1042.5)">Back bar with refrigerators</text>
+<text x="492.5" y="962.1" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 492.5 957.5)">low ledge</text>
+<text x="466.0" y="1205.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >till</text>
+<text x="433.0" y="1209.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 433.0 1205.0)">ice, bottles</text>
+<text x="433.0" y="1122.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >hand</text>
+<text x="433.0" y="1135.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >basin</text>
+<text x="433.0" y="1079.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >washer</text>
+<text x="433.0" y="1014.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >sink</text>
+<text x="433.0" y="949.6" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >bin, keg</text>
+<text x="285.0" y="707.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Bottle racks</text>
+<text x="387.5" y="708.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >empties</text>
+<text x="251.5" y="773.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Ice</text>
+<text x="251.5" y="786.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >machine</text>
+<text x="765.0" y="774.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >platform +0.36</text>
+<text x="1075.0" y="930.0" font-size="13" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Drum kit</text>
+<text x="914.0" y="924.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Double</text>
+<text x="914.0" y="937.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >bass</text>
+<text x="862.0" y="851.5" font-size="13" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >amp</text>
+<text x="809.5" y="1018.5" font-size="13" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 809.5 1014.0)">Stage piano</text>
+<text x="1015.0" y="1058.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >voice</text>
+<text x="972.5" y="860.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Back light bar</text>
+<text x="1010.0" y="828.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Round absorber behind the drums</text>
+<text x="556.0" y="1748.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 556.0 1745.0)">Silencer in the</text>
+<text x="556.0" y="1761.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 556.0 1745.0)">extract duct</text>
+<text x="556.0" y="1921.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 556.0 1918.0)">Toilet extract, along</text>
+<text x="556.0" y="1934.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 556.0 1918.0)">the lobby</text>
+<text x="485.0" y="754.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Stores extract</text>
+<text x="602.5" y="642.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >heat</text>
+<text x="602.5" y="655.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >recovery</text>
+<text x="602.5" y="668.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >(ceiling)</text>
+<text x="929.0" y="1094.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Monitor</text>
+<text x="929.0" y="1107.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >left</text>
+<text x="1044.0" y="1094.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Monitor</text>
+<text x="1044.0" y="1107.8" font-size="11" text-anchor="middle" font-weight="400" fill="#333" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >right</text>
+<text x="740.0" y="1142.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >House loudspeaker,</text>
+<text x="740.0" y="1155.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >left</text>
+<text x="1130.0" y="1142.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >House loudspeaker,</text>
+<text x="1130.0" y="1155.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >right</text>
+<text x="1090.0" y="769.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >sofa</text>
+<text x="964.0" y="768.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Instrument</text>
+<text x="964.0" y="781.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >cases</text>
+<text x="1045.0" y="539.5" font-size="13" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Mirror counter</text>
+<text x="888.0" y="733.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 888.0 730.0)">Wardrobe and</text>
+<text x="888.0" y="746.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 888.0 730.0)">instrument rack</text>
+<text x="1122.5" y="312.9" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >Planter in</text>
+<text x="1122.5" y="325.8" font-size="11" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >the court</text>
+<text x="370.0" y="1712.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >ARRIVAL</text>
+<text x="660.0" y="1819.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >SOUND LOBBY</text>
+<text x="310.0" y="2039.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >WASHROOM</text>
+<text x="410.0" y="1982.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >WC 1</text>
+<text x="410.0" y="1878.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >WC 2</text>
+<text x="650.0" y="1899.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >ACCESSIBLE WC</text>
+<text x="1140.0" y="2020.6" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >SELECTOR</text>
+<text x="1140.0" y="2039.5" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >11 m2</text>
+<text x="980.0" y="1660.6" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >STANDING ROOM</text>
+<text x="980.0" y="1679.5" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >10 m2</text>
+<text x="910.0" y="1380.6" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >LISTENING BAR AND VENUE</text>
+<text x="910.0" y="1399.5" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >35 m2</text>
+<text x="347.0" y="1095.6" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >BAR</text>
+<text x="347.0" y="1114.5" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >12 m2</text>
+<text x="380.0" y="769.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >DRINKS STORE</text>
+<text x="605.0" y="719.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >CORRIDOR</text>
+<text x="760.0" y="654.2" font-size="12" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >BACKSTAGE</text>
+<text x="1110.0" y="660.6" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >GREEN ROOM</text>
+<text x="1110.0" y="679.5" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >10 m2</text>
+<text x="605.0" y="340.6" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >COURT</text>
+<text x="605.0" y="359.5" font-size="16" text-anchor="middle" font-weight="700" fill="#B4472B" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >16 m2</text>
+<polyline points="220.0,210.0 520.0,210.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="215.0,215.0 225.0,205.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="515.0,215.0 525.0,205.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="370.0" y="203.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >3.00</text>
+<polyline points="530.0,210.0 1180.0,210.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="525.0,215.0 535.0,205.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1175.0,215.0 1185.0,205.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="855.0" y="203.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >6.50</text>
+<polyline points="165.0,2110.0 165.0,510.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="160.0,2115.0 170.0,2105.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="160.0,515.0 170.0,505.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="154.0" y="1314.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 154.0 1310.0)">16.00</text>
+<polyline points="280.0,1080.0 409.0,1080.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="275.0,1085.0 285.0,1075.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="404.0,1085.0 414.0,1075.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="344.5" y="1073.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >work aisle 1.29</text>
+<polyline points="536.0,935.0 710.0,935.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="531.0,940.0 541.0,930.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="705.0,940.0 715.0,930.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="623.0" y="928.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >passage 1.74</text>
+<polyline points="710.0,1070.0 1178.0,1070.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="705.0,1075.0 715.0,1065.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1173.0,1075.0 1183.0,1065.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="944.0" y="1063.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >stage 4.68</text>
+<polyline points="722.0,1120.0 722.0,820.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="717.0,1125.0 727.0,1115.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="717.0,825.0 727.0,815.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="711.0" y="974.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 711.0 970.0)">3.00</text>
+<polyline points="706.0,1465.0 855.0,1465.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="701.0,1470.0 711.0,1460.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="850.0,1470.0 860.0,1460.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="780.5" y="1458.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >1.49</text>
+<polyline points="795.0,1835.0 795.0,1695.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="790.0,1840.0 800.0,1830.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="790.0,1700.0 800.0,1690.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="784.0" y="1769.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 784.0 1765.0)">1.40</text>
+<polyline points="220.0,1420.0 360.0,1420.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="215.0,1425.0 225.0,1415.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="355.0,1425.0 365.0,1415.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="290.0" y="1413.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >1.40</text>
+<polyline points="374.0,1420.0 514.0,1420.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="369.0,1425.0 379.0,1415.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="509.0,1425.0 519.0,1415.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="444.0" y="1413.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >1.40</text>
+<polyline points="530.0,2100.0 735.0,2100.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="525.0,2105.0 535.0,2095.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="730.0,2105.0 740.0,2095.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="632.5" y="2093.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >2.05</text>
+<polyline points="720.0,2110.0 720.0,1875.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="715.0,2115.0 725.0,2105.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="715.0,1880.0 725.0,1870.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="709.0" y="1997.4" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 709.0 1992.5)">2.35</text>
+<polyline points="545.0,775.0 655.0,775.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="540.0,780.0 550.0,770.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="650.0,780.0 660.0,770.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="600.0" y="768.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >1.10</text>
+<polyline points="444.0,1245.0 492.0,1245.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="439.0,1250.0 449.0,1240.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="487.0,1250.0 497.0,1240.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="468.0" y="1238.9" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >top 0.48</text>
+<polyline points="515.0,915.0 515.0,826.0" fill="none" stroke="#22302F" stroke-width="1.2" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="510.0,920.0 520.0,910.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="510.0,831.0 520.0,821.0" fill="none" stroke="#22302F" stroke-width="1.8" stroke-dasharray="" stroke-linejoin="round" stroke-linecap="round" />
+<text x="504.0" y="875.4" font-size="14" text-anchor="middle" font-weight="400" fill="#22302F" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" transform="rotate(-90 504.0 870.5)">0.89</text>
+<circle cx="402.0" cy="1316.0" r="35.0" fill="none" stroke="#8A928E" stroke-width="1.2"/>
+<circle cx="478.0" cy="1316.0" r="35.0" fill="none" stroke="#8A928E" stroke-width="1.2"/>
+<rect x="315.0" y="1362.0" width="40.0" height="44.0" fill="none" stroke="#8A928E" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="365.0" y="1362.0" width="40.0" height="44.0" fill="none" stroke="#8A928E" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="415.0" y="1362.0" width="40.0" height="44.0" fill="none" stroke="#8A928E" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="465.0" y="1362.0" width="40.0" height="44.0" fill="none" stroke="#8A928E" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="290.0" y="1301.8" font-size="11" text-anchor="middle" font-weight="400" fill="#8A928E" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >on concert nights:</text>
+<text x="290.0" y="1314.8" font-size="11" text-anchor="middle" font-weight="400" fill="#8A928E" paint-order="stroke" stroke="#FBF7EE" stroke-width="4" stroke-linejoin="round" >two tables, four chairs</text>
+<g transform="translate(369.0 1205.0) rotate(90) scale(1.00)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(369.0 1010.0) rotate(90) scale(0.93)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(518.0 1136.0) rotate(-90) scale(0.97)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(562.0 1585.0) rotate(90) scale(0.94)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(562.0 1345.0) rotate(90) scale(1.02)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(877.0 1300.0) rotate(30) scale(0.95)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(562.0 1465.0) rotate(90) scale(0.99)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(877.0 1555.0) rotate(30) scale(0.97)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(950.0 1735.0) rotate(0) scale(1.03)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(1082.0 1785.0) rotate(30) scale(0.93)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(1015.0 1024.0) rotate(180) scale(0.96)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(886.0 893.0) rotate(168) scale(1.04)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(1075.0 882.0) rotate(180) scale(1.00)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(758.0 1014.0) rotate(90) scale(0.97)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(960.0 1993.0) rotate(0) scale(0.98)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+<g transform="translate(1030.0 755.0) rotate(0) scale(0.97)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/><path d="M-13 -8 v-30 M13 -8 v-30" stroke="#22302F" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g transform="translate(608.0 546.0) rotate(180) scale(0.95)"><ellipse rx="24" ry="14" fill="#fff" stroke="#22302F" stroke-width="1.8"/><circle r="9.5" cy="-2" fill="#22302F"/></g>
+</svg>
