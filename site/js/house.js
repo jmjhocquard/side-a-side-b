@@ -3,13 +3,16 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { VERT, SOLID, GLASS, GROUND_V, GROUND_F, CAP_V, CAP_F } from './shader.js';
+import { VERT, SOLID, GLASS, GROUND_V, GROUND_F, CAP_V, CAP_F, MIRROR_V, MIRROR_F } from './shader.js';
 
 const V3 = THREE.Vector3, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
 const toWorld = p => new V3(p[0], p[2], -p[1]), toHouse = v => [v.x, -v.z, v.y];                        // the model is drawn z up, three.js thinks y up
 const TURN = new THREE.Quaternion().setFromAxisAngle(new V3(1, 0, 0), -Math.PI / 2), EYE = 1.58;
 const ROOMS = ['outside', 'shop', 'loft', 'venue', 'stores', 'backstage', 'stair', 'context'];
+const DEEP = new Set(['venue', 'backstage', 'stores']);      // rooms that do not see the evening come
+const SPOTS = { venue: [['bar', 0, 5.3, 8.4, 12.95]], backstage: [['washroom', 0, 3, -1, 2.95], ['wc', 3, 5.3, -1, 2.95], ['green', 6.4, 9.62, 12.95, 16]] };      // spot, x from, x to, y from, y to
 const SPOT_OF = { outside: 'outside', shop: 'shop', loft: 'loft', venue: 'venue', stores: 'stores', backstage: 'backstage', stair: 'stair', context: 'outside' };
+const TRIM = { outside: [.08, .22], shop: [.06, .3], venue: [.27, .27] };      // what the page lacks in brightness against the rendered pictures, measured by day and by night
 const PLACE = { outside: { ev: 0, wb: 0 }, shop: { ev: -.05, wb: 5750 }, loft: { ev: -.05, wb: 5750 }, stair: { ev: .15, wb: 5600 }, stores: { ev: 0, wb: 5750 }, venue: { ev: .8, wb: 4900 }, backstage: { ev: .5, wb: 5400 } };
 
 const VIEWS = { Over_Loft: { p: [27, -9, 24], at: [5.0, 6.6, .9], lens: 40 }, Over_Shop: { p: [27, -8.5, 27], at: [4.7, 7.4, -1.5], lens: 41 }, Over_Venue: { p: [26, -7.5, 25], at: [4.7, 8.2, -4.1], lens: 43 }, Front: { p: [4.6, -34, 5], at: [4.6, 0, 1.6], lens: 50 }, Cut: { p: [66, 9.15, 1.85], at: [4.6, 9.15, 1.85], lens: 80 }, Lane: { p: [-14, 44, 17], at: [4.6, 12, 0], lens: 50 } };
@@ -56,7 +59,7 @@ export class House extends EventTarget {
     const [lut, envD, envN, ...low] = await Promise.all([this.bin(m.lut.file), this.layers(m.env.day.file, 512, 256), this.layers(m.env.night.file, 512, 256), ...m.prints.map(p => this.picture(p.low, { srgb: true, mips: true }))]);
     const L = new THREE.Data3DTexture(new Uint8Array(lut), m.lut.n, m.lut.n, m.lut.n); L.minFilter = L.magFilter = THREE.LinearFilter; L.unpackAlignment = 1; L.needsUpdate = true;
     const u = this.u = { uMat: { value: mat }, uEnvD: { value: envD }, uEnvN: { value: envN }, uLut: { value: L }, uNight: { value: 0 }, uEv: { value: 1 }, uEnvTop: { value: m.env.day.top }, uCut: { value: 99 }, uTime: { value: 0 }, uEye: { value: new V3() }, uWb: { value: new THREE.Matrix3() }, uGain: { value: ROOMS.map(() => new V3(1, 1, 1)) }, uSpot: { value: ROOMS.map(r => m.env.spots.indexOf(SPOT_OF[r])) }, uRef: { value: ROOMS.map(() => new THREE.Vector2(.5, .2)) }, uEyeOut: { value: 1 }, uP0: { value: low[0] }, uP1: { value: low[1] }, uP2: { value: low[2] }, uP3: { value: low[3] } };
-    this.reference(envD, envN); this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.black = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); this.black.needsUpdate = true; this.pages = {};
+    this.reference(envD, envN); this.mirrors(m.mirrors); this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.black = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); this.black.needsUpdate = true; this.pages = {};
     this.resize(); await this.part('core', ['out', 'core', 'core_up', 'core_low']); this.ground(); this.cap(); this.say('ready'); this.touch(4); this.probe = [];
     for (const [f, pages] of [['moving', ['moving']], ['shop', ['shop']], ['records_shop', []], ['loft', ['loft']], ['venue', ['venue']], ['records_loft', []], ['records_venue', []], ['context', []]]) { try { await this.part(f, pages); this.say('part', f); } catch (e) { console.warn('part', f, e); this.say('missing', f); } }
     const late = async (name, f) => { try { await f(); } catch (e) { console.warn(name, e); this.say('missing', name); } };      // what fails from here on leaves the house standing
@@ -64,7 +67,7 @@ export class House extends EventTarget {
     for (let k = 0; k < m.prints.length; k++) { if (this.small && k === 0) continue; await late('prints', async () => { const t = await this.picture(m.prints[k].file, { srgb: true, mips: true }), old = this.u['uP' + k].value; this.u['uP' + k].value = t; this.touch(3); setTimeout(() => old.dispose(), 400); }); }
     this.say('sharp');
   }
-  reference(a, b) { const f = t => { const d = t.image.data, n = 512 * 256, o = []; for (let l = 0; l < t.image.depth; l++) { let s = 0, c = 0; for (let k = 0; k < n; k += 37) { const i = (l * n + k) * 4, g = q => Math.pow(d[i + q] / 255, 3); s += Math.min(.2126 * g(0) + .7152 * g(1) + .0722 * g(2), .2); c++; } o.push(s / c * this.meta.env.day.top); } return o; }, x = f(a), y = f(b); this.u.uRef.value.forEach((v, i) => { const s = this.u.uSpot.value[i]; v.set(x[s] * .8, y[s] * .8); }); }
+  reference(a, b) { const f = t => { const d = t.image.data, n = 512 * 256, o = []; for (let l = 0; l < t.image.depth; l++) { let s = 0, c = 0; for (let k = 0; k < n; k += 37) { const i = (l * n + k) * 4, g = q => Math.pow(d[i + q] / 255, 3); s += Math.min(.2126 * g(0) + .7152 * g(1) + .0722 * g(2), .2); c++; } o.push(s / c * this.meta.env.day.top); } return o; }, x = f(a), y = f(b); this.refs = () => this.u.uRef.value.forEach((v, i) => { const s = this.u.uSpot.value[i]; v.set(x[s] * .8, y[s] * .8); }); this.refs(); }
   material(name, top, page) {
     const glass = name.includes('glass'), m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: glass ? GLASS : SOLID, uniforms: { ...this.u, uTop: { value: new THREE.Vector4(page?.top[0] ?? 1, page?.top[1] ?? 1, top[0], top[1]) }, uLD: { value: page?.day ?? this.black }, uLN: { value: page?.night ?? this.black } }, side: THREE.DoubleSide, transparent: glass, depthWrite: !glass }); return m;
   }
@@ -113,13 +116,18 @@ export class House extends EventTarget {
     if (x < 0 || x > 9.62 || y < 0 || y > 16) return 'outside'; const lv = z < .2 ? 'B' : z < 3.3 ? 'G' : 'L'; if (x < 3.02 && y > 4.38 && y < 8.4) return 'stair';
     if (lv === 'L') return 'loft'; if (lv === 'G') return y > 13.05 ? 'stores' : 'shop'; return y > 12.95 || (x < 3 && y < 2.95) ? 'backstage' : 'venue';
   }
+  // Things reflect the panorama of the spot where one stands: the bar, a washroom, the green room.
+  around(h) {
+    const near = z => { const all = SPOTS[z], k = this.mode === 'inside' && this.room === z ? all.find(([, x0, x1, y0, y1]) => h[0] > x0 && h[0] < x1 && h[1] > y0 && h[1] < y1) : null, i = this.meta.env.spots.indexOf(k ? k[0] : SPOT_OF[z]), j = ROOMS.indexOf(z), s = this.u.uSpot.value; if (i >= 0 && s[j] !== i) { s[j] = i; this.refs(); this.touch(2); } };
+    near('venue'); near('backstage');
+  }
   expose(dt, now) {
     const h = toHouse(this.camera.position); this.room = this.mode === 'inside' ? this.roomAt(h) : 'outside'; const fix = this.fixed, p = fix || PLACE[this.room], k = now ? 1 : 1 - Math.exp(-dt * 2.6), N = this.night; let moved = false;
-    const ev = p.ev + (this.mode === 'orbit' ? .3 * N : 0); if (Math.abs(ev - this.ev) > .003) { this.ev = mix(this.ev, ev, k); moved = true; }
-    const wbs = this.meta.wb, at = t => { if (!t) return [1, 0, 0, 0, 1, 0, 0, 0, 1]; const c = String(t); const m = wbs[c] || wbs[Object.keys(wbs).sort((a, b) => Math.abs(a - t) - Math.abs(b - t))[0]]; return m.flat(); }, a = at(p.wb), b = p.wb ? at(p.wb - 700) : a, w = a.map((v, i) => mix(v, b[i], N)); if (!this.wbNow) this.wbNow = w; let d = 0; this.wbNow = this.wbNow.map((v, i) => { const n = mix(v, w[i], k); d = Math.max(d, Math.abs(w[i] - v)); return n; }); if (d > .002) moved = true;
+    const trim = this.mode === 'inside' && TRIM[this.room] || [0, 0], ev = p.ev + mix(trim[0], trim[1], N) + (this.mode === 'orbit' ? .3 * N : 0); if (Math.abs(ev - this.ev) > .003) { this.ev = mix(this.ev, ev, k); moved = true; }
+    const wbs = this.meta.wb, at = t => { if (!t) return [1, 0, 0, 0, 1, 0, 0, 0, 1]; const c = String(t); const m = wbs[c] || wbs[Object.keys(wbs).sort((a, b) => Math.abs(a - t) - Math.abs(b - t))[0]]; return m.flat(); }, a = at(p.wb), b = p.wb && !DEEP.has(this.room) ? at(p.wb - 700) : a, w = a.map((v, i) => mix(v, b[i], N)); if (!this.wbNow) this.wbNow = w; let d = 0; this.wbNow = this.wbNow.map((v, i) => { const n = mix(v, w[i], k); d = Math.max(d, Math.abs(w[i] - v)); return n; }); if (d > .002) moved = true;
     this.u.uEv.value = Math.pow(2, this.ev); this.u.uWb.value.set(...this.wbNow);
     this.u.uEyeOut.value = this.mode === 'orbit' ? 1 : 0;
-    ROOMS.forEach((r, i) => { let g = 1; if (this.mode === 'orbit' && r !== 'outside' && r !== 'context') g = mix({ shop: 2.0, loft: 2.0, venue: 3.0, stores: 2.0, backstage: 2.6, stair: 2.2 }[r], { shop: 1.5, loft: 1.5, venue: 2.4, stores: 1.6, backstage: 2.0, stair: 1.7 }[r], N); else if (this.mode === 'inside' && r === 'outside' && this.room !== 'outside') g = mix(.55, 1.6, N); this.u.uGain.value[i].setScalar(g); });
+    this.around(h); ROOMS.forEach((r, i) => { let g = 1; if (this.mode === 'orbit' && r !== 'outside' && r !== 'context') g = mix({ shop: 2.0, loft: 2.0, venue: 3.0, stores: 2.0, backstage: 2.6, stair: 2.2 }[r], { shop: 1.5, loft: 1.5, venue: 2.4, stores: 1.6, backstage: 2.0, stair: 1.7 }[r], N); else if (this.mode === 'inside' && r === 'outside' && this.room !== 'outside') g = mix(.55, 1.6, N); this.u.uGain.value[i].setScalar(g); });
     return moved;
   }
   resize() { const w = this.canvas.parentElement.clientWidth, h = this.canvas.parentElement.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.fit(); this.touch(3); }
@@ -189,6 +197,19 @@ export class House extends EventTarget {
   timing() { const g = this.renderer.getContext(), t = performance.now(); this.renderer.render(this.scene, this.camera); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); this.probe.push(performance.now() - t); if (this.probe.length < 4) return this.touch(2); const d = this.probe.slice(1).sort((a, b) => a - b)[1]; this.probe = null; this.slowness = Math.round(d); if (d > 450) this.say('slow'); }      // reading one pixel waits until the picture is really finished; without a graphics card that takes seconds
 
   // ---------------------------------------------------------------- one frame, only when there is something new to see
+  // Flat mirrors: while one is in view, the room is drawn a second time as it is seen from behind the glass.
+  mirrors(list) {
+    const dir = a => new V3(a[0], a[2], -a[1]), seen = this.seenIn = { uMap: { value: null }, uSee: { value: new THREE.Matrix4() } };
+    this.panes = (list || []).map(q => { const m = new THREE.Mesh(new THREE.PlaneGeometry(q.w, q.h), new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: MIRROR_V, fragmentShader: MIRROR_F, uniforms: seen })), n = dir(q.n), u = dir(q.u); m.matrixAutoUpdate = true; m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u, n.clone().cross(u), n)); m.position.copy(toWorld(q.c)).addScaledVector(n, .0015); m.n = n; m.visible = false; this.scene.add(m); m.updateMatrixWorld(); return m; });
+  }
+  reflect() {
+    if (!this.panes?.length) return; const c = this.camera, e = c.position; c.updateMatrixWorld(); let best = null, near = 6; this.view ||= new THREE.Frustum(); this.view.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+    for (const m of this.panes) { m.visible = false; const d = e.clone().sub(m.position), l = d.length(); if (this.mode === 'inside' && l < near && d.dot(m.n) > .03 && Math.abs(d.y) < 1.8 && this.view.intersectsObject(m)) { near = l; best = m; } }
+    if (!best) return; const r = this.renderer, z = r.getDrawingBufferSize(new THREE.Vector2()), s = Math.min(1, 1400 / Math.max(z.x, z.y)), t = this.pane ||= new THREE.WebGLRenderTarget(4, 4, { samples: 4 }), n = best.n, flip = v => v.addScaledVector(n, -2 * v.dot(n)), v = this.back ||= new THREE.PerspectiveCamera(); t.setSize(Math.round(z.x * s), Math.round(z.y * s));
+    v.position.copy(e).addScaledVector(n, -2 * e.clone().sub(best.position).dot(n)); v.up.copy(flip(new V3(0, 1, 0).applyQuaternion(c.quaternion))); v.lookAt(flip(new V3(0, 0, -1).applyQuaternion(c.quaternion)).add(v.position)); v.updateMatrixWorld(); v.projectionMatrix.copy(c.projectionMatrix); this.seenIn.uSee.value.multiplyMatrices(v.projectionMatrix, v.matrixWorldInverse);
+    const p = new THREE.Plane().setFromNormalAndCoplanarPoint(n, best.position).applyMatrix4(v.matrixWorldInverse), k = new THREE.Vector4(p.normal.x, p.normal.y, p.normal.z, p.constant), a = v.projectionMatrix.elements, q = new THREE.Vector4((Math.sign(k.x) + a[8]) / a[0], (Math.sign(k.y) + a[9]) / a[5], -1, (1 + a[10]) / a[14]); k.multiplyScalar(2 / k.dot(q)); a[2] = k.x; a[6] = k.y; a[10] = k.z + 1; a[14] = k.w; v.projectionMatrixInverse.copy(v.projectionMatrix).invert();      // nothing between the eye and the glass is drawn
+    this.u.uEye.value.set(...toHouse(v.position)); r.setRenderTarget(t); r.clear(); r.render(this.scene, v); r.setRenderTarget(null); this.u.uEye.value.set(...toHouse(e)); this.seenIn.uMap.value = t.texture; best.visible = true;
+  }
   frame(now) {
     const dt = Math.min(.05, (now - this.last) / 1000); this.last = now; if (!this.u || document.hidden || !this.seen || this.paused) return; let busy = false; this.rest += dt;
     if (Math.abs(this.nightTo - this.night) > .0005) { this.night += clamp(this.nightTo - this.night, -dt / 1.4, dt / 1.4); busy = true; } this.u.uNight.value = this.night;
@@ -196,6 +217,6 @@ export class House extends EventTarget {
     if (this.guide) { this.at = null; if (this.guided(dt)) busy = true; this.touch(1); } else if (this.mode === 'inside' && this.step(dt)) { busy = true; if (this.room !== this.roomAt(toHouse(this.camera.position))) this.say('moved', { room: this.roomAt(toHouse(this.camera.position)) }); }
     if (this.moving.length && this.animate(dt)) busy = true; if (this.expose(dt)) busy = true; this.u.uCut.value = this.cut; if (this.capMesh) { const c = this.meta.cut, l = Math.round((this.cut - c.z0) / c.dz); this.capMesh.visible = this.mode === 'orbit' && l >= 0 && l < c.n; this.capMesh.material.uniforms.uLayer.value = l; this.capMesh.position.z = this.cut; }
     if (busy) { this.touch(1); if (this.mode === 'inside') this.shown(); } else if (this.spin && now - (this.drawn || 0) > 32) this.touch(1);      // a turning record alone: 30 pictures a second, and none after 40 quiet seconds
-    if (this.dirty <= 0) return; this.dirty--; this.drawn = now; this.u.uEye.value.set(...toHouse(this.camera.position)); this.u.uTime.value = this.motion ? now % 1000 / 1000 : 0; if (this.probe) this.timing(); else this.renderer.render(this.scene, this.camera); this.frames = (this.frames || 0) + 1;
+    if (this.dirty <= 0) return; this.dirty--; this.drawn = now; this.u.uEye.value.set(...toHouse(this.camera.position)); this.u.uTime.value = this.motion ? now % 1000 / 1000 : 0; this.reflect(); if (this.probe) this.timing(); else this.renderer.render(this.scene, this.camera); this.frames = (this.frames || 0) + 1;
   }
 }

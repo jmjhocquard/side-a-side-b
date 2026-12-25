@@ -21,7 +21,7 @@ const COMMON = /* glsl */`
 precision highp float; precision highp int; precision highp sampler3D; precision highp sampler2DArray;
 uniform highp sampler2D uMat; uniform sampler2DArray uEnvD, uEnvN; uniform sampler3D uLut; uniform float uNight, uEv, uEnvTop, uCut, uTime; uniform vec3 uEye; uniform mat3 uWb; uniform vec3 uGain[8]; uniform float uSpot[8]; uniform vec2 uRef[8];
 in vec3 vH, vN, vE; in vec2 vUv, vL; flat in vec4 fA, fP, fG, fK; flat in ivec4 fI; out vec4 outColor;
-vec3 cube(vec3 v) { return v * v * v; }
+vec3 cube(vec3 v) { return v * v * v; } vec3 stops(vec3 v) { return exp2((v - 1.) * 11.); }      // points and panoramas: cube root; light maps: eleven stops
 float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
 float hash(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float noise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -56,12 +56,12 @@ void main() {
   else if (kind == 5) { float a = noise(vec3(vUv * vec2(300., 9.), 0.)); c *= mix(.86, 1.12, mix(.5, a, near)); c *= .97 + .06 * noise(vec3(vUv * 3., 2.)); }
   else if (kind == 6) { int s = int(fP.x + .5); vec4 t = s == 0 ? textureGrad(uP0, vUv, dx, dy) : s == 1 ? textureGrad(uP1, vUv, dx, dy) : s == 2 ? textureGrad(uP2, vUv, dx, dy) : textureGrad(uP3, vUv, dx, dy); c = t.rgb; }
   else if (kind == 8) c = strata(vH);
-  vec3 E = (fl & 2) != 0 ? mix(cube(texture(uLD, vL).rgb) * uTop.x, cube(texture(uLN, vL).rgb) * uTop.y, uNight) : vE;
+  vec3 E = (fl & 2) != 0 ? mix(stops(texture(uLD, vL).rgb) * uTop.x, stops(texture(uLN, vL).rgb) * uTop.y, uNight) : vE;
   float nv = max(dot(N, V), 0.), fr = pow(1. - nv, 5.); rough = clamp(rough, .03, 1.); vec3 f0 = mix(vec3(.04), c, metal); vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * fr; float room = mix(uRef[zone].x, uRef[zone].y, uNight), occ = clamp(sqrt(lum(E) / max(room, 1e-4)), 0., 1.);
   vec3 R = reflect(-V, N); if (kind == 7) { vec2 g = normalize(vUv - .5 + 1e-5); R = normalize(R + vec3(g, 0.) * .10 * sin(length(vUv) * 900.)); }
   vec3 spec = env(R, rough, zone) * F; if (fK.w > 0.) spec += env(R, .08, zone) * (.04 + .96 * fr) * fK.w * .8;
   if (kind == 4) spec = E * c * fP.x * pow(1. - nv, 2.) * 1.6;
-  spec *= mix(occ, max(occ, .45), metal); if (metal > .0) spec = mix(spec, c * E, metal * clamp(.15 + rough * 1.3, 0., .85));      // the panoramas hold no lamps, so rough metal also takes the light that falls on it
+  spec *= mix(occ, max(occ, .45), metal); if (metal > .0) { vec3 L = c * E * min(1., 4. * room / max(lum(E), 1e-4)); spec = mix(spec, L, metal * clamp(rough * 1.5 - .15, 0., .85)) + metal * L * (1. - rough) * 1.1 * smoothstep(.5, .98, R.z); }      // the panoramas hold no lamps: rough metal also takes the light that falls on it, smooth metal shows it from above
   if (uCut < 50. || uEyeOut > .5) E += .012;
   vec3 col = c * E * (1. - metal) + spec + fG.rgb; col *= uGain[zone];
   outColor = vec4(finish(col), 1.);
@@ -86,6 +86,11 @@ precision highp float; uniform mat4 modelMatrix, viewMatrix, projectionMatrix; i
 void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 export const GROUND_F = /* glsl */`
 precision highp float; uniform sampler2D uLD, uLN; uniform vec2 uTop; uniform vec3 uPaper; uniform float uNight; in vec2 vUv; in vec3 vW; out vec4 outColor;
-vec3 cube(vec3 v) { return v * v * v; } float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
-void main() { float r = length(vUv - .5) * 2.; float e = mix(lum(cube(texture(uLD, vUv).rgb)) * uTop.x, lum(cube(texture(uLN, vUv).rgb)) * uTop.y, uNight), far = mix(lum(cube(texture(uLD, vec2(.04, .5)).rgb)) * uTop.x, lum(cube(texture(uLN, vec2(.04, .5)).rgb)) * uTop.y, uNight);
+vec3 stops(vec3 v) { return exp2((v - 1.) * 11.); } float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
+void main() { float r = length(vUv - .5) * 2.; float e = mix(lum(stops(texture(uLD, vUv).rgb)) * uTop.x, lum(stops(texture(uLN, vUv).rgb)) * uTop.y, uNight), far = mix(lum(stops(texture(uLD, vec2(.04, .5)).rgb)) * uTop.x, lum(stops(texture(uLN, vec2(.04, .5)).rgb)) * uTop.y, uNight);
   float k = pow(clamp(e / max(far, 1e-4), 0., 1.), .45); outColor = vec4(mix(uPaper, vec3(.02, .03, .055), uNight), clamp((1. - k) * 1.04 - .03, 0., 1.) * mix(.72, .6, uNight) * (1. - smoothstep(.62, .96, r))); }      // only the shadow is drawn: the colour of the floor is the colour of the page`;
+
+export const MIRROR_V = /* glsl */`
+precision highp float; uniform mat4 modelMatrix, viewMatrix, projectionMatrix, uSee; in vec3 position; out vec4 vT; void main() { vec4 w = modelMatrix * vec4(position, 1.); vT = uSee * w; gl_Position = projectionMatrix * viewMatrix * w; }`;
+export const MIRROR_F = /* glsl */`
+precision highp float; uniform sampler2D uMap; in vec4 vT; out vec4 outColor; void main() { outColor = vec4(texture(uMap, vT.xy / vT.w * .5 + .5).rgb * vec3(.945, .955, .95), 1.); }`;

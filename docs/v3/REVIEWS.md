@@ -260,3 +260,21 @@ All 24 places of the browser version were photographed by day and by night with 
 | W1 | Street at night: the right half of the curtain is black | its light had been measured where the cloth hangs by day, while the swaying cloth hid those points at night; cloth and lamps are now held still while the light is measured | holds, Street entrance |
 | W2 | Sleeves in the browsers look black behind the first one | light is now measured 3 and 14 mm under the top edge, not 22 mm, and each sleeve has a row of corners there | holds, Middle aisle, Record shop, Singles corner |
 | W3 | "Rear lane" stands in the air behind the neighbours' roofs | the page has its own place in the lane, at eye height; the test now checks the eye height of every place | holds, Rear lane |
+
+## Round 11: independent look at the browser version
+
+The reviewer compared the 24 places by day, and the six with a night picture also by night, with the rendered pictures. Overall verdict: good and close to the renders, nothing that stops a visitor.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| X1 | Wooden door frames are missing in the shop and the loft, and with them the rod of the entrance curtain | two causes: the linings of all floors lay in the file of the basement, which the page puts away upstairs, and the rod counted as never lit because its light was measured only at its ends inside the wall. Linings now go to the file of their own floor, long parts are divided | frames in shop, stores and loft and the rod are there |
+| X2 | Flat mirrors are blank grey boards, steel looks like grey card | the page draws the room in the mirror one stands in front of; metal reflects the room it is in and shows the lamps above it | five mirrors show the room; duct, taps and grab rails look like metal |
+| X3 | The stem of the floor lamp in the loft glows | light on metal is limited | yes |
+| X4 | Speckles on hanging signs, a beam and a soffit | the noise filter took grain on small surfaces for a pattern and kept it; such surfaces are now evened out one by one | signs, beam and soffit are clean |
+| X5 | Blocky light on plain walls at night | light maps in even steps from dark to bright, less compression | walls are even |
+| X6 | The shop at night is darker than the render | brightness of page and picture measured at 29 pairs; shop and SIDE B raised by a quarter to a third of a stop | every place is now within 15 % of its picture; the rear lane has an eye-level view of its own and no picture to compare |
+| X7 | Floor joints break up into black dots | the joints are dark wood in the light of the floor, no longer black | thin dark lines without dots |
+| X8 | Rooms without windows turn bluish with the evening | they keep their colour | yes |
+| X9 | On the phone, sizes in the walk test break in two lines | no line break inside a size | yes |
+
+A second finding came from my own look at the finished loop film: in dusk and dawn the roof turned dark in one step and showed white specks. The renderer kept the list of lamps from the first frame of a run, and lamps that were off by day joined later. No lamp is ever quite off now; the roof passes from day to night without a step (median brightness 119, 119, 119, 119, 118, 118, 117, 116 over the first eight frames, before: 121, 121, 86). The 88 frames were rendered again.

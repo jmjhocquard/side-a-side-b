@@ -60,7 +60,9 @@ else:
                     if SKIP.search(f) or f.endswith("STATUS.txt"): continue
                     q = put(f, "_z/x" + os.path.splitext(f)[1]); z.write(q, os.path.relpath(f, "blender") if f.startswith("blender") else f); os.remove(q)
         shutil.rmtree(os.path.join(T, "_z"))
-    for f in ("animation/showcase.mp4", "animation/walkthrough.mp4", "animation/loop.mp4", "animation/loop_music.mp4", "animation/doors.mp4", "exports/side_a_side_b.glb", "exports/side_a_side_b_draco.glb", "blender/side_a.blend"): put(f, os.path.basename(f))
+    for f in ("animation/showcase.mp4", "animation/walkthrough.mp4", "animation/loop.mp4", "animation/loop_music.mp4", "animation/doors.mp4", "exports/side_a_side_b.glb", "exports/side_a_side_b_draco.glb", "blender/side_a.blend"):
+        if f.endswith(".mp4") and not os.path.exists(f): print("not finished yet:", f); continue
+        put(f, os.path.basename(f))
     # Blender files keep the folder they were saved in: unpacked, the name is replaced by one of the same length, then packed again
     for f in [q for q in os.listdir(T) if q.endswith(".blend")]:
         p = os.path.join(T, f); b = open(p, "rb").read(); packed = b[:4] == bytes.fromhex("28b52ffd"); b = zstd.decompress(b) if packed else b

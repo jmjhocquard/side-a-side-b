@@ -51,7 +51,7 @@ look["cameras"] = cams; say("cameras", len(cams))
 pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "HIP"; pr.get_devices()
 for q in pr.devices: q.use = q.type == "HIP"
 S.render.engine = "CYCLES"; S.cycles.device = "GPU"; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.render.use_persistent_data = True; S.render.resolution_percentage = 100; S.render.resolution_x, S.render.resolution_y = 512, 256
-B, L = -3.45, 3.10; SPOTS = dict(outside=(4.6, -7.0, 3.2), shop=(6.27, 5.4, 1.75), loft=(4.9, 4.7, L + 1.7), venue=(5.9, 6.7, B + 1.75), stores=(5.6, 14.6, 1.7), backstage=(5.4, 15.2, B + 1.7), stair=(1.45, 3.9, 1.75), bar=(1.24, 10.6, B + 1.75)); look["env"] = list(SPOTS)
+B, L = -3.45, 3.10; SPOTS = dict(outside=(4.6, -7.0, 3.2), shop=(6.27, 5.4, 1.75), loft=(4.9, 4.7, L + 1.7), venue=(5.9, 6.7, B + 1.75), stores=(5.6, 14.6, 1.7), backstage=(5.4, 15.2, B + 1.7), stair=(1.45, 3.9, 1.75), bar=(1.24, 10.6, B + 1.75), washroom=(.95, 1.45, B + 1.6), wc=(4.0, 1.35, B + 1.6), green=(8.0, 14.6, B + 1.6)); look["env"] = list(SPOTS)
 cd = bpy.data.cameras.new("ENV"); co = bpy.data.objects.new("ENV", cd); S.collection.objects.link(co); cd.type = "PANO"
 for holder in (cd, getattr(cd, "cycles", None)):
     if holder is not None and hasattr(holder, "panorama_type"): holder.panorama_type = "EQUIRECTANGULAR"; break

@@ -107,8 +107,70 @@ def tops(z): w = z["page"] == ""; return [round(float(max(np.percentile(z[s][w],
 
 
 sel = lambda q, w: {k: v[w] for k, v in q.items()}; parts = {}
-for f in sorted(glob.glob(os.path.join(SRC, "part_*.npz"))):
-    name = os.path.basename(f)[5:-4]; z = dict(np.load(f)); t = tops(z); q = arrays(z, t); g = Glb(); prims = []
+
+
+def charts(pg):
+    """Triangles of one light map in groups that hang together on the sheet: [(corners in texels)]."""
+    uv = [z["uv2"][z["page"] == pg] for z in (np.load(f) for f in sorted(glob.glob(os.path.join(SRC, "part_*.npz")) + glob.glob(os.path.join(SRC, "move_*.npz"))))]; uv = np.concatenate([u for u in uv if len(u)]) * PAGE; _u, g = np.unique(np.round(uv.reshape(-1, 2) * 4).astype("i4"), axis=0, return_inverse=True); E = g.reshape(-1, 3); lab = np.arange(len(_u))
+    while True:
+        m = lab[E].min(1); new = lab.copy(); [np.minimum.at(new, E[:, i], m) for i in range(3)]; new = new[new]
+        if (new == lab).all(): break
+        lab = new
+    k = lab[E[:, 0]]; o = np.argsort(k, kind="stable"); cut = np.nonzero(np.diff(k[o]))[0] + 1; return [uv[q] for q in np.split(o, cut)]
+
+
+def calm(a, pg):
+    """The denoiser takes grain on small pieces for a pattern and leaves it. Such pieces are evened out here, each one by itself; an edge of a shadow stays."""
+    n = 0; todo = charts(pg)
+    for T in todo:
+        x0, y0 = np.maximum(np.floor(T.min((0, 1))).astype(int) - 1, 0); x1, y1 = np.minimum(np.ceil(T.max((0, 1))).astype(int) + 1, PAGE); q = a[y0:y1, x0:x1]
+        if min(q.shape[:2]) < 5 or q.shape[0] * q.shape[1] > 90000: continue
+        gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); ok = np.zeros(gx.shape, bool)
+        for A, B, C_ in T:
+            d = (B[0] - A[0]) * (C_[1] - A[1]) - (B[1] - A[1]) * (C_[0] - A[0])
+            if abs(d) < 1e-6: continue
+            u, v = ((gx - A[0]) * (C_[1] - A[1]) - (gy - A[1]) * (C_[0] - A[0])) / d, ((B[0] - A[0]) * (gy - A[1]) - (B[1] - A[1]) * (gx - A[0])) / d; ok |= (u > -.02) & (v > -.02) & (u + v < 1.02)
+        ok &= q.max(-1) > 1e-5
+        if ok.sum() < 20: continue
+
+        def around(q, step, stop):
+            H, W_ = ok.shape; s, w_, g_ = np.zeros_like(q), np.zeros(ok.shape, "f4"), q.mean(-1); p = 2 * step; Q, K, G_ = np.pad(q, ((p, p), (p, p), (0, 0))), np.pad(ok, p), np.pad(g_, p)
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    b = np.s_[p + dy * step:p + dy * step + H, p + dx * step:p + dx * step + W_]; w = (ok & K[b]) * np.float32(np.exp(-(dx * dx + dy * dy) / 3.4))
+                    if stop: w = w * np.exp(-((G_[b] - g_) / (stop * (g_ + .02))) ** 2)
+                    s += Q[b] * w[..., None]; w_ += w
+            return np.where(ok[..., None], s / np.maximum(w_, 1e-6)[..., None], q)
+
+        r = around(q, 1, 0); grain = float(np.median(np.abs(r - q).mean(-1)[ok] / (r.mean(-1)[ok] + .004)))
+        if grain < .018: continue
+        r = around(r, 2, .5) if grain < .05 else around(around(r, 2, .5), 3, .25); a[y0:y1, x0:x1] = r; n += 1
+    return a, n, len(todo)
+
+
+PAGE = 2048; FILES = {os.path.basename(f)[5:-4]: dict(np.load(f)) for f in sorted(glob.glob(os.path.join(SRC, "part_*.npz")))}; CLEAN = {}
+for pg in meta["pages"]:
+    for st in ("day", "night"): CLEAN[pg, st], n, m = calm(np.load(os.path.join(SRC, f"clean_{pg}_{st}.npy")).astype("f4"), pg); say("grain", pg, st, n, "of", m, "pieces evened out")
+
+
+def upstairs(v):
+    """Door linings of all floors are one object and lie in the file of SIDE B, which the page puts away upstairs. Here each goes to the file of its own floor, with light at the corners instead of the light map of SIDE B."""
+    w = (v["home"] == "08") & (v["p"][..., 2].min(1) > -.15); q = sel(v, w); on = q["page"] != ""; a = sel(q, on)
+    while True:
+        e = np.linalg.norm(np.roll(a["p"], -1, 1) - a["p"], axis=-1); k = e.argmax(1); L = e.max(1) > .4
+        if not L.any(): break
+        i = np.nonzero(L)[0]; k = k[i]; r = np.arange(len(i)); one, two = ({c: x[i].copy() for c, x in a.items()} for _ in range(2))
+        for c in ("p", "n", "uv", "uv2"): h = (a[c][i][r, k] + a[c][i][r, (k + 1) % 3]) / 2; one[c][r, (k + 1) % 3] = h; two[c][r, k] = h
+        a = {c: np.concatenate((x[~L], one[c], two[c])) for c, x in a.items()}
+    x, y = (np.clip((a["uv2"] * .98 + a["uv2"].mean(1, keepdims=True) * .02)[..., d] * PAGE, 0, PAGE - 1).astype(int) for d in (0, 1))
+    for st in ("day", "night"): a[st] = np.stack([CLEAN[p, st][y[j], x[j]] for j, p in enumerate(a["page"])]).astype(a[st].dtype) if len(a["page"]) else a[st]
+    a["page"] = np.zeros_like(a["page"]); return sel(v, ~w), {c: np.concatenate((x[~on], a[c])) for c, x in q.items()}
+
+
+FILES["venue"], up = upstairs(FILES["venue"]); hi = up["p"][..., 2].mean(1) > 2.75; say("door linings upstairs", int((~hi).sum()), "shop", int(hi.sum()), "loft")
+for k, w in (("shop", ~hi), ("loft", hi)): FILES[k] = {c: np.concatenate((x, up[c][w].astype(x.dtype))) for c, x in FILES[k].items()}
+for name, z in FILES.items():
+    t = tops(z); q = arrays(z, t); g = Glb(); prims = []
     gl, wl = GLASS[z["mat"]], z["wall"]
     for label, own in ((name, ~wl), ("party_wall", wl)):                           # the party wall stays apart so that the page can take it away
         prims = [("solid_" + (pg or "none"), sel(q, w)) for pg in sorted(set(z["page"].tolist())) if (w := (z["page"] == pg) & ~gl & own).any()] + ([("glass", sel(q, gl & own))] if (gl & own).any() else [])
@@ -161,7 +223,8 @@ pages = {}
 for pg in meta["pages"] + ["ground"]:
     q = {}
     for st in ("day", "night"):
-        a = np.load(os.path.join(SRC, f"clean_{pg}_{st}.npy")).astype("f4"); lit = a[a.max(-1) > 1e-4]; t = float(max(np.percentile(lit.max(-1), 99.8), .05)); v = np.cbrt(tame(a, t) / t) * 255 + rnd.random(a.shape) - .5; f = f"light_{pg}_{st}.webp"; q[st] = dict(file=f, top=round(t, 4), bytes=webp(np.clip(np.round(v), 0, 255).astype("u1"), f, 90))
+        a = CLEAN[pg, st] if (pg, st) in CLEAN else np.load(os.path.join(SRC, f"clean_{pg}_{st}.npy")).astype("f4"); lit = a[a.max(-1) > 1e-4]; t = float(max(np.percentile(lit.max(-1), 99.8), .05)); v = (np.log2(np.maximum(tame(a, t) / t, 1e-9)) / 11 + 1) * 255; f = f"light_{pg}_{st}.webp"      # eleven stops, evenly divided: dark walls keep as many steps as bright ones
+        q[st] = dict(file=f, top=round(t, 4), bytes=webp(np.clip(np.round(v), 0, 255).astype("u1"), f, 95))
     pages[pg] = q
 say("light maps", {k: (v["day"]["bytes"] // 1024, v["night"]["bytes"] // 1024) for k, v in pages.items()}, "KiB")
 env = {}
@@ -170,5 +233,16 @@ c_ = np.load(os.path.join(SRC, "cut.npz")); a = c_["a"]; nl, ch, cw = a.shape[:3
 for k in range(nl): y, x = k // cols * ch, k % cols * cw; q[y:y + ch, x:x + cw, :2] = a[k]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{q.shape[1]}x{q.shape[0]}", "-i", "-", "-c:v", "libwebp", "-lossless", "1", "-pix_fmt", "bgra", os.path.join(DST, "cut.webp")], input=q.tobytes(), check=True); cutj = dict(file="cut.webp", cols=cols, w=cw, h=ch, n=nl, x0=float(c_["x0"]), y0=float(c_["y0"]), cell=float(c_["cell"]), z0=float(c_["z0"]), dz=float(c_["dz"])); say("section fills", os.path.getsize(os.path.join(DST, "cut.webp")) // 1024, "KiB")
 lut = np.clip(np.round(np.load(os.path.join(SRC, "lut.npy")) * 255), 0, 255).astype("u1"); q = np.full((*lut.shape[:3], 4), 255, "u1"); q[..., :3] = lut; open(os.path.join(DST, "agx.bin"), "wb").write(q.tobytes())
-out = dict(revision=meta["revision"], materials=mats, zones=meta["zones"], pages=pages, prints=prints, env=dict(spots=look["env"], **env), lut=dict(file="agx.bin", n=lut.shape[0], lo=-10, hi=6.5), wb=look["wb"], cameras=look["cameras"], parts=parts, moving=mv, sleeves=meta["sleeves"], ground=meta["ground"], cut=cutj, texel_mm={k: round(1000 / v, 1) for k, v in meta["density"].items()})
+# flat mirrors: the page draws the room in them
+mirrors = []; nm = MATS.index("M_mirror") if "M_mirror" in MATS else -1
+for f in sorted(os.listdir(SRC)):
+    if not f.startswith("part_"): continue
+    z = np.load(os.path.join(SRC, f)); w = z["mat"] == nm; p = z["p"][w]
+    if not len(p): continue
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); ar = np.linalg.norm(n, axis=1) / 2; big = ar > .02; p, n = p[big], n[big] / (2 * ar[big])[:, None]
+    for key in np.unique(np.concatenate((n.round(2), np.einsum("ij,ij->i", p[:, 0], n)[:, None].round(2)), 1), axis=0):
+        s = (np.abs(n - key[:3]).max(1) < .02) & (np.abs(np.einsum("ij,ij->i", p[:, 0], n) - key[3]) < .02); q = p[s].reshape(-1, 3); nn = n[s].mean(0); u = np.cross((0, 0, 1.), nn); u /= np.linalg.norm(u); v = np.cross(nn, u); a, b = q @ u, q @ v
+        mirrors.append(dict(c=(u * (a.min() + a.max()) / 2 + v * (b.min() + b.max()) / 2 + nn * (q @ nn).max()).round(4).tolist(), n=nn.round(4).tolist(), u=u.round(4).tolist(), w=round(float(np.ptp(a)), 4), h=round(float(np.ptp(b)), 4)))
+say("mirrors", mirrors)
+out = dict(mirrors=mirrors, revision=meta["revision"], materials=mats, zones=meta["zones"], pages=pages, prints=prints, env=dict(spots=look["env"], **env), lut=dict(file="agx.bin", n=lut.shape[0], lo=-10, hi=6.5), wb=look["wb"], cameras=look["cameras"], parts=parts, moving=mv, sleeves=meta["sleeves"], ground=meta["ground"], cut=cutj, texel_mm={k: round(1000 / v, 1) for k, v in meta["density"].items()})
 json.dump(out, open(os.path.join(DST, "house.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); say("house.json", os.path.getsize(os.path.join(DST, "house.json")) // 1024, "KiB; total", sum(os.path.getsize(os.path.join(DST, f)) for f in os.listdir(DST)) // 1024, "KiB before mesh compression")

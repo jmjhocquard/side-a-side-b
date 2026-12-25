@@ -79,8 +79,9 @@ say("objects", len(rows), "triangles", sum(len(q["p"]) for q in rows), "sleeves"
 cat = lambda k: np.concatenate([q[k] for q in rows]); lab = lambda k: np.concatenate([np.full(len(q["p"]), q[k], object) for q in rows])
 P_, N_, U_, POLY_, MAT_, FN, AREA, TINT = (cat(k) for k in ("p", "n", "uv", "poly", "mat", "fn", "area", "tint")); PART_, HOME_, OBJ_ = lab("part"), lab("home"), lab("obj"); del rows
 DOORFACE = (PART_ == "moving") & (AREA > .02) & (np.abs((N_ * FN[:, None]).sum(-1)).min(1) > .9998)             # flat door leaves get a light map like the walls
-for _k in range(4):                                                                       # doors and other moving parts are lit at their corners: long triangles are halved until these lie close together
-    e = np.linalg.norm(np.roll(P_, -1, 1) - P_, axis=-1); k = e.argmax(1); w = (PART_ == "moving") & ~DOORFACE & (e.max(1) > .42)
+sheet = lambda: np.array([str(o).startswith("Floor_") for o in OBJ_]) & (TINT == 0) & (FN[:, 2] > .99)      # the dark sheet that closes the joints between floor boards
+for _k in range(12):                                                                      # small and moving parts are lit at their corners, and the corners of a door frame stand in the floor: long triangles are halved until some lie in the open
+    e = np.linalg.norm(np.roll(P_, -1, 1) - P_, axis=-1); k = e.argmax(1); mv_ = PART_ == "moving"; w = np.where(mv_, ~DOORFACE & (e.max(1) > .42), (HOME_ != "17") & ((AREA <= BIG) & (e.max(1) > .5) | (e.max(1) > .7) & sheet()))
     if not w.any(): break
     t = np.nonzero(w)[0]; i = k[t]; r = np.arange(len(t)); parts = []
     for A_ in (P_, N_, U_): a, b, c = A_[t][r, i], A_[t][r, (i + 1) % 3], A_[t][r, (i + 2) % 3]; m = (a + b) / 2; parts.append((np.stack((a, m, c), 1), np.stack((m, b, c), 1)))
@@ -109,12 +110,12 @@ for t in np.nonzero(~clear & (HOME_ != "17"))[0]:
         q = Vector(CEN[t].tolist()) - n * .0003; h = BV.ray_cast(q, -n, 60)
         if h[0] is None or h[3] > .004 and h[1].dot(n) > .2: P_[t] = P_[t][::-1].copy(); U_[t] = U_[t][::-1].copy(); N_[t] = -N_[t][::-1]; FN[t] = -FN[t]; turned += 1; all_ = False
     hid[t] = all_
-hid &= ~((TINT == 0) & (FN[:, 2] > .99))                                                  # the dark sheet that closes the joints between floor boards
+SHEET = sheet(); hid &= ~SHEET
 say("pressed against something", int(hid.sum()), "of", nT, "turned over", turned)
 
 # ------------------------------------------------------------------ light map charts: neighbouring faces of one plane share a chart
 emis = np.array([KIND[m][0] == "glow" for m in MATS])[MAT_]
-big = (AREA > BIG) & ~hid & ~clear & ~emis & (PART_ != "moving") & (HOME_ != "17"); big |= np.array([str(o).startswith("Floor_") for o in OBJ_]) & (FN[:, 2] > .99) & ~hid; behind = np.zeros(nT, bool); RG = np.random.default_rng(3)                               # boards behind slats: seen only through narrow gaps, where a light map is nothing but grain
+big = (AREA > BIG) & ~hid & ~clear & ~emis & (PART_ != "moving") & (HOME_ != "17"); big |= np.array([str(o).startswith("Floor_") for o in OBJ_]) & (FN[:, 2] > .99) & ~hid; big &= ~SHEET; behind = np.zeros(nT, bool); RG = np.random.default_rng(3)                               # boards behind slats: seen only through narrow gaps, where a light map is nothing but grain
 quarter = lambda T_: [q for a, b, c in T_ for ab, bc, ca in (((a + b) / 2, (b + c) / 2, (c + a) / 2),) for q in ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca))]
 for t in np.nonzero(big & (AREA < 1.2) & ~np.array([str(o).startswith("Floor_") for o in OBJ_]))[0]:
     n = Vector(FN[t].tolist()); full = True
@@ -205,7 +206,7 @@ for pg in PAGES:
     say("page", pg, "charts", len(charts), "area", round(float((ext[:, 0] * ext[:, 1]).sum()), 1), "m2, texel", round(1000 / dn, 1), "mm")
 
 # ------------------------------------------------------------------ probes: one small triangle for every corner and direction
-small = ~hid & (page == ""); ts = np.nonzero(small)[0]; flat = np.abs((N_[ts] * FN[ts][:, None]).sum(-1)).min(1) > .9998; n = np.where(flat[:, None, None], FN[ts][:, None], N_[ts]); v = CEN[ts][:, None] - P_[ts]; l = np.linalg.norm(v, axis=-1, keepdims=True); pp = P_[ts] + v * np.minimum(.35, .015 / np.maximum(l, 1e-6)) + n * OFF
+small = ~hid & (page == ""); ts = np.nonzero(small)[0]; flat = np.abs((N_[ts] * FN[ts][:, None]).sum(-1)).min(1) > .9998; n = np.where(flat[:, None, None], FN[ts][:, None], N_[ts]); v = CEN[ts][:, None] - P_[ts]; l = np.linalg.norm(v, axis=-1, keepdims=True); pp = P_[ts] + v * np.minimum(.35, .015 / np.maximum(l, 1e-6)) + n * np.where(SHEET[ts], .012, OFF)[:, None, None]
 cfg = np.where(np.isin(zone[ts], (0,)), 0, 1)                                         # 0 = as it stands in the studio, 1 = closed house
 key = np.concatenate((np.round(pp.reshape(-1, 3) / .006), np.round(n.reshape(-1, 3) * 3), np.repeat(cfg, 3)[:, None]), 1).astype("i4"); _u, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
 Q = dict(p=pp.reshape(-1, 3)[first], n=n.reshape(-1, 3)[first], cfg=np.repeat(cfg, 3)[first]); nq = len(first)
@@ -288,7 +289,7 @@ for closed in (() if RES else (True, False)):
             if name in PAGES and st == "day":                                                 # which texels lie behind a door lining or a skirting board: open sky within 12 mm, yes or no
                 im = bpy.data.images.new(f"O_{name}", side, side, alpha=False, float_buffer=True); im.pixels.foreach_set(np.full(side * side * 4, 2, "f")); im.update(); im_node.image = im; S.cycles.samples = 128; S.world.light_settings.distance = .012; [q.select_set(False) for q in bpy.context.selected_objects]; ob.select_set(True); bpy.context.view_layer.objects.active = ob
                 bpy.ops.object.bake(type="AO", margin=0, use_clear=False); a = np.empty(side * side * 4, "f"); im.pixels.foreach_get(a); OPEN[name] = a.reshape(side, side, 4)[..., 0].copy(); step(name, "open", OPEN[name]); bpy.data.images.remove(im)
-            im = bpy.data.images.new(f"I_{name}_{st}", side, side, alpha=False, float_buffer=True); im_node.image = im; probe = name.startswith("probe"); S.render.bake.margin = 0 if probe else 6; S.cycles.samples = max(32, SPP // 2) if probe else SPP
+            im = bpy.data.images.new(f"I_{name}_{st}", side, side, alpha=False, float_buffer=True); im_node.image = im; probe = name.startswith("probe"); S.render.bake.margin = 0 if probe else 6; S.cycles.samples = SPP * 4 if probe else SPP      # the maps are cleaned afterwards, the points are not
             for q in bpy.context.selected_objects: q.select_set(False)
             ob.select_set(True); bpy.context.view_layer.objects.active = ob
             bpy.ops.object.bake(type="DIFFUSE", pass_filter={"DIRECT", "INDIRECT"}, margin=S.render.bake.margin, use_clear=True)
@@ -374,6 +375,8 @@ for st in ("day", "night"):
     light[st] = a
 LV = {st: np.zeros((nT, 3, 3), "f") for st in light}
 for st in light: LV[st][ts] = light[st][:nq][inv].reshape(-1, 3, 3)
+shut = np.maximum(LV["day"][ts].max(-1), LV["night"][ts].max(-1)) < 2e-4; some = shut.any(1) & ~shut.all(1); say("corners inside something", int(shut[some].sum()))      # a corner that stands inside the floor or a wall takes the light of the other corners
+for st in LV: a = LV[st][ts]; w = ~shut[some]; m = (a[some] * w[..., None]).sum(1) / w.sum(1)[:, None]; a[some] = np.where(w[..., None], a[some], m[:, None]); LV[st][ts] = a
 # corners that meet in one point and look the same way share their light; round tops and other many-sided faces get an even gradient on top of it
 key = np.concatenate((np.round(P_[ts].reshape(-1, 3) / .004), np.round(np.where(flat[:, None, None], FN[ts][:, None], N_[ts]).reshape(-1, 3) * 4), np.repeat(cfg, 3)[:, None]), 1).astype("i4"); _u, g = np.unique(key, axis=0, return_inverse=True); g = g.ravel(); cnt = np.bincount(g)[:, None]
 nk = len(cnt); E3 = g.reshape(-1, 3); ea, eb = np.concatenate([E3[:, i] for i in range(3)]), np.concatenate([E3[:, (i + 1) % 3] for i in range(3)]); el = np.concatenate([np.linalg.norm(P_[ts][:, i] - P_[ts][:, (i + 1) % 3], axis=1) for i in range(3)]); nn = np.where(flat[:, None, None], FN[ts][:, None], N_[ts]); same = np.concatenate([(nn[:, i] * nn[:, (i + 1) % 3]).sum(1) for i in range(3)]) > .8; ew = np.exp(-(el / .07) ** 2) * same; ew[el < 1e-6] = 0
@@ -386,7 +389,7 @@ for st in LV:
         t = order[start[k]:start[k + 1]]; x = P_[ts[t]].reshape(-1, 3); x = x - x.mean(0)
         if np.abs(x).max() > .9: continue
         y = a[t].reshape(-1, 3); A_ = np.concatenate((x, np.ones((len(x), 1), "f")), 1); f_ = A_ @ np.linalg.lstsq(A_, y, rcond=1e-3)[0]; a[t] = (.25 * y + .75 * np.clip(f_, y.min(0), y.max(0))).reshape(-1, 3, 3)
-    LV[st][ts] = a; LV[st][behind] *= .4                                                     # boards behind slats: the gaps let less than half of the light through
+    LV[st][ts] = a; LV[st][SHEET] *= .3; LV[st][behind] *= .4                                                     # boards behind slats: the gaps let less than half of the light through
     LV[st][SHAFT & small] = np.maximum(LV[st][SHAFT & small], DIM)
 dark = small & (LV["day"].max((1, 2)) < 2e-4) & (LV["night"].max((1, 2)) < 2e-4) & ~emis & ~clear; keep = ~hid & ~dark; say("never lit", int(dark.sum()), "kept", int(keep.sum()))
 for part in sorted(set(PART_)):
