@@ -4,7 +4,7 @@
 
 GLB, one per part of the house, with integer attributes (KHR_mesh_quantization):
     POSITION u16, NORMAL i8, TEXCOORD_0 u16 (printed boards: place on the sheet, everything else: metres / 32), TEXCOORD_1 u16 (light map)
-    _MAT u8x4 = material, tint of the single board, room, flags (1 end grain, 2 has a light map, 4 party wall, 8 record sleeve, 16 solid building part); _LD, _LN u8x4 = light by day and by night, cube root of value / maximum
+    _MAT u8x4 = material, tint of the single board, room, flags (1 end grain, 2 has a light map, 4 party wall, 8 record sleeve, 16 solid building part, 32 dark sheet under the floor boards); _LD, _LN u8x4 = light by day and by night, cube root of value / maximum
 scripts/web_compress.mjs then reorders and compresses them (EXT_meshopt_compression).
 """
 import sys, os, json, struct, subprocess, glob, zlib
@@ -18,6 +18,41 @@ lin = lambda h: [round((lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.
 def webp(a, name, q=88):
     """uint8 rows x columns x 3, first row first."""
     h, w = a.shape[:2]; p = os.path.join(DST, name); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-i", "-", "-c:v", "libwebp", "-quality", str(q), "-compression_level", "6", p], input=a.tobytes(), check=True); return os.path.getsize(p)
+
+
+KEY = np.array((.35, .45, .2), "f4")
+
+
+STEPS_LEFT = []
+
+
+def spill(q, m, rounds):
+    """Values go on for a little past the edge of every piece, so that nothing dark is mixed in when the page reads the picture between two texels."""
+    q = q.copy(); c = (slice(None),) * 2 + (None,) * (q.ndim - 2)
+    for _r in range(rounds):
+        s, k = np.zeros_like(q), np.zeros(m.shape, "f4")
+        for d, x in ((1, 0), (-1, 0), (1, 1), (-1, 1)): b = np.roll(m, d, x); s += np.roll(q, d, x) * b[c]; k += b
+        new = ~m & (k > 0); q[new] = s[new] / k[new][(slice(None),) + (None,) * (q.ndim - 2)]; m = m | new
+    return q, m
+
+
+def lamp(a, t, on, name):
+    """One light map as a grey picture: above the brightness (twelve and a half stops, evenly divided: dark walls keep as many steps as bright ones), below at half the size the
+    share of red and of blue. A colour picture would mix the colours of neighbouring texels when it is compressed, and a red wall would look grainy.
+    Eight bits still leave faint steps on a smooth wall. A last, small picture holds what the steps and the compression took away, averaged over 4 x 4 texels, forty times enlarged."""
+    n = a.shape[0]; h = n // 2; a = np.maximum(a, 0); a, on = spill(a, on, 3); L = np.maximum(a @ KEY, 1e-9); v = (np.log2(np.clip(L / t, 1e-9, 1)) / 12.5 + 1) * 255; ok = (on & (a.max(-1) > 1e-4)).astype("f4"); w = ok.reshape(h, 2, h, 2).sum((1, 3)); out = []
+    for c in (0, 2):
+        q = np.where(w > 0, (a[..., c] / L * ok).reshape(h, 2, h, 2).sum((1, 3)) / np.maximum(w, 1), 0); m = w > 0; mid = float(np.median(q[m])) if m.any() else 1.
+        q, m = spill(q, m, 3)
+        out.append(np.where(m, q, mid) * 85)
+    f, w = n // 4, on.reshape(n // 4, 4, n // 4, 4).sum((1, 3)).astype("f4"); fine = np.zeros((f, f), "f4"); v = np.clip(v, 0, 255)
+    for k in range(3):
+        band = np.full((f, n), 127.5, "f4"); band[:, :f] += np.clip(fine * 40, -127, 127); im = np.clip(np.round(np.concatenate((v, np.concatenate(out, 1), band), 0)), 0, 255).astype("u1"); size = webp(np.repeat(im[..., None], 3, -1), name, 95)
+        got = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(DST, name), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout, "u1")[::3].reshape(im.shape).astype("f4")
+        miss = (v - got[:n]) * on; s = miss.reshape(f, 4, f, 4).sum((1, 3)); m = box(w, 1) > 0; fine = np.where(w > 5, s / np.maximum(w, 1), np.where(m, box(s, 1) / np.maximum(box(w, 1), 1), 0))
+    shown = (got[n + 2 * f:, :f] - 127.5) / 40; c = (np.arange(n) + .5) / 4 - .5; i = np.clip(np.floor(c).astype(int), 0, f - 2); t_ = np.clip(c - i, 0, 1).astype("f4"); up = shown[:, i] * (1 - t_) + shown[:, i + 1] * t_; up = up[i] * (1 - t_[:, None]) + up[i + 1] * t_[:, None]
+    seen = lambda e: round(float(np.sqrt(((box(e * on, 1) / np.maximum(box(on, 1), 1))[on] ** 2).mean())), 3); STEPS_LEFT.append((name, seen(miss), seen(miss - up)))                    # as the page shows it, over 3 x 3 texels
+    return size
 
 
 def scaled(src, w, h):
@@ -99,7 +134,7 @@ def arrays(z, top):
     for k in np.unique(mat[pr]): w = mat == k; uv[w] = print_uv(MATS[k], uv[w])
     if o.any():
         po = z["poly"]; ids, inv = np.unique(po, return_inverse=True); mn = np.full((len(ids), 2), 1e9); [np.minimum.at(mn[:, a], np.repeat(inv.ravel(), 3), uv[..., a].ravel()) for a in (0, 1)]; uv[o] -= np.floor(mn[inv.ravel()][o])[:, None]; uv[o] /= 32
-    fl = end * 1 + (z["page"] != "") * 2 + (z["wall"] if "wall" in z else np.zeros(n, bool)) * 4 + (np.isin(z["home"], ("01", "02", "16")) if "home" in z else np.zeros(n, bool)) * 16; m = np.stack((mat, np.round(np.clip(z["tint"], 0, 1) * 255), z["zone"], fl), -1).astype("u1")
+    fl = end * 1 + (z["page"] != "") * 2 + (z["wall"] if "wall" in z else np.zeros(n, bool)) * 4 + (np.isin(z["home"], ("01", "02", "16")) if "home" in z else np.zeros(n, bool)) * 16 + (z["sheet"] if "sheet" in z else np.zeros(n, bool)) * 32; m = np.stack((mat, np.round(np.clip(z["tint"], 0, 1) * 255), z["zone"], fl), -1).astype("u1")
     return dict(p=z["p"], n=z["n"], u=uv, w=z["uv2"], m=np.repeat(m[:, None], 3, 1), d=enc(z["day"], top[0]), k=enc(z["night"], top[1]))
 
 
@@ -119,19 +154,26 @@ def charts(pg):
     k = lab[E[:, 0]]; o = np.argsort(k, kind="stable"); cut = np.nonzero(np.diff(k[o]))[0] + 1; return [uv[q] for q in np.split(o, cut)]
 
 
+COVERED = {}
+
+
+def box(a, r):
+    c = np.cumsum(np.cumsum(np.pad(a.astype("f8"), ((r + 1, r), (r + 1, r))), 0), 1); k = 2 * r + 1; return c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]
+
+
 def calm(a, pg):
-    """The denoiser takes grain on small pieces for a pattern and leaves it. Such pieces are evened out here, each one by itself; an edge of a shadow stays."""
-    n = 0; todo = charts(pg)
+    """The denoiser takes grain for a pattern here and there and leaves whole patches of it. They are found and evened out here, each piece of wall by itself: grain
+    changes its sign from texel to texel, the edge of a shadow does not, so shadows stay."""
+    n = 0; todo = charts(pg); COVERED[pg] = np.zeros(a.shape[:2], bool)
     for T in todo:
         x0, y0 = np.maximum(np.floor(T.min((0, 1))).astype(int) - 1, 0); x1, y1 = np.minimum(np.ceil(T.max((0, 1))).astype(int) + 1, PAGE); q = a[y0:y1, x0:x1]
-        if min(q.shape[:2]) < 5 or q.shape[0] * q.shape[1] > 90000: continue
         gx, gy = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); ok = np.zeros(gx.shape, bool)
         for A, B, C_ in T:
             d = (B[0] - A[0]) * (C_[1] - A[1]) - (B[1] - A[1]) * (C_[0] - A[0])
             if abs(d) < 1e-6: continue
             u, v = ((gx - A[0]) * (C_[1] - A[1]) - (gy - A[1]) * (C_[0] - A[0])) / d, ((B[0] - A[0]) * (gy - A[1]) - (B[1] - A[1]) * (gx - A[0])) / d; ok |= (u > -.02) & (v > -.02) & (u + v < 1.02)
-        ok &= q.max(-1) > 1e-5
-        if ok.sum() < 20: continue
+        COVERED[pg][y0:y1, x0:x1] |= ok; ok &= q.max(-1) > 1e-5
+        if ok.sum() < 20 or min(q.shape[:2]) < 5: continue
 
         def around(q, step, stop):
             H, W_ = ok.shape; s, w_, g_ = np.zeros_like(q), np.zeros(ok.shape, "f4"), q.mean(-1); p = 2 * step; Q, K, G_ = np.pad(q, ((p, p), (p, p), (0, 0))), np.pad(ok, p), np.pad(g_, p)
@@ -142,9 +184,10 @@ def calm(a, pg):
                     s += Q[b] * w[..., None]; w_ += w
             return np.where(ok[..., None], s / np.maximum(w_, 1e-6)[..., None], q)
 
-        r = around(q, 1, 0); grain = float(np.median(np.abs(r - q).mean(-1)[ok] / (r.mean(-1)[ok] + .004)))
-        if grain < .018: continue
-        r = around(r, 2, .5) if grain < .05 else around(around(r, 2, .5), 3, .25); a[y0:y1, x0:x1] = r; n += 1
+        r = around(q, 1, 0); e = (q - r).mean(-1) / (r.mean(-1) + .004); hard = (np.abs(e) > .006) & ok; up = e > 0; flips = [box((up != np.roll(up, 1, x)) & hard, 5) for x in (0, 1)]                      # in both directions: slats change it in one only
+        many = box(hard, 5); rough = (many > .42 * box(ok, 5)) & (np.minimum(*flips) > .33 * np.maximum(many, 1)) & ok
+        if rough.sum() < 12: continue
+        w = np.clip(1.6 * box(rough, 3) / np.maximum(box(ok, 3), 1), 0, 1)[..., None].astype("f4"); a[y0:y1, x0:x1] = q * (1 - w) + around(around(r, 2, .5), 3, .25) * w; n += 1
     return a, n, len(todo)
 
 
@@ -153,22 +196,6 @@ for pg in meta["pages"]:
     for st in ("day", "night"): CLEAN[pg, st], n, m = calm(np.load(os.path.join(SRC, f"clean_{pg}_{st}.npy")).astype("f4"), pg); say("grain", pg, st, n, "of", m, "pieces evened out")
 
 
-def upstairs(v):
-    """Door linings of all floors are one object and lie in the file of SIDE B, which the page puts away upstairs. Here each goes to the file of its own floor, with light at the corners instead of the light map of SIDE B."""
-    w = (v["home"] == "08") & (v["p"][..., 2].min(1) > -.15); q = sel(v, w); on = q["page"] != ""; a = sel(q, on)
-    while True:
-        e = np.linalg.norm(np.roll(a["p"], -1, 1) - a["p"], axis=-1); k = e.argmax(1); L = e.max(1) > .4
-        if not L.any(): break
-        i = np.nonzero(L)[0]; k = k[i]; r = np.arange(len(i)); one, two = ({c: x[i].copy() for c, x in a.items()} for _ in range(2))
-        for c in ("p", "n", "uv", "uv2"): h = (a[c][i][r, k] + a[c][i][r, (k + 1) % 3]) / 2; one[c][r, (k + 1) % 3] = h; two[c][r, k] = h
-        a = {c: np.concatenate((x[~L], one[c], two[c])) for c, x in a.items()}
-    x, y = (np.clip((a["uv2"] * .98 + a["uv2"].mean(1, keepdims=True) * .02)[..., d] * PAGE, 0, PAGE - 1).astype(int) for d in (0, 1))
-    for st in ("day", "night"): a[st] = np.stack([CLEAN[p, st][y[j], x[j]] for j, p in enumerate(a["page"])]).astype(a[st].dtype) if len(a["page"]) else a[st]
-    a["page"] = np.zeros_like(a["page"]); return sel(v, ~w), {c: np.concatenate((x[~on], a[c])) for c, x in q.items()}
-
-
-FILES["venue"], up = upstairs(FILES["venue"]); hi = up["p"][..., 2].mean(1) > 2.75; say("door linings upstairs", int((~hi).sum()), "shop", int(hi.sum()), "loft")
-for k, w in (("shop", ~hi), ("loft", hi)): FILES[k] = {c: np.concatenate((x, up[c][w].astype(x.dtype))) for c, x in FILES[k].items()}
 for name, z in FILES.items():
     t = tops(z); q = arrays(z, t); g = Glb(); prims = []
     gl, wl = GLASS[z["mat"]], z["wall"]
@@ -209,8 +236,9 @@ for fl, name in ((1, "records_shop"), (2, "records_loft"), (3, "records_venue"))
         A = M[w][:, :3, :3]; pw = np.einsum("aij,bcj->abci", A, p) + M[w][:, None, None, :3, 3]; nw = np.einsum("aij,bj->abi", A, n); nw /= np.linalg.norm(nw, axis=-1, keepdims=True); nw = np.repeat(nw[:, :, None], 3, 2)
         h = hi[2] - lo[2]; g_ = (hi[2] - p[..., 2]).round(5); a = min(.35, .35 * h / (.65 * h - .014)); wt = np.select([(g_ < .001)[..., None], (g_ < .02)[..., None]], [np.array((14 / 11, -3 / 11, 0)), np.array((0, 1., 0))], np.array((0, -a, 1 + a)))      # how much each corner takes from the three points of its side
         for key, src, tp in (("d", "day", t[0]), ("k", "night", t[1])):
-            L4 = z[src][w]; e = np.where((n[:, 1] > 0)[None, :, None, None], np.einsum("aic,bvi->abvc", L4[:, 3:6], wt), np.einsum("aic,bvi->abvc", L4[:, :3], wt)); e = np.clip(e, 0, L4.max(1)[:, None, None])
-            for c, a, s2 in ((6, 0, -1), (7, 0, 1), (8, 2, 1)): e[:, n[:, a] * s2 > .7] = L4[:, None, None, c]      # the spine and the other edges have light of their own
+            L4 = z[src][w]; e = np.where((n[:, 1] > 0)[None, :, None, None], np.einsum("aic,bvi->abvc", L4[:, 3:6], wt), np.einsum("aic,bvi->abvc", L4[:, :3], wt)); own = L4[:, np.where(n[:, 1] > 0, 12, 10)[:, None] + (p[..., 0] > (lo[0] + hi[0]) / 2)].max(-1); low = L4[:, np.where(n[:, 1] > 0, 5, 2)].max(-1)[:, :, None]; eps = .03 * L4.max((1, 2))[:, None, None] + 1e-6
+            e = np.clip(e * np.where(np.abs(n[:, 1]) > .7, 1., 0.)[None, :, None, None] * np.clip((own + eps) / (low + eps), .1, 8)[..., None] + e * np.where(np.abs(n[:, 1]) > .7, 0., 1.)[None, :, None, None], 0, L4.max(1)[:, None, None])      # a sleeve that leans in a shelf is bright at its open side and dark at the other
+            for c, a, s2 in ((6, 0, -1), (7, 0, 1), (8, 2, 1), (9, 2, -1)): e[:, n[:, a] * s2 > .7] = L4[:, None, None, c]      # the spine and the other edges have light of their own
             R[key].append(enc(e, tp).reshape(-1, 3, 3))
         k = len(w); nt = len(L_); R["p"].append(pw.reshape(-1, 3, 3)); R["n"].append(nw.reshape(-1, 3, 3)); R["u"].append(np.broadcast_to(u, (k, nt, 3, 2)).reshape(-1, 3, 2)); R["w"].append(np.zeros((k * nt, 3, 2)))
         m = np.zeros((k, nt, 3, 4), "u1"); m[..., 0] = mk[None, :, None]; m[..., 1] = rnd.integers(40, 216, (k, 1, 1)); m[..., 2] = fl; m[..., 3] = 8 + 4 * z["right"][w][:, None, None]; R["m"].append(m.reshape(-1, 3, 4))
@@ -223,10 +251,10 @@ pages = {}
 for pg in meta["pages"] + ["ground"]:
     q = {}
     for st in ("day", "night"):
-        a = CLEAN[pg, st] if (pg, st) in CLEAN else np.load(os.path.join(SRC, f"clean_{pg}_{st}.npy")).astype("f4"); lit = a[a.max(-1) > 1e-4]; t = float(max(np.percentile(lit.max(-1), 99.8), .05)); v = (np.log2(np.maximum(tame(a, t) / t, 1e-9)) / 11 + 1) * 255; f = f"light_{pg}_{st}.webp"      # eleven stops, evenly divided: dark walls keep as many steps as bright ones
-        q[st] = dict(file=f, top=round(t, 4), bytes=webp(np.clip(np.round(v), 0, 255).astype("u1"), f, 95))
+        a = CLEAN[pg, st] if (pg, st) in CLEAN else np.load(os.path.join(SRC, f"clean_{pg}_{st}.npy")).astype("f4"); lit = a[a.max(-1) > 1e-4]; t = float(np.clip(np.percentile(lit.max(-1), 99.97), .05, 24)); f = f"light_{pg}_{st}.webp"
+        q[st] = dict(file=f, top=round(t, 4), bytes=lamp(tame(a, t), t, COVERED.get(pg, a.max(-1) > 1e-4), f))
     pages[pg] = q
-say("light maps", {k: (v["day"]["bytes"] // 1024, v["night"]["bytes"] // 1024) for k, v in pages.items()}, "KiB")
+say("light maps", {k: (v["day"]["bytes"] // 1024, v["night"]["bytes"] // 1024) for k, v in pages.items()}, "KiB"); say("steps of brightness lost before and after", STEPS_LEFT)
 env = {}
 for st in ("day", "night"): a = np.concatenate([np.load(os.path.join(SRC, f"env_{k}_{st}.npy")) for k in look["env"]]); a = np.repeat(np.repeat(a, 1, 0), 1, 1); t = 10.0; v = np.cbrt(np.clip(a, 0, None) / t) * 255; env[st] = dict(file=f"env_{st}.webp", top=t, bytes=webp(np.clip(np.round(v), 0, 255).astype("u1"), f"env_{st}.webp", 84))
 c_ = np.load(os.path.join(SRC, "cut.npz")); a = c_["a"]; nl, ch, cw = a.shape[:3]; cols = int(np.ceil(np.sqrt(nl * ch / cw))); rows_ = -(-nl // cols); q = np.zeros((rows_ * ch, cols * cw, 3), "u1")
@@ -244,5 +272,5 @@ for f in sorted(os.listdir(SRC)):
         s = (np.abs(n - key[:3]).max(1) < .02) & (np.abs(np.einsum("ij,ij->i", p[:, 0], n) - key[3]) < .02); q = p[s].reshape(-1, 3); nn = n[s].mean(0); u = np.cross((0, 0, 1.), nn); u /= np.linalg.norm(u); v = np.cross(nn, u); a, b = q @ u, q @ v
         mirrors.append(dict(c=(u * (a.min() + a.max()) / 2 + v * (b.min() + b.max()) / 2 + nn * (q @ nn).max()).round(4).tolist(), n=nn.round(4).tolist(), u=u.round(4).tolist(), w=round(float(np.ptp(a)), 4), h=round(float(np.ptp(b)), 4)))
 say("mirrors", mirrors)
-out = dict(mirrors=mirrors, revision=meta["revision"], materials=mats, zones=meta["zones"], pages=pages, prints=prints, env=dict(spots=look["env"], **env), lut=dict(file="agx.bin", n=lut.shape[0], lo=-10, hi=6.5), wb=look["wb"], cameras=look["cameras"], parts=parts, moving=mv, sleeves=meta["sleeves"], ground=meta["ground"], cut=cutj, texel_mm={k: round(1000 / v, 1) for k, v in meta["density"].items()})
+out = dict(mirrors=mirrors, revision=meta["revision"], materials=mats, zones=meta["zones"], pages=pages, prints=prints, env=dict(spots=look["env"], rooms=look["rooms"], **env), lut=dict(file="agx.bin", n=lut.shape[0], lo=-10, hi=6.5), wb=look["wb"], cameras=look["cameras"], parts=parts, moving=mv, sleeves=meta["sleeves"], ground=meta["ground"], cut=cutj, texel_mm={k: round(1000 / v, 1) for k, v in meta["density"].items()})
 json.dump(out, open(os.path.join(DST, "house.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); say("house.json", os.path.getsize(os.path.join(DST, "house.json")) // 1024, "KiB; total", sum(os.path.getsize(os.path.join(DST, f)) for f in os.listdir(DST)) // 1024, "KiB before mesh compression")

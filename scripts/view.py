@@ -23,8 +23,9 @@ if os.environ.get("RESUME"):                                                    
     if os.path.exists(tag) and open(tag).read().strip() != rev: print("FAIL", out, "holds pictures of", open(tag).read().strip(), "and this scene is", rev, flush=True); os._exit(1)
     open(tag, "w").write(rev); q = [k for k in q if not os.path.exists(os.path.join(out, k.split(":")[0] + ("_night" if (k.split(":") + [default])[1] == "night" else "") + ".png"))]
 t = time.time()
-for k in q:
-    n, st = (k.split(":") + [default])[:2]; c = bpy.data.objects["CAM_" + n]; S.camera = c; S.frame_set(128 if st == "night" else 1); f = c.get("figures", "")
+for i, k in enumerate(q):
+    n, st = (k.split(":") + [default])[:2]; S.render.use_persistent_data = i + 1 < len(q) and (q[i + 1].split(":") + [default])[1] == st      # between day and night Cycles must forget its lamps
+    c = bpy.data.objects["CAM_" + n]; S.camera = c; S.frame_set(128 if st == "night" else 1); f = c.get("figures", "")
     for o in [o for o in S.objects if "sweep" in o and c.get("open") and o.name.startswith(c["open"])]: o.animation_data_clear(); o.matrix_basis = pose(o, 1)
     show("16_Right_Party_Wall", c["wall"]); show("17_Street_Context", c.get("ctx", 0)); show("13_Scale_Figures", bool(f)); show("People_Shop_And_Loft", "G" in f); show("People_SIDE_B", "B" in f); S.view_settings.exposure = c["ev"]; dark = st == "night" and c.location.z > -.5; S.view_settings.use_white_balance = bool(c["wb"]); S.view_settings.white_balance_temperature = (c["wb"] - (700 if dark else 0)) if c["wb"] else 6500; S.view_settings.exposure += .3 if dark and c["wall"] else 0; S.view_settings.white_balance_tint = 10; w, h = c["size"]; S.render.resolution_x, S.render.resolution_y = int(w * sc_) // 2 * 2, int(h * sc_) // 2 * 2
     S.render.filepath = os.path.join(out, n + ("_night" if st == "night" else "") + ".png"); bpy.ops.render.render(write_still=True); print("SHOT", n, st, round(time.time() - t, 1), flush=True)

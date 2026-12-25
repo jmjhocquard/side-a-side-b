@@ -277,4 +277,56 @@ The reviewer compared the 24 places by day, and the six with a night picture als
 | X8 | Rooms without windows turn bluish with the evening | they keep their colour | yes |
 | X9 | On the phone, sizes in the walk test break in two lines | no line break inside a size | yes |
 
-A second finding came from my own look at the finished loop film: in dusk and dawn the roof turned dark in one step and showed white specks. The renderer kept the list of lamps from the first frame of a run, and lamps that were off by day joined later. No lamp is ever quite off now; the roof passes from day to night without a step (median brightness 119, 119, 119, 119, 118, 118, 117, 116 over the first eight frames, before: 121, 121, 86). The 88 frames were rendered again.
+A second finding came from my own look at the finished loop film: in dusk and dawn the roof turned dark in one step and showed white specks. A first correction removed the specks and brought clouds onto the studio wall. The cause, found by switching lamps off one at a time: two lamps are reserved for one thing each, one for the wall, one for the edge of the roof, and while both are on the renderer samples the sun badly. Now the first is out before the second comes on. The transitions were rendered again.
+
+## Round 12: second look at the browser version
+
+The same reviewer looked at fresh pictures of all places. Two of the ten findings were gone, eight better but not finished, and six things were new.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| Y1 | Black blocks on the stage floor, broad dark bars in the loft | boards that a rug covers all but their end were left out; they are kept | the loft holds; the stage blocks were still there, see Z1 |
+| Y2 | Steel worktop and sink are flat grey, their bowls beige | large steel surfaces take the light of the lamps above them, with a fine brushed grain | better: the bowls can be read; the steel stays paler and duller than in the render |
+| Y3 | Rows of dark dots on floors seen from outside, record spines like noise | the page draws up to four points for each point of the screen, and joints melt into the floor before they are finer than a pixel; slow graphics cards get fewer points | the dots are gone; the record spines seen from the street are still coarse |
+| Y4 | Narrow sides of door frames and a door are nearly black | the linings upstairs were lit by the lamps of the basement; now by those of their own floor | holds |
+| Y5 | Side faces of the wall panels in SIDE B are black | things on the party wall counted as standing outside | holds |
+| Y6 | Cymbals, kick plate and threshold too dark | see Y2, for small parts | threshold holds; the kick plate at night and the cymbals stay darker than in the render |
+| Y7 | Speckle on the soffit behind the bar, on red wall panels and in the court at night | two causes. The denoiser left whole patches of grain standing: they are found by their pattern and evened out, shadow edges stay. Compressing the light maps in colour added more: brightness and tint are now stored apart, with a small third picture for what eight bits lose. Three times as many samples outside | had moved to other places, see Z6 |
+| Y8 | The credits name films the page does not show yet | the films are being rendered; the page shows each one as soon as it is finished | the loop is on the page; the longer films are added one by one |
+
+## Round 13: third look at the browser version
+
+The same reviewer went through all 24 places again and listed what still separates the page from the rendered pictures.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| Z1 | Black blocks on the stage | the stage boards follow the rules of the other floors: one sheet for the light, one for the joints | holds |
+| Z2 | Black wall behind the red bench | a large triangle counted as hidden because the bench covers its middle and corners; it is now tested every 8 cm | holds |
+| Z3 | Black shell of the bass drum, black sides of leaning records | their corners lie under a hoop or against the next record and get no light; the light is now also measured in the middle of a piece and near both sides of every sleeve | the sleeves hold; the shell of the drum was still dark, see U5 |
+| Z4 | Straight edge of light across the yellow stair wall, square shadows round the round window | the open stairwell was spread over three light maps with different lamps; it has a map of its own with all lamps, and small pieces join the wall they belong to | holds, day and night |
+| Z5 | Black line in a corner of the checkout, dark wedge at the shop window | the strip of a wall that runs on inside a partition is black and shone through at the corner; it now takes the light beside it | the corner holds; a dark strip at the window remained, see U5 |
+| Z6 | Speckle on walls and panels | see Y7 | gone at the twelve places enlarged |
+| Z7 | Yellow tops of shelves and amplifiers, orange patches on the tiles of the accessible WC | dull surfaces no longer mirror the far side of the room; what is mirrored is looked up where the ray meets the wall of the room | holds |
+| Z8 | Flat glow of lamps, visible steps of brightness | higher top of the scale; the fine steps that eight bits lose are stored in a small extra picture and smoothed between the points of the map | the glow holds; two faint steps remain, above the door in Arrival and in Listening_Bar at night |
+| Z9 | Drinks are black | they take the light outside their glass | better: amber, with a dark band under the rim |
+
+## Round 14: fourth look at the browser version
+
+The same reviewer compared all 24 places by day and night with the render. Nothing found stops the publication; the new light had brought new, local faults. They were corrected and looked at a fifth time.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| U1 | Black spots between the slats of the bar, day and night | the gaps are a centimetre wide, narrower than a point of the light map; the board behind them takes the light that reaches the gaps, evenly and dimmed | gone, day and night |
+| U2 | Dark drips on the front of the selector's desk | the same | gone |
+| U3 | Joints of the cupboards behind the checkout pale at the top, black at the bottom | the repair of Z5 is kept to narrow strips; the inside of a cupboard stays dark | gone, evenly dark |
+| U4 | Dark flecks along the shelf shadow in Singles | see U3 | gone |
+| U5 | Shell of the bass drum still dark, dark strip at the shop window | the corners of the shell stand inside the wooden hoop and are now recognised as covered; the side of the window opening takes the light of the wall beside it | gone, both match the render |
+| U6 | Pale reflection on the red door of the washroom, small orange glow on the tiles of the accessible WC | left: the page mirrors one round picture per room, taken from its middle, not the room itself | accepted |
+| U7 | Fifth look: the lintel over the street door has lost its warm light at night | the rule of U5 is kept to the upright sides of the shop windows | the warm light is back |
+| U8 | Fifth look: thin black lines where hidden parts of a wall begin, in Hall, Bar_Staff, Stage and Backstage | the dark of the hidden part ends four points before the edge | gone in all four places |
+
+## The door film
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| D1 | The lift door in SIDE B opened onto an empty shaft: the car stands at the shop floor | the shot was moved to the shop floor, where the door opens onto the lit car; the door in SIDE B stays shut in all pictures | the lit car stands behind the door |

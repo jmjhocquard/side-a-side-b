@@ -31,11 +31,15 @@ def whole(f):
 
 
 # A fade that is evaluated on every frame makes Cycles send every material and lamp again, 1.3 s a frame. So the film is rendered in runs: inside a run the
-# camera and what stands around it stay the same, and the fade of the lamps is only connected while it moves. A lamp must never be quite off:
-# when one joins in the middle of a run, Cycles goes on choosing among the lamps it knew before, and the roof turns dark with white specks.
-for fc in curves({q.animation_data.action for q in bpy.data.lights if q.animation_data and q.animation_data.action}):
-    for p in fc.keyframe_points: p.co.y = max(p.co.y, 1e-3) if fc.data_path == "energy" else p.co.y
-    fc.update()
+# camera and what stands around it stay the same, and the fade of the lamps is only connected while it moves.
+# Two lamps are reserved for one thing each: Backdrop_Fill for the studio wall, Roof_Edge_Moon for the edge of the roof. While both are on, Cycles samples the
+# sun badly (clouds on the wall, specks on the roof). So the first is out before the second comes on, half way through the fade.
+for n in ("Backdrop_Fill_1", "Backdrop_Fill_2", "Roof_Edge_Moon"):
+    for fc in curves([bpy.data.objects[n].data.animation_data.action]):
+        if fc.data_path != "energy": continue
+        for f in [(p.co.x + q.co.x) / 2 for p, q in zip(fc.keyframe_points, fc.keyframe_points[1:]) if abs(p.co.y - q.co.y) > 1e-6]: fc.keyframe_points.insert(f, 0)
+        for p in fc.keyframe_points: p.interpolation = "LINEAR"
+        fc.update()
 night = bpy.data.node_groups["SIDE_A_Night"]; act, slot = night.animation_data.action, night.animation_data.action_slot; fade = next(iter(curves([act]))); lamp = night.nodes["NIGHT"].outputs[0]
 marks = sorted((m.frame, m.camera) for m in s.timeline_markers if m.camera) if any(m.camera for m in s.timeline_markers) else []
 

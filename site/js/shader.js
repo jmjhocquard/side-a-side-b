@@ -19,20 +19,27 @@ void main() {
 
 const COMMON = /* glsl */`
 precision highp float; precision highp int; precision highp sampler3D; precision highp sampler2DArray;
-uniform highp sampler2D uMat; uniform sampler2DArray uEnvD, uEnvN; uniform sampler3D uLut; uniform float uNight, uEv, uEnvTop, uCut, uTime; uniform vec3 uEye; uniform mat3 uWb; uniform vec3 uGain[8]; uniform float uSpot[8]; uniform vec2 uRef[8];
+uniform highp sampler2D uMat; uniform sampler2DArray uEnvD, uEnvN; uniform sampler3D uLut; uniform float uNight, uEv, uEnvTop, uCut, uTime; uniform vec3 uEye; uniform mat3 uWb; uniform vec3 uGain[8]; uniform float uSpot[8]; uniform vec2 uRef[8]; uniform vec3 uAt[11], uBoxA[11], uBoxB[11];
 in vec3 vH, vN, vE; in vec2 vUv, vL; flat in vec4 fA, fP, fG, fK; flat in ivec4 fI; out vec4 outColor;
-vec3 cube(vec3 v) { return v * v * v; } vec3 stops(vec3 v) { return exp2((v - 1.) * 11.); }      // points and panoramas: cube root; light maps: eleven stops
+vec3 cube(vec3 v) { return v * v * v; }      // points and panoramas: cube root
 float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
 float hash(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float noise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 float fbm(vec3 p, float px) { float s = 0., a = .5, t = 0.; for (int k = 0; k < 4; k++) { float vis = 1. - smoothstep(.25, .9, px); s += a * mix(.5, noise(p), vis); t += a; a *= .5; p = p * 2.03 + 7.1; px *= 2.03; } return s / t; }
-vec3 env(vec3 r, float rough, int zone) { vec3 q = vec3(.5 + atan(r.x, r.y) / 6.2831853, .5 + asin(clamp(r.z, -1., 1.)) / 3.14159265, uSpot[zone]); float lod = max(0., 8. * sqrt(rough) - 1.2); return mix(cube(textureLod(uEnvD, q, lod).rgb), cube(textureLod(uEnvN, q, lod).rgb), uNight) * uEnvTop; }
+vec3 env(vec3 r, float rough, int zone) {
+  int k = int(uSpot[zone] + .5); if (uBoxB[k].x > uBoxA[k].x) { vec3 p = clamp(vH, uBoxA[k] + .01, uBoxB[k] - .01), d = r + vec3(1e-5), t = max((uBoxA[k] - p) / d, (uBoxB[k] - p) / d); r = normalize(p + r * min(t.x, min(t.y, t.z)) - uAt[k]); }      // looked up where the ray meets a wall of the room
+  vec3 q = vec3(.5 + atan(r.x, r.y) / 6.2831853, .5 + asin(clamp(r.z, -1., 1.)) / 3.14159265, uSpot[zone]); float lod = max(0., 8. * sqrt(rough) - 1.2); return mix(cube(textureLod(uEnvD, q, lod).rgb), cube(textureLod(uEnvN, q, lod).rgb), uNight) * uEnvTop; }
 vec3 finish(vec3 c) { c = max(uWb * (c * uEv), 0.); vec3 t = clamp((log2(max(c, vec3(1e-4))) + 10.) / 16.5, 0., 1.); vec3 o = texture(uLut, t * (31. / 32.) + .5 / 32.).rgb; return o + (hash(vec3(gl_FragCoord.xy, uTime)) - .5) / 255.; }
 `;
 
 export const SOLID = COMMON + /* glsl */`
 uniform sampler2D uP0, uP1, uP2, uP3, uLD, uLN; uniform vec4 uTop; uniform float uEyeOut;
+vec3 lamp(sampler2D t, vec2 p) {
+  vec2 q = clamp(p, .001, .999), sz = vec2(textureSize(t, 0)); float y = (4. + 2. * q.y) / 7., r = texture(t, vec2(q.x * .5, y)).r * 3., b = texture(t, vec2(.5 + q.x * .5, y)).r * 3., fine = (texture(t, vec2(q.x * .25, (6. + q.y) / 7.)).r - .5) / 40.;
+  vec2 s = vec2(p.x, q.y * .5714286) * sz - .5, f = fract(s), e = 1. - f, a = e * e * e / 6., c = (4. - 6. * f * f + 3. * f * f * f) / 6., d = f * f * f / 6., g = a + c; s -= f; vec2 u = (s - .5 + c / g) / sz, v = (s + 1.5 + d / (1. - g)) / sz;
+  float even = g.y * (g.x * texture(t, u).r + (1. - g.x) * texture(t, vec2(v.x, u.y)).r) + (1. - g.y) * (g.x * texture(t, vec2(u.x, v.y)).r + (1. - g.x) * texture(t, v).r), one = texture(t, vec2(p.x, q.y * .5714286)).r;      // a smooth curve through the texels where they differ by a step or two, the plain value at the edge of a shadow
+  return exp2((mix(even, one, smoothstep(1.5, 4., abs(even - one) * 255.)) + fine - 1.) * 12.5) * vec3(r, max(0., 1. - .35 * r - .2 * b) / .45, b); }      // light maps: above the brightness in twelve and a half stops, below the share of red and of blue, last what the eight bits lost
 float ramp(float f, float c) { return f < .52 ? mix(1. - c, 1., smoothstep(.28, .52, f)) : mix(1., 1. + c * .5, smoothstep(.52, .75, f)); }
 float joint(float v, float s, float w) { float f = (.5 - abs(fract(v / s) - .5)) * s, a = fwidth(v); return (1. - smoothstep(w, w + a * 1.1, f)) * min(1., w * 3. / a); }
 vec3 strata(vec3 p) { float h = clamp((p.z - fP.x) / (-.2 - fP.x), 0., 1.) + .16 * fbm(p * .55, 0.) + .006 * noise(p * 38.); h = clamp(h - .0, 0., .999);
@@ -56,12 +63,16 @@ void main() {
   else if (kind == 5) { float a = noise(vec3(vUv * vec2(300., 9.), 0.)); c *= mix(.86, 1.12, mix(.5, a, near)); c *= .97 + .06 * noise(vec3(vUv * 3., 2.)); }
   else if (kind == 6) { int s = int(fP.x + .5); vec4 t = s == 0 ? textureGrad(uP0, vUv, dx, dy) : s == 1 ? textureGrad(uP1, vUv, dx, dy) : s == 2 ? textureGrad(uP2, vUv, dx, dy) : textureGrad(uP3, vUv, dx, dy); c = t.rgb; }
   else if (kind == 8) c = strata(vH);
-  vec3 E = (fl & 2) != 0 ? mix(stops(texture(uLD, vL).rgb) * uTop.x, stops(texture(uLN, vL).rgb) * uTop.y, uNight) : vE;
-  float nv = max(dot(N, V), 0.), fr = pow(1. - nv, 5.); rough = clamp(rough, .03, 1.); vec3 f0 = mix(vec3(.04), c, metal); vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * fr; float room = mix(uRef[zone].x, uRef[zone].y, uNight), occ = clamp(sqrt(lum(E) / max(room, 1e-4)), 0., 1.);
+  vec3 E = (fl & 2) != 0 ? (uNight <= 0. ? lamp(uLD, vL) * uTop.x : uNight >= 1. ? lamp(uLN, vL) * uTop.y : mix(lamp(uLD, vL) * uTop.x, lamp(uLN, vL) * uTop.y, uNight)) : vE;
+  if ((fl & 32) != 0) E *= mix(.3, .88, smoothstep(.0015, .007, sqrt(length(cross(dFdx(vH), dFdy(vH))))));      // joints between floor boards: dark close by, melting into the floor before they are finer than a pixel
+  float nv = max(dot(N, V), 0.), fr = pow(1. - nv, 5.); rough = clamp(rough, .03, 1.); vec3 f0 = mix(vec3(.04), c, metal); vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * fr; vec4 q_ = rough * vec4(-1., -.0275, -.572, .022) + vec4(1., .0425, 1.04, -.04); float a_ = min(q_.x * q_.x, exp2(-9.28 * nv)) * q_.x + q_.y; F = mix(vec3(.04 * (q_.z - 1.04 * a_) + q_.w + 1.04 * a_), F, metal);      // a dull surface reflects little even at a flat angle
+  float room = mix(uRef[zone].x, uRef[zone].y, uNight), occ = clamp(sqrt(lum(E) / max(room, 1e-4)), 0., 1.);
   vec3 R = reflect(-V, N); if (kind == 7) { vec2 g = normalize(vUv - .5 + 1e-5); R = normalize(R + vec3(g, 0.) * .10 * sin(length(vUv) * 900.)); }
-  vec3 spec = env(R, rough, zone) * F; if (fK.w > 0.) spec += env(R, .08, zone) * (.04 + .96 * fr) * fK.w * .8;
+  vec3 spec = mix(env(R, rough, zone), E * .4, smoothstep(.22, .55, rough) * (1. - metal)) * F;      // and what it reflects is close by: as bright as its own light, not the far side of the room
+  if (fK.w > 0.) spec += env(R, .08, zone) * (.04 + .96 * fr) * fK.w * .8;
+  if (kind == 3) spec *= .6;                                                              // glaze over grout: less even than glass
   if (kind == 4) spec = E * c * fP.x * pow(1. - nv, 2.) * 1.6;
-  spec *= mix(occ, max(occ, .45), metal); if (metal > .0) { vec3 L = c * E * min(1., 4. * room / max(lum(E), 1e-4)); spec = mix(spec, L, metal * clamp(rough * 1.5 - .15, 0., .85)) + metal * L * (1. - rough) * 1.1 * smoothstep(.5, .98, R.z); }      // the panoramas hold no lamps: rough metal also takes the light that falls on it, smooth metal shows it from above
+  spec *= mix(occ, max(occ, .45), metal); if (metal > .0) { vec3 L = c * E * min(1., ((fl & 2) != 0 ? 30. : 4.) * room / max(lum(E), 1e-4)); if (kind == 0 && rough > .25) L *= 1. + near * .22 * (noise(vH * vec3(18., 18., 900.) + vH.xyx * vec3(900., 0., 0.)) - .5); spec = mix(spec, L, metal * clamp((fl & 2) != 0 ? rough * 1.5 - .1 : rough * 2.3 - .1, 0., .85)) + metal * L * (1. - rough) * 1.1 * smoothstep(.5, .98, R.z); }      // the panoramas hold no lamps: rough metal also takes the light that falls on it, smooth metal shows it from above
   if (uCut < 50. || uEyeOut > .5) E += .012;
   vec3 col = c * E * (1. - metal) + spec + fG.rgb; col *= uGain[zone];
   outColor = vec4(finish(col), 1.);
@@ -86,8 +97,13 @@ precision highp float; uniform mat4 modelMatrix, viewMatrix, projectionMatrix; i
 void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 export const GROUND_F = /* glsl */`
 precision highp float; uniform sampler2D uLD, uLN; uniform vec2 uTop; uniform vec3 uPaper; uniform float uNight; in vec2 vUv; in vec3 vW; out vec4 outColor;
-vec3 stops(vec3 v) { return exp2((v - 1.) * 11.); } float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
-void main() { float r = length(vUv - .5) * 2.; float e = mix(lum(stops(texture(uLD, vUv).rgb)) * uTop.x, lum(stops(texture(uLN, vUv).rgb)) * uTop.y, uNight), far = mix(lum(stops(texture(uLD, vec2(.04, .5)).rgb)) * uTop.x, lum(stops(texture(uLN, vec2(.04, .5)).rgb)) * uTop.y, uNight);
+vec3 lamp(sampler2D t, vec2 p) {
+  vec2 q = clamp(p, .001, .999), sz = vec2(textureSize(t, 0)); float y = (4. + 2. * q.y) / 7., r = texture(t, vec2(q.x * .5, y)).r * 3., b = texture(t, vec2(.5 + q.x * .5, y)).r * 3., fine = (texture(t, vec2(q.x * .25, (6. + q.y) / 7.)).r - .5) / 40.;
+  vec2 s = vec2(p.x, q.y * .5714286) * sz - .5, f = fract(s), e = 1. - f, a = e * e * e / 6., c = (4. - 6. * f * f + 3. * f * f * f) / 6., d = f * f * f / 6., g = a + c; s -= f; vec2 u = (s - .5 + c / g) / sz, v = (s + 1.5 + d / (1. - g)) / sz;
+  float even = g.y * (g.x * texture(t, u).r + (1. - g.x) * texture(t, vec2(v.x, u.y)).r) + (1. - g.y) * (g.x * texture(t, vec2(u.x, v.y)).r + (1. - g.x) * texture(t, v).r), one = texture(t, vec2(p.x, q.y * .5714286)).r;      // a smooth curve through the texels where they differ by a step or two, the plain value at the edge of a shadow
+  return exp2((mix(even, one, smoothstep(1.5, 4., abs(even - one) * 255.)) + fine - 1.) * 12.5) * vec3(r, max(0., 1. - .35 * r - .2 * b) / .45, b); }      // light maps: above the brightness in twelve and a half stops, below the share of red and of blue, last what the eight bits lost
+float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
+void main() { float r = length(vUv - .5) * 2.; float e = mix(lum(lamp(uLD, vUv)) * uTop.x, lum(lamp(uLN, vUv)) * uTop.y, uNight), far = mix(lum(lamp(uLD, vec2(.04, .5))) * uTop.x, lum(lamp(uLN, vec2(.04, .5))) * uTop.y, uNight);
   float k = pow(clamp(e / max(far, 1e-4), 0., 1.), .45); outColor = vec4(mix(uPaper, vec3(.02, .03, .055), uNight), clamp((1. - k) * 1.04 - .03, 0., 1.) * mix(.72, .6, uNight) * (1. - smoothstep(.62, .96, r))); }      // only the shadow is drawn: the colour of the floor is the colour of the page`;
 
 export const MIRROR_V = /* glsl */`

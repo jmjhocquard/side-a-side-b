@@ -80,7 +80,7 @@ The covers are printed separately by `scripts/make_atlas.sh` (needs Chrome); the
 
 ## How the browser version works
 
-The page does not light the house. Cycles does that once for day and once for night (`scripts/web_bake.py`); large surfaces get light maps, small parts carry their light at the corners. The page mixes the two, adds wood grain, tiles and reflections in one shader and ends in the same AgX transform as the renders. The places where a visitor can walk are computed from the finished model (`scripts/web_nav.py`), and the solid parts of a wall that is cut open come from its cross-section (`scripts/web_cut.py`). The page loads nothing from other servers and stores nothing.
+The page does not light the house. Cycles does that once for day and once for night (`scripts/web_bake.py`); large surfaces get light maps, small parts carry their light at the corners. A light map is stored as a grey picture: brightness on top, tint below it at half the size, and a small strip with the fine steps that eight bits lose. Compressed as a colour picture, light on strongly coloured walls turned grainy. The page mixes the two, adds wood grain, tiles and reflections in one shader and ends in the same AgX transform as the renders. The places where a visitor can walk are computed from the finished model (`scripts/web_nav.py`), and the solid parts of a wall that is cut open come from its cross-section (`scripts/web_cut.py`). The page loads nothing from other servers and stores nothing.
 
 What the exports leave out: the procedural materials become plain colours in the GLB, and lights are not included. In the browser version glass does not bend light and lamps do not cast new shadows when a door moves.
 
