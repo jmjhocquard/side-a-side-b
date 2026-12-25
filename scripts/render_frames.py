@@ -3,7 +3,7 @@
     blender -b blender/side_a_walkthrough.blend -P scripts/render_frames.py -- OUTDIR W H SAMPLES [START END [STEP]]
 
 OUTDIR/revision.txt holds the scene revision and settings; frames of another revision are never mixed in (they are reported, not deleted).
-CAMERA=name films with that camera instead of the shot markers.
+CAMERA=name films with that camera instead of the shot markers. A camera with a property "spp" is rendered with that many samples.
 """
 import bpy, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
@@ -76,7 +76,7 @@ bpy.app.handlers.frame_change_post.append(before); bpy.app.handlers.render_write
 for k, a_, b_ in runs:
     if k[-1] == "fade": night.animation_data.action, night.animation_data.action_slot = act, slot
     else: night.animation_data.action = None; lamp.default_value = k[-1]
-    c, q = look(a_); s.camera = c; s.frame_set(a_); dress(s, q); s.frame_start, s.frame_end, s.frame_step = a_, b_, st; bpy.ops.render.render(animation=True)
+    c, q = look(a_); s.camera = c; s.cycles.samples = c.get("spp", spp); s.frame_set(a_); dress(s, q); s.frame_start, s.frame_end, s.frame_step = a_, b_, st; bpy.ops.render.render(animation=True)
 left = [f for f in range(f0, f1 + 1, st) if not whole(f)]
 print("FRAMES DONE" if not left else f"FAIL {len(left)} frames missing", f0, f1, "rendered", n, "in", len(runs), "runs")
 if left: raise SystemExit(1)

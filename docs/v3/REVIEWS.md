@@ -339,3 +339,4 @@ The whole visit was made on six simulated screens: Pixel 9, a phone of 412 x 915
 |---|---|---|---|
 | P1 | On upright phones the roof stands behind the sentence below the title, which can hardly be read | the house is placed between the title and the buttons, and becomes smaller where there is little room | nothing behind the title on all six screens |
 | P2 | On a slow device the guided walk, the change from day to night and the flight between two views run in slow motion | they follow the clock; a slow device shows fewer pictures of the same movement | slowed down on purpose to four pictures a second, the walk covers 3.97 s of its way in 4.01 s |
+| P3 | The same for walking with the buttons or keys | several short steps in each picture, so walls still stop the visitor | at four pictures a second 2.61 m in 1.8 s, at sixty 2.73 m |
