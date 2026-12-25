@@ -1,8 +1,8 @@
 {
  "page": "https://jmjhocquard.github.io/side-a-side-b/",
  "scene": "V3-4820052b",
- "date": "2026-12-25",
- "note": "Chromium and Firefox on Windows with a Radeon RX 9070 XT; WebKit as Playwright builds it for Windows, which is not Safari on an Apple device. Phone sizes are simulated.",
+ "date": "2026-12-25 18:03",
+ "note": "Chromium and Firefox on Windows with a Radeon RX 9070 XT; WebKit as Playwright builds it for Windows, which is not Safari on an Apple device. Phone sizes are simulated. All three ran side by side while a film was being rendered on the same card, so loading times and frame rates are lower than on a free machine.",
  "browsers": {
   "chromium": {
    "checks": {
@@ -54,10 +54,12 @@
     "no graphics card: says so and lets the visitor decide": true
    },
    "graphics": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-   "films": [],
+   "films": [
+    "1920x1080 9.0 s"
+   ],
    "times": {
-    "first_view_s": 0.365,
-    "complete_s": 2.199,
+    "first_view_s": 5.238,
+    "complete_s": 10.3,
     "fps_outside": 60,
     "fps_venue": 60
    }
@@ -110,11 +112,13 @@
     "1024 x 768: nothing wider than the screen, close button in reach": true
    },
    "graphics": "ANGLE (AMD, Radeon R9 200 Series Direct3D11 vs_5_0 ps_5_0), or similar",
-   "films": [],
+   "films": [
+    "1920x1080 9.0 s"
+   ],
    "times": {
-    "first_view_s": 0.792,
-    "complete_s": 2.392,
-    "fps_outside": 61,
+    "first_view_s": 3.037,
+    "complete_s": 7.655,
+    "fps_outside": 57,
     "fps_venue": 60
    }
   },
@@ -166,12 +170,14 @@
     "1024 x 768: nothing wider than the screen, close button in reach": true
    },
    "graphics": "Apple GPU",
-   "films": [],
+   "films": [
+    "1920x1080 9.0 s"
+   ],
    "times": {
-    "first_view_s": 1.034,
-    "complete_s": 3.194,
-    "fps_outside": 64,
-    "fps_venue": 64
+    "first_view_s": 6.577,
+    "complete_s": 12.005,
+    "fps_outside": 15,
+    "fps_venue": 39
    }
   }
  }
