@@ -32,8 +32,8 @@ WAY = [
     (2.36, 3.80, None, .38, (4.8, 3.0, B_ + 1.40)), (3.30, 3.50, None, .75, (6.6, 3.4, B_ + 1.30)), (5.00, 3.45, None, .75, (7.6, 3.6, B_ + 1.15)), (6.05, 3.55, None, .50, (7.5, .9, B_ + 1.15), "SIDE B, listening bar"), (6.40, 3.72, None, .23, (9.5, 2.4, B_ + 1.20)), (6.45, 4.15, None, .26, (9.4, 6.8, B_ + 1.10)),
     (5.95, 4.95, None, .45, (6.9, 11.6, B_ + 1.15)), (5.66, 6.00, None, .55, (3.4, 7.0, B_ + .85)), (5.60, 7.60, None, .60, (3.8, 9.0, B_ + 1.05)), (4.70, 8.85, None, .60, (1.5, 9.9, B_ + 1.25)), (3.98, 9.75, None, .42, (1.0, 10.7, B_ + 1.30)),
     (3.92, 10.70, None, .45, (3.2, 13.4, B_ + 1.25)), (3.94, 11.50, None, .45, (5.6, 13.4, B_ + 1.15)), (3.94, 12.30, None, .50, (4.0, 15.6, B_ + 1.35), "Court"), (3.80, 13.60, None, .85, (3.4, 16.4, B_ + 1.35)), (3.74, 15.20, None, .85, (4.2, 18.2, B_ + 1.40)), (3.84, 16.55, None, .60, (6.4, 17.3, -1.35)),
-    *up("Court", (.62, .55, .32, .30, .45, .62), [(7.8, 17.0, -.8), (9.6, 17.1, -.3), (9.4, 18.9, .0), (7.6, 21.0, .7), (3.4, 18.5, 1.1), (1.6, 18.6, 1.4)]),
-    (3.70, 18.05, None, .75, (-1.0, 19.6, 1.5), "Whole house"), (2.70, 18.20, None, 1.0, (-2.4, 19.0, 1.4)), (.9, 19.4, 1.75, 1.6, (-3.0, 15.5, 1.5)), (-.4, 22.4, 2.4, 2.2, (2.4, 16.0, 1.4)), (3.4, 26.6, 3.6, 4.0, (4.4, 14.0, 1.0)), (14.0, 29.0, 6.0, 7.0, (4.6, 11.0, .8)), (30.0, 22.5, 8.6, 9.0, (4.5, 9.0, .6)), (41.0, 8.0, 9.5, 8.5, (4.4, 8.6, .5)), (43.5, -6.0, 9.8, 4.5, (4.4, 8.4, .5)), (43.2, -9.5, 9.8, .5, (4.4, 8.4, .5))]
+    *up("Court", (.62, .55, .32, .30, .45, .62), [(7.8, 17.0, -.8), (9.6, 17.1, -.3), (9.0, 19.2, .0), (6.6, 20.2, .6), (3.6, 17.0, 1.45), (3.6, 16.3, 1.45)]),
+    (3.70, 18.05, None, .75, (3.85, 16.0, 1.45), "Whole house"), (2.70, 18.20, None, 1.0, (3.9, 15.8, 1.45)), (.9, 19.4, 1.75, 1.6, (3.6, 16.0, 1.5)), (-.4, 22.4, 2.4, 2.2, (2.9, 16.0, 1.45)), (3.4, 26.6, 3.6, 4.0, (4.4, 14.0, 1.0)), (14.0, 29.0, 6.0, 7.0, (4.6, 11.0, .8)), (30.0, 22.5, 8.6, 9.0, (4.5, 9.0, .5)), (41.0, 8.0, 9.5, 8.5, (4.4, 8.6, .2)), (43.5, -6.0, 9.8, 4.5, (4.4, 8.4, .1)), (43.2, -9.5, 9.8, .5, (4.4, 8.4, .1))]
 at_ = lambda cap: next(i for i, w in enumerate(WAY) if len(w) > 5 and w[5] == cap)
 I_IN, I_B, I_BAR, I_OUT = 5, at_("Stair to SIDE B"), at_("SIDE B, listening bar") + 7, at_("Whole house"); bpy.context.scene.frame_set(1); G = Geo(); B, N = G.tree()
 gauss = lambda V, sg: [sum((V[max(0, min(len(V) - 1, i + k))] * w for k, w in W), V[0] * 0) for W in [[(k, math.exp(-.5 * (k / sg) ** 2)) for k in range(-math.ceil(3 * sg), math.ceil(3 * sg) + 1)]] for W in [[(k, w / sum(q for _, q in W)) for k, w in W]] for i in range(len(V))]
@@ -77,7 +77,7 @@ for f in range(END):
     q = look[f].to_track_quat("-Z", "Y")
     if prev and prev.dot(q) < 0: q.negate()
     prev = q; cam.location, cam.rotation_quaternion = pos[f], q; cam.keyframe_insert("location", frame=f + 1); cam.keyframe_insert("rotation_quaternion", frame=f + 1)
-for f, l in ((1, 28), (when(3), 24), (when(I_IN), 20), (when(I_OUT + 2), 20), (when(I_OUT + 5), 34), (when(I_OUT + 8), 52), (END, 58)): cd.lens = l; cd.keyframe_insert("lens", frame=f)
+for f, l in ((1, 28), (when(3), 24), (when(I_IN), 20), (when(I_OUT + 2), 20), (when(I_OUT + 5), 34), (when(I_OUT + 8), 50), (END, 55)): cd.lens = l; cd.keyframe_insert("lens", frame=f)
 ease = lambda k: k * k * (3 - 2 * k); MOVE = {}
 for name, xy, reach, n in (("Street entrance", (1.8, .04), 2.9, 36), ("SIDE B second exit", (3.8, 13.0), 2.4, 34), ("Court door", (3.8, 16.2), 2.5, 34)):          # closed until the visitor comes near
     f0 = next(f for f in range(END) if (pos[f].xy - Vector(xy)).length < reach and (name == "Street entrance" or pos[f].z < -1)) + 1
@@ -96,6 +96,12 @@ yy = lambda y: next(f for f in range(END) if pos[f].y > y and pos[f].x > 0) + 1;
 for f, w in part: kb.value = w; kb.keyframe_insert("value", frame=f)
 kb_at = lambda f: next((w0 + (w1 - w0) * (f - f0) / (f1 - f0) for (f0, w0), (f1, w1) in zip(part, part[1:]) if f0 <= f <= f1), 0)
 retime(END, when(I_B + 6), when(I_BAR)); linear([cam]); s.camera = cam
+# the studio backdrop is open above; from the bottom of the court one looks up to its edge. A dome closes it for the camera, light and reflections do not notice it
+bd = bpy.data.objects["Studio_Sweep"]; rim = max(bd.data.vertices, key=lambda a: a.co.z).co; R_ = math.hypot(rim.x - 4.6, rim.y - 8.0); nU, nV = 128, 24; me = bpy.data.meshes.new("Backdrop_Dome")
+me.from_pydata([(4.6 + R_ * math.cos(j * math.pi / 2 / nV) * math.cos(i * math.tau / nU), 8.0 + R_ * math.cos(j * math.pi / 2 / nV) * math.sin(i * math.tau / nU), rim.z + R_ * math.sin(j * math.pi / 2 / nV)) for j in range(nV) for i in range(nU)] + [(4.6, 8.0, rim.z + R_)], [],
+               [(j * nU + (i + 1) % nU, j * nU + i, (j + 1) * nU + i, (j + 1) * nU + (i + 1) % nU) for j in range(nV - 1) for i in range(nU)] + [((nV - 1) * nU + (i + 1) % nU, (nV - 1) * nU + i, nV * nU) for i in range(nU)])
+me.materials.append(bd.data.materials[0]); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); dome = bpy.data.objects.new("Backdrop_Dome", me); col.objects.link(dome); bpy.data.collections["Backdrop_Only"].objects.link(dome)
+dome.visible_diffuse = dome.visible_glossy = dome.visible_transmission = dome.visible_volume_scatter = dome.visible_shadow = False
 # exposure and white balance follow the eye; party wall and the houses opposite stand while one is inside
 LOFT_A, LOFT_Z = when(at_("Listening loft") - 2), when(I_B - 5); inside = yy(.02); outside = when(I_OUT + .4)
 dress_keys(cam, ev=[(1, 0), (inside - 14, 0), (inside + 20, -.05), (LOFT_A, -.05), (LOFT_A + 40, -.35), (LOFT_Z, -.35), (LOFT_Z + 40, -.05), (when(I_B + 4), 0), (when(at_("SIDE B, listening bar") - 3), .8), (when(at_("Court") + 1), .8), (when(at_("Court") + 3), .55), (when(I_OUT), .35), (when(I_OUT + 4), .1)],

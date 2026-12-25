@@ -340,3 +340,27 @@ The whole visit was made on six simulated screens: Pixel 9, a phone of 412 x 915
 | P1 | On upright phones the roof stands behind the sentence below the title, which can hardly be read | the house is placed between the title and the buttons, and becomes smaller where there is little room | nothing behind the title on all six screens |
 | P2 | On a slow device the guided walk, the change from day to night and the flight between two views run in slow motion | they follow the clock; a slow device shows fewer pictures of the same movement | slowed down on purpose to four pictures a second, the walk covers 3.97 s of its way in 4.01 s |
 | P3 | The same for walking with the buttons or keys | several short steps in each picture, so walls still stop the visitor | at four pictures a second 2.61 m in 1.8 s, at sixty 2.73 m |
+
+## The film of one minute
+
+An independent reviewer looked at 54 full-size pictures and at short runs of consecutive pictures. Nothing stood against publishing; four shots and the credit were made again all the same, and the same reviewer looked at them a second time.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| F1 | The front corner of the base touches the lower edge of the picture in both shots of the whole house | a little wider and aimed lower | the whole base stands free, at least 33 px on every side |
+| F2 | The way down the stairs is the fastest move of the film, the bars of the railing jump, and it ends on an empty wall | half as fast, ends on the landing with the lamp and the shop floor above | corrected |
+| F3 | The reflections in the row of glasses behind the bar change shape in every picture | four times as many samples for this shot | clean lines that keep their shape |
+| F4 | The music credit is small on a phone | two lines, a third larger; the same in the walk | easy to read |
+| F5 | A corner of the red arrow on the wall shows for three pictures at the beginning of F2 | left: it belongs to the sign beside the stairs | accepted |
+| F6 | The steps up to the loft are seen through bars, the round lamp in the loft is cut by the upper edge, the letters of the lit sign run together at night | left: matters of taste | accepted |
+
+## The walk through all floors
+
+A small preview of the whole walk, 124 pictures, was looked at before the long render.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| R1 | Coming up from the court the visitor looks into an empty night sky for ten seconds | the eyes turn to the lit rear door, the shop behind it and the rear front; the way itself is unchanged | the house is in the picture all the time |
+| R2 | A bright blue arc over the court: the open upper edge of the studio backdrop | closed above, for the camera only; light and reflections stay as they were | gone |
+| R3 | The corner of the base is cut off in the last picture | a little wider and aimed lower | the whole house stands free |
+| R4 | The small floor plan jumps to the loft for a second while the camera already flies outside | it ends as soon as the visitor's feet leave the ground | ends on the bridge |

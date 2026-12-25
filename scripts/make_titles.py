@@ -64,13 +64,15 @@ s = bpy.context.scene; cam = bpy.data.objects.get("CAM_Walkthrough")
 if not cam: print("TITLES key plans and door captions only: no CAM_Walkthrough in this file"); sys.exit(0)
 R = json.load(open(os.path.join(ROOT, "docs", "v3", "walkthrough_path.json"), encoding="utf8")); END = R["frames"]
 ev, cap = [], R["captions"]
-ev.append(E(END - 150, END - 8, "sub", "{\\an3\\pos(1540,842)\\fad(500,500)}Music: Lovers Again, Leandro Perpiñán Quartet (2012), CC BY 3.0"))
+MUS = "{\\an3\\pos(1540,842)\\fad(500,500)}Music: %s, Leandro Perpiñán Quartet (2012), CC BY 3.0"
+BIG = "{\\an3\\pos(1540,842)\\fs38\\fad(500,500)}Music: %s\\NLeandro Perpiñán Quartet (2012), CC BY 3.0"          # two lines, large enough for a phone
+ev.append(E(END - 150, END - 8, "sub", BIG % "Lovers Again"))
 for i, (f, t) in enumerate(cap):
     a, b = f - 1 + (10 if i else 14), min((cap[i + 1][0] - 4) if i + 1 < len(cap) else END, f + 150)
     ev += [E(a, b, "cap", "{\\fad(350,350)\\pos(60,%d)}%s" % (800 if t in SUB else 842, t))] + ([E(a, b, "sub", "{\\fad(350,350)\\pos(60,842)}" + SUB[t])] if t in SUB else [])
 first, lev, runs = cap[1][0], None, []
 def inside(f): s.frame_set(f); return cam.matrix_world.translation.x < P.W - .02
-last = next(f for f in range(cap[-1][0], END) if not inside(f))                       # the plan stays until the camera leaves through the open side
+last = next(f for f in range(cap[-1][0], END) if not inside(f) or cam.matrix_world.translation.z > 1.9)                       # the plan stays until the visitor's feet leave the ground
 for f in range(first, last, 2):
     s.frame_set(f); p = cam.matrix_world.translation; k = "loft" if p.z > P.L + .9 else "sideb" if p.z < P.B / 2 + 1.5 else "sidea"                                  # eye height, changes on the half landings
     if k != lev: runs.append([k, f, f]); lev = k
@@ -79,6 +81,5 @@ for f in range(first, last, 2):
 for k, a, b in runs:
     for i, n in enumerate(("loft", "sidea", "sideb")): ev.append(E(a - 1, b - 1, "lev", "{\\an3\\pos(%.0f,%.0f)%s}%s  %s" % (PADX - 10, PADY + 44 + 30 * i, "\\b1\\c&H407CF0&" if n == k else "\\alpha&H28&", FLOORS[n][1], FLOORS[n][0]), 2))
 open(os.path.join(TIT, "walkthrough.ass"), "w", encoding="utf8", newline="\n").write(HEAD + "\n".join(ev) + "\n")
-MUS = "{\\an3\\pos(1540,842)\\fad(500,500)}Music: %s, Leandro Perpiñán Quartet (2012), CC BY 3.0"
-for n, a, b, t in (("showcase", 54.6 * 24, 60.1 * 24, "Balada a la Esllingtraytonhorn"), ("loop_music", 29.5 * 24, 35.6 * 24, "Lovers Again")): open(os.path.join(TIT, n + ".ass"), "w", encoding="utf8", newline="\n").write(HEAD + E(a, b, "sub", MUS % t) + "\n")
+for n, a, b, t in (("showcase", 54.6 * 24, 60.1 * 24, BIG % "Balada a la Esllingtraytonhorn"), ("loop_music", 29.5 * 24, 35.6 * 24, MUS % "Lovers Again")): open(os.path.join(TIT, n + ".ass"), "w", encoding="utf8", newline="\n").write(HEAD + E(a, b, "sub", t) + "\n")
 json.dump({"runs": runs, "x": round(PADX - 134), "w": round(W + 148), "y": round(PADY - 14)}, open(os.path.join(OUT, "key.json"), "w")); print("TITLES", runs, END)
