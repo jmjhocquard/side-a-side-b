@@ -11,7 +11,7 @@ const fail = (why, how = 'none') => { off = how; state(); stage.dataset.mode = '
 async function start() {
   if (!able()) return fail('This browser cannot show the 3D model (it needs WebGL 2). The pictures, films, plans and records below work without it.');
   try {
-    const { House } = await import('./house.js'); house = window.house = new House($('#view')); house.below = () => stage.getBoundingClientRect().bottom - $('#dock').getBoundingClientRect().top; new ResizeObserver(() => house.resize()).observe($('#dock')); wire();
+    const { House } = await import('./house.js'); house = window.house = new House($('#view')); house.below = () => stage.getBoundingClientRect().bottom - $('#dock').getBoundingClientRect().top; house.above = () => Math.max(0, $('.head').getBoundingClientRect().bottom - stage.getBoundingClientRect().top); { const o = new ResizeObserver(() => house.resize()); o.observe($('#dock')); o.observe($('.head')); } wire();
     const box = $('#load'), first = +box.dataset.first, all = +box.dataset.all, gone = []; let shown = -1;
     house.addEventListener('bytes', e => { const p = Math.min(99, Math.floor(e.detail / (real === 'loading' ? first : all) * 100)); $('#load i').style.width = Math.min(100, e.detail / all * 100) + '%'; if (p !== shown && !rooms && !gone.length) { shown = p; $('#loadtext').textContent = (real === 'loading' ? 'Loading the house, ' : 'The rooms follow, ') + p + ' %'; } });
     house.addEventListener('ready', () => { if (off === 'lost') return; state('ready'); house.goOutside('Hero', true); $$('#dock button, #dock input, #dock select').forEach(b => { b.disabled = b.dataset.wait !== undefined; }); say('The model is ready.'); fromHash('house'); });

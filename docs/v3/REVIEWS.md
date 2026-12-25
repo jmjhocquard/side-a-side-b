@@ -330,3 +330,12 @@ The same reviewer compared all 24 places by day and night with the render. Nothi
 | No. | Finding | What was done | Looked at again |
 |---|---|---|---|
 | D1 | The lift door in SIDE B opened onto an empty shaft: the car stands at the shop floor | the shot was moved to the shop floor, where the door opens onto the lit car; the door in SIDE B stays shut in all pictures | the lit car stands behind the door |
+
+## Phones and tablets
+
+The whole visit was made on six simulated screens: Pixel 9, a phone of 412 x 915 points in Firefox, iPhone 16 upright and on its side, iPad Pro 11, Galaxy Tab S9.
+
+| No. | Finding | What was done | Looked at again |
+|---|---|---|---|
+| P1 | On upright phones the roof stands behind the sentence below the title, which can hardly be read | the house is placed between the title and the buttons, and becomes smaller where there is little room | nothing behind the title on all six screens |
+| P2 | On a slow device the guided walk, the change from day to night and the flight between two views run in slow motion | they follow the clock; a slow device shows fewer pictures of the same movement | slowed down on purpose to four pictures a second, the walk covers 3.97 s of its way in 4.01 s |
