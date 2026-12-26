@@ -3,6 +3,7 @@
     blender -b blender/side_a_walkthrough.blend -P scripts/render_frames.py -- OUTDIR W H SAMPLES [START END [STEP]]
 
 OUTDIR/revision.txt holds the scene revision and settings; frames of another revision are never mixed in (they are reported, not deleted).
+A film scene with a property "shutter" gets motion blur over that part of a picture.
 CAMERA=name films with that camera instead of the shot markers. A camera with a property "spp" is rendered with that many samples.
 """
 import bpy, os, sys, time
@@ -14,12 +15,14 @@ f0, f1, st = [int(v) for v in a[4:6]] + [int(a[6]) if len(a) > 6 else 1] if len(
 if os.environ.get("CAMERA"):
     for m in list(s.timeline_markers): s.timeline_markers.remove(m)
     s.camera = bpy.data.objects[os.environ["CAMERA"]]
-os.makedirs(out, exist_ok=True); stamp = f"{s.get('revision')} film {s.get('film', '-')} {s.name} {W}x{H} {spp} spp"; tag = os.path.join(out, "revision.txt")
+os.makedirs(out, exist_ok=True); stamp = f"{s.get('revision')} film {s.get('film', '-')} {s.name} {W}x{H} {spp} spp" + (f" shutter {s['shutter']:g}" if s.get("shutter") else ""); tag = os.path.join(out, "revision.txt")
 if os.path.exists(tag) and open(tag).read().strip() != stamp: raise SystemExit(f"FRAMES in {out} belong to: {open(tag).read().strip()}; this scene is: {stamp}. Use another folder.")
 open(tag, "w").write(stamp); s.render.engine = "CYCLES"; print("DEVICE", use_gpu(s))
 s.cycles.samples, s.cycles.use_animated_seed, s.render.use_persistent_data = spp, True, True
 s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage, s.render.image_settings.file_format = W, H, 100, "JPEG"      # quality 98: a third of the disk space of PNG, no visible loss at film bit rates
 s.render.image_settings.quality = 98
+s.render.use_motion_blur = bool(s.get("shutter"))
+if s.get("shutter"): s.render.motion_blur_shutter, s.render.motion_blur_position = s["shutter"], "CENTER"
 s.render.use_overwrite, s.render.use_file_extension, s.render.filepath = True, True, os.path.join(out, "f_####")
 
 
@@ -59,7 +62,8 @@ def state(f):
     return c.name, q["wall"], q["ctx"], q["figures"], round(v, 5) if still else "fade"
 
 
-def before(sc, dg=None): dress(s, look(s.frame_current)[1])
+def before(sc, dg=None):
+    if s.frame_subframe == 0: dress(s, look(s.frame_current)[1])                                    # not at the points in between that motion blur asks for: what stands around the camera must not change within a picture
 
 
 def after(*_):

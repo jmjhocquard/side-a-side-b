@@ -95,16 +95,22 @@ cloth.follow(nor, kb, nor.data.shape_keys.key_blocks["Basis"].data)
 yy = lambda y: next(f for f in range(END) if pos[f].y > y and pos[f].x > 0) + 1; part = ((yy(-1.75), 0), (yy(-1.02), 1), (yy(-.12), 1), (yy(.75), 0))
 for f, w in part: kb.value = w; kb.keyframe_insert("value", frame=f)
 kb_at = lambda f: next((w0 + (w1 - w0) * (f - f0) / (f1 - f0) for (f0, w0), (f1, w1) in zip(part, part[1:]) if f0 <= f <= f1), 0)
-retime(END, when(I_B + 6), when(I_BAR)); linear([cam]); s.camera = cam
+retime(END, when(I_B + 6), when(I_BAR)); linear([cam]); s.camera = cam; s["shutter"] = .5                                 # half a picture of motion blur: turns of up to 53 degrees a second jump without it
 # the studio backdrop is open above; from the bottom of the court one looks up to its edge. A dome closes it for the camera, light and reflections do not notice it
 bd = bpy.data.objects["Studio_Sweep"]; rim = max(bd.data.vertices, key=lambda a: a.co.z).co; R_ = math.hypot(rim.x - 4.6, rim.y - 8.0); nU, nV = 128, 24; me = bpy.data.meshes.new("Backdrop_Dome")
 me.from_pydata([(4.6 + R_ * math.cos(j * math.pi / 2 / nV) * math.cos(i * math.tau / nU), 8.0 + R_ * math.cos(j * math.pi / 2 / nV) * math.sin(i * math.tau / nU), rim.z + R_ * math.sin(j * math.pi / 2 / nV)) for j in range(nV) for i in range(nU)] + [(4.6, 8.0, rim.z + R_)], [],
                [(j * nU + (i + 1) % nU, j * nU + i, (j + 1) * nU + i, (j + 1) * nU + (i + 1) % nU) for j in range(nV - 1) for i in range(nU)] + [((nV - 1) * nU + (i + 1) % nU, (nV - 1) * nU + i, nV * nU) for i in range(nU)])
 me.materials.append(bd.data.materials[0]); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); dome = bpy.data.objects.new("Backdrop_Dome", me); col.objects.link(dome); bpy.data.collections["Backdrop_Only"].objects.link(dome)
 dome.visible_diffuse = dome.visible_glossy = dome.visible_transmission = dome.visible_volume_scatter = dome.visible_shadow = False
+# the exit sign over the foot of the stair faces the bar; who comes down sees its bare back. For the film it says where the way goes on: to the left
+fm = bpy.data.materials.new("Stair_Sign_Letters"); fm.use_nodes = True; nt = fm.node_tree; nt.nodes.clear(); em, mo = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial"); em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (1, .80, .52, 1), .9; nt.links.new(em.outputs[0], mo.inputs[0])
+vf = bpy.data.fonts.load(os.path.join(ROOT, "assets", "fonts", "zenkakugothicnew", "ZenKakuGothicNew-Bold.ttf")); vf.pack()
+for n, body, size, dx, dz in (("Name", "←  SIDE B", .078, 0, .016), ("Line", "地下のバー  LISTENING BAR", .026, 0, -.046)):
+    c = bpy.data.curves.new("Stair_Sign_" + n, "FONT"); c.body, c.size, c.font, c.align_x, c.align_y, c.extrude = body, size, vf, "CENTER", "CENTER", .0006; c.materials.append(fm); o = bpy.data.objects.new("Stair_Sign_" + n, c); col.objects.link(o)
+    o.location, o.rotation_euler = (2.24 + dx, 4.30 + .0275, B_ + 2.30 + dz), (math.pi / 2, 0, math.pi)
 # exposure and white balance follow the eye; party wall and the houses opposite stand while one is inside
-LOFT_A, LOFT_Z = when(at_("Listening loft") - 2), when(I_B - 5); inside = yy(.02); outside = when(I_OUT + .4)
-dress_keys(cam, ev=[(1, 0), (inside - 14, 0), (inside + 20, -.05), (LOFT_A, -.05), (LOFT_A + 40, -.35), (LOFT_Z, -.35), (LOFT_Z + 40, -.05), (when(I_B + 4), 0), (when(at_("SIDE B, listening bar") - 3), .8), (when(at_("Court") + 1), .8), (when(at_("Court") + 3), .55), (when(I_OUT), .35), (when(I_OUT + 4), .1)],
+LOFT_A, LOFT_Z = when(at_("Listening loft") - 2), when(I_B - 5); inside = yy(.02); outside = when(I_OUT + 1)
+dress_keys(cam, ev=[(1, 0), (inside - 14, 0), (inside + 20, -.05), (LOFT_A, -.05), (LOFT_A + 40, -.35), (LOFT_Z, -.35), (LOFT_Z + 40, -.05), (when(I_B + 3), 0), (when(I_B + 5), 1.1), (when(I_B + 7), 1.5), (when(I_B + 8) - 40, 1.4), (when(at_("SIDE B, listening bar") - 3), .8), (when(at_("Court") + 1), .8), (when(at_("Court") + 3), .55), (when(I_OUT), .35), (when(I_OUT + 4), .1)],
            wb=[(1, 6500), (inside - 14, 6500), (inside + 30, 5750), (when(I_B + 4), 5600), (when(at_("SIDE B, listening bar") - 3), 4900), (when(at_("Court") + 1), 4900), (when(at_("Court") + 4), 5500), (when(I_OUT + 4), 6500)],
            wall=[(1, 0), (yy(-3.4), 1), (outside, 0)], ctx=[(1, 0), (inside, 1), (when(at_("Court") + 3), 0)])
 for m in list(s.timeline_markers): s.timeline_markers.remove(m)
@@ -129,7 +135,7 @@ near.sort(); turn.sort(reverse=True); speed = max((pos[f + 1] - pos[f]).length *
 rep = {"scene": s.get("revision"), "frames": END, "seconds": round(END / FPS, 1), "length_m": round(sum((b - a).length for a, b in zip(pos, pos[1:])), 1), "eye_height_m": EYE, "surfaces_crossed": hits, "closest_surface": [round(near[0][0], 3), near[0][1], near[0][2]], "closest_moving_door_leaf_m": [round(leaf[0], 3), leaf[1], leaf[2]], "closest_noren_m": [round(hang[0], 3), hang[1]], "steepest_downward_look_deg": [round(pitch[0], 1), pitch[1]],
        "door_open_s": round((F0 + 36) / FPS, 1), "fastest_turn_deg_s": [round(turn[0][0], 1), turn[0][1]], "fastest_walk_m_s": round(speed, 2), "captions": CAP, "path": [[round(q, 3) for q in (*pos[f], *look[f])] for f in range(0, END, 6)]}
 json.dump(rep, open(os.path.join(ROOT, "docs", "v3", "walkthrough_path.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False)
-print("WALKTHROUGH", {k: q for k, q in rep.items() if k != "path"}); print("NEAREST", [(round(a, 2), n, f) for a, n, f in near[:200:20]]); print("TURN", [(round(a), f, round(at[f - 1][1], 1)) for a, f in turn[:160:12]])
+print("WALKTHROUGH", {k: q for k, q in rep.items() if k != "path"}); print("WAYPOINTS", [(i, when(i) if i else 1) for i in range(I_B, len(WAY))]); print("NEAREST", [(round(a, 2), n, f) for a, n, f in near[:200:20]]); print("TURN", [(round(a), f, round(at[f - 1][1], 1)) for a, f in turn[:160:12]])
 fail = turn[0][0] > 55 or hits or near[0][0] < .22 or leaf[0] < .22
 finish(s, "walkthrough", END, None if "--silent" in sys.argv else "walkthrough_mix.wav", "Walkthrough music")
 if fail: print("FAIL walkthrough: turn, crossing or clearance outside the limits"); sys.stdout.flush(); os._exit(1)

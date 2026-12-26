@@ -325,6 +325,30 @@ The same reviewer compared all 24 places by day and night with the render. Nothi
 | U7 | Fifth look: the lintel over the street door has lost its warm light at night | the rule of U5 is kept to the upright sides of the shop windows | the warm light is back |
 | U8 | Fifth look: thin black lines where hidden parts of a wall begin, in Hall, Bar_Staff, Stage and Backstage | the dark of the hidden part ends four points before the edge | gone in all four places |
 
+## Round 15: the code of the page
+
+An independent reviewer read the program of the page and tried it with a browser. Nothing stood against publishing; eleven faults were found that the earlier rounds had not met. Each one now has its own check in `scripts/web/test_edges.mjs`, except C7, which needs a screen that is held at 30 pictures a second. The checks for C1 to C6 and C8 to C10 were also run against the page as it was before, and failed there. For C11 the older page was measured directly: it asked for nine model files although the browser wished to save data.
+
+| No. | Finding | What was done |
+|---|---|---|
+| C1 | On a phone a swipe cannot leave the first screen while the house is loading, or when it fails to load | the finger scrolls the page from the first moment |
+| C2 | A tap on the floor during the guided walk is kept in secret; later the visitor flies through walls to that place | the tap ends the guided walk and the visitor walks there |
+| C3 | Whoever presses "Guided walk" and then "Back outside" on a slow line is pulled inside again | the walk only starts for a visitor who is still inside |
+| C4 | A link to an outside view leaves the guided walk running | going outside always ends it |
+| C5 | With the keyboard, a walking button stays pressed when Tab is used | it lets go |
+| C6 | A guided walk that is paused still draws sixty pictures a second | it draws none |
+| C7 | A screen that is held at 30 pictures a second, as some battery savers do, is taken for a slow graphics card, and the picture stays soft | the limit is lower |
+| C8 | The focus ring on dark green has a contrast of 2.0 to 1 | 7.4 to 1 |
+| C9 | When the list of records does not arrive, its place stays empty without a word | a sentence and a button to try again |
+| C10 | A failure of the 3D view is not read out by a screen reader | it is, and the empty view is out of the way of the keyboard |
+| C11 | The wish to save data is ignored | the page asks before it loads the 26 MB of the model |
+
+Small things of the same review: a second finger no longer turns the view, the next record or picture is read out, the page without JavaScript shows no dead buttons, an open record holds the guided walk, and lost files of the ground or the cut surfaces are named.
+
+## Round 16: the documents
+
+A second reviewer compared every number, link, licence and list in the documents with the files. Corrected: where the print sheets are to be unpacked, which music files are published, which folders carry a revision, that NumPy is needed, and the licence of the typeface that comes with Blender.
+
 ## The door film
 
 | No. | Finding | What was done | Looked at again |
@@ -364,3 +388,12 @@ A small preview of the whole walk, 124 pictures, was looked at before the long r
 | R2 | A bright blue arc over the court: the open upper edge of the studio backdrop | closed above, for the camera only; light and reflections stay as they were | gone |
 | R3 | The corner of the base is cut off in the last picture | a little wider and aimed lower | the whole house stands free |
 | R4 | The small floor plan jumps to the loft for a second while the camera already flies outside | it ends as soon as the visitor's feet leave the ground | ends on the bridge |
+
+A second reviewer looked at the first 910 finished pictures and at the preview of the rest.
+
+| No. | Finding | What was done |
+|---|---|---|
+| R5 | Turns of up to 53 degrees a second without motion blur: the bars of the stair seem to jump back and forth | half a picture of motion blur, seen in two trial pictures; the whole walk has to be rendered again with it |
+| R6 | The stair down to SIDE B is almost black for ten seconds | the eye opens on the way down, as it does in the dark: twice as bright |
+| R7 | The blank back of an exit sign hangs in the middle of the picture on the same stair | in the film it carries the way to SIDE B; the house itself is unchanged |
+| R8 | The party wall disappears while the shop can still be seen through the open rear door | it disappears half a second later, where a small trial picture with the wall and one without it look the same (at most 10 of 255 levels apart) |

@@ -1,6 +1,7 @@
 // The whole visit on phones and tablets, and every film really played: picture, sound, seeking, end.
 // Phones and tablets are simulated by Playwright (screen, touch, browser engine); they are not real devices.
 //   NODE_PATH_WEB=folder with playwright  node scripts/web/test_devices.mjs http://127.0.0.1:8123/ OUTDIR chromium|firefox|webkit [report.json]
+//   ONLY="iPhone 16" visits with that device only
 import { createRequire } from 'node:module'; import { join, resolve } from 'node:path'; import { writeFileSync, mkdirSync } from 'node:fs';
 const pw = createRequire(join(resolve(process.env.NODE_PATH_WEB || '.'), 'x.js'))('playwright'), [url, out, name = 'chromium', file] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -11,10 +12,10 @@ const DEVICES = { chromium: ['Desktop', 'Pixel 9', 'Galaxy Tab S9 landscape'], f
 const R = {}; let bad = 0;
 const b = await pw[name].launch({ headless: true, args: name === 'chromium' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : [] });
 
-for (const device of DEVICES) {
+for (const device of DEVICES.filter(d => !process.env.ONLY || d === process.env.ONLY)) {
   const desktop = device === 'Desktop', { defaultBrowserType, ...known } = pw.devices[device] || {}, r = R[device] = {}, tag = join(out, `${name}_${device.replace(/\W+/g, '_')}`);
   const ok = (k, v, note = '') => { r[k] = v ? note || true : false; if (!v) bad++; console.log(name, '|', device, '|', v ? 'ok  ' : 'FAIL', k, note); };
-  const step = async (k, f) => { try { await f(); } catch (e) { ok(k, false, e.message.split('\n')[0].slice(0, 200)); } };
+  const step = async (k, f) => { try { await f(); } catch (e) { ok(k, false, e.message.split('\n')[0].slice(0, 200)); console.log(e.message.split('\n').slice(1).join('\n').slice(0, 2500)); } };
   const c = await b.newContext(desktop ? { viewport: { width: 1440, height: 900 } } : pw.devices[device] ? known : { viewport: { width: 412, height: 915 }, hasTouch: true });
   const p = await c.newPage(), wrong = [], lost = []; p.on('pageerror', e => wrong.push(e.message)); p.on('response', q => q.status() >= 400 && lost.push(q.status() + ' ' + q.url()));
   const press = s => desktop ? p.click(s) : p.tap(s), shot = n => p.screenshot({ path: `${tag}_${n}.png` }), H = f => p.evaluate(f);

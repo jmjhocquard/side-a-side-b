@@ -34,7 +34,7 @@ Plans, sections and circulation drawings are in [`docs/v3/drawings`](docs/v3/dra
 
 - `scripts/check_plan.py` checks the drawing: clear widths, door swings, stairs, reach, sight lines, hand figures for the seven main members. Result: [`docs/v3/plan_check.json`](docs/v3/plan_check.json).
 - `scripts/walk_test.py` moves solid bodies of six sizes and a wheelchair through the finished model along 27 routes in steps of 4 cm, with all doors moving, the furniture as drawn, in use, and set for a concert. Nothing that stands in the way is left out. Result: [`docs/v3/walk_test.json`](docs/v3/walk_test.json).
-- `scripts/clash_check.py` looks for things that cut into each other, `scripts/verify_glb.py` opens the exported GLB again, `scripts/web/test.mjs` uses the web page in Chromium, Firefox and WebKit, `scripts/web/test_edges.mjs` checks what happens with lost files, lost graphics, an old browser, the keyboard, touch and small screens, and `scripts/web/test_devices.mjs` makes the whole visit on six phone and tablet screens and plays every film: picture, sound, jumping, end. Results for the public page: [`docs/v3/web_test.json`](docs/v3/web_test.json). Phones and tablets were simulated, not tested as real devices, and WebKit on Windows is not Safari on an iPhone.
+- `scripts/clash_check.py` looks for things that cut into each other, `scripts/verify_glb.py` opens the exported GLB again (all eleven GLB files also pass the [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) 2.0.0-dev.3.10 without an error or a warning; it does not look inside the parts packed with Meshopt or Draco), `scripts/web/test.mjs` uses the web page in Chromium, Firefox and WebKit, `scripts/web/test_edges.mjs` checks what happens with lost files, lost graphics, an old browser, the keyboard, touch and small screens, and `scripts/web/test_devices.mjs` makes the whole visit on six phone and tablet screens and plays every film: picture, sound, jumping, end. Results for the public page: [`docs/v3/web_test.json`](docs/v3/web_test.json). Phones and tablets were simulated, not tested as real devices, and WebKit on Windows is not Safari on an iPhone.
 
 **It is a design for a model, not a certified building.** No engineer or authority has checked it. The lift does not reach the loft. The stage has steps and no ramp. The sizes were compared with published planning figures; that is not proof that they meet a building code.
 
@@ -45,20 +45,20 @@ Plans, sections and circulation drawings are in [`docs/v3/drawings`](docs/v3/dra
 | `blender/side_a.blend` | The scene, with numbered collections and packed artwork |
 | `blender/side_a_walkthrough.blend`, `_showcase.blend`, `_doors.blend` | The same scene with the cameras of each film; not in the release, `scripts/make_*.py` makes each one from `side_a.blend` in a few minutes |
 | `renders/` | Every still camera by day, the house, the street and the rooms with daylight also by night (`*_night.png`) |
-| `animation/` | `showcase.mp4` (one minute, music), `walkthrough.mp4` (one walk through all floors), `loop.mp4` (9 s, seamless, silent), `loop_music.mp4`, `doors.mp4` |
+| `animation/` | `showcase.mp4` (one minute, music), `walkthrough.mp4` (one walk through all floors; still to be rendered, not in the release yet), `loop.mp4` (9 s, seamless, silent), `loop_music.mp4`, `doors.mp4` |
 | `exports/` | `side_a_side_b.glb` and a Draco-compressed copy, with one looping clip |
 | `site/` | The browser version, ready to be served as static files |
 | `docs/v3/` | Plans, sections, checks, reviews, sleeve list |
-| `audio/` | The music edits and the original recordings with their licence |
+| `audio/source/` | The original recordings with their licence; `scripts/make_audio.sh` cuts them for the films |
 | `scripts/` | Everything needed to make all of the above |
 
-`blender/`, `renders/`, `animation/` and `exports/` are too large for the repository. Their contents are attached to its [release](https://github.com/jmjhocquard/side-a-side-b/releases): the scene, both GLB files, the films, `stills.zip` with every picture in full size, and `print_sheets.zip`, which belongs in `blender/textures`.
+`blender/`, `renders/`, `animation/` and `exports/` are too large for the repository. Their contents are attached to its [release](https://github.com/jmjhocquard/side-a-side-b/releases): the scene, both GLB files, the films, `stills.zip` with every picture in full size, and `print_sheets.zip`, to be unpacked in `blender/` (it brings its own folder `textures`).
 
-Every folder of results carries the revision of the scene it was made from (`revision.txt`), and the scripts refuse to mix revisions.
+The folders with pictures, models and film frames carry the revision of the scene they were made from (`revision.txt`), and the scripts refuse to mix revisions. The page names it in its last line.
 
 ## Build it again
 
-Blender 5.3, ffmpeg, Inkscape and Python 3 are needed; for the browser version also Node 22 with `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions` and `meshoptimizer`.
+Blender 5.3, ffmpeg, Inkscape and Python 3 with NumPy are needed; for the browser version also Node 22 with `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions` and `meshoptimizer`.
 
 ```bash
 bash scripts/drawings.sh                                             # checks the plan and draws the sheets
@@ -75,7 +75,7 @@ node scripts/web/test_edges.mjs http://127.0.0.1:8123/ firefox       # or chromi
 node scripts/web/test_devices.mjs http://127.0.0.1:8123/ OUT firefox   # phones, tablets, films
 ```
 
-The covers are printed separately by `scripts/make_atlas.sh` (needs Chrome); the finished sheets are in `blender/textures`.
+The covers are printed separately by `scripts/make_atlas.sh` (needs Chrome); the finished sheets are in `print_sheets.zip`.
 
 `scripts/plan.py` holds every measurement. The drawings, the model, the walk test and the captions of the films all read it.
 
@@ -91,6 +91,6 @@ What the exports leave out: the procedural materials become plain colours in the
 
 ## Credits and licences
 
-House, furniture, covers, signs and films are original. All bands, labels, titles and events are invented. The photographs on the covers are renders of 3D scenes made for this project. Typefaces are used under the SIL Open Font License; each one lies with its licence in `assets/fonts`. three.js, meshoptimizer and glTF Transform are under the MIT licence.
+House, furniture, covers, signs and films are original. All bands, labels, titles and events are invented. The photographs on the covers are renders of 3D scenes made for this project. Typefaces are used under the SIL Open Font License; each one lies with its licence in `assets/fonts`, except Noto Sans CJK, which comes with Blender; its licence is there too. three.js, meshoptimizer and glTF Transform are under the MIT licence.
 
 The program code of the page is under the MIT licence; the building, the covers, the pictures and the files that make them are not free to reuse, see [LICENSE](LICENSE) and [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
