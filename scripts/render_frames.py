@@ -3,10 +3,12 @@
     blender -b blender/side_a_walkthrough.blend -P scripts/render_frames.py -- OUTDIR W H SAMPLES [START END [STEP]]
 
 OUTDIR/revision.txt holds the scene revision and settings; frames of another revision are never mixed in (they are reported, not deleted).
+Frames without that file are not taken either: nobody knows where they come from.
+DRY=1 only tells which frames are missing: nothing is written and the graphics card is not touched.
 A film scene with a property "shutter" gets motion blur over that part of a picture.
 CAMERA=name films with that camera instead of the shot markers. A camera with a property "spp" is rendered with that many samples.
 """
-import bpy, os, sys, time
+import bpy, glob, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from cycles_device import use_gpu
 from film import dress, curves
@@ -15,9 +17,10 @@ f0, f1, st = [int(v) for v in a[4:6]] + [int(a[6]) if len(a) > 6 else 1] if len(
 if os.environ.get("CAMERA"):
     for m in list(s.timeline_markers): s.timeline_markers.remove(m)
     s.camera = bpy.data.objects[os.environ["CAMERA"]]
-os.makedirs(out, exist_ok=True); stamp = f"{s.get('revision')} film {s.get('film', '-')} {s.name} {W}x{H} {spp} spp" + (f" shutter {s['shutter']:g}" if s.get("shutter") else ""); tag = os.path.join(out, "revision.txt")
+DRY = os.environ.get("DRY") == "1"; stamp = f"{s.get('revision')} film {s.get('film', '-')} {s.name} {W}x{H} {spp} spp" + (f" shutter {s['shutter']:g}" if s.get("shutter") else ""); tag = os.path.join(out, "revision.txt")
 if os.path.exists(tag) and open(tag).read().strip() != stamp: raise SystemExit(f"FRAMES in {out} belong to: {open(tag).read().strip()}; this scene is: {stamp}. Use another folder.")
-open(tag, "w").write(stamp); s.render.engine = "CYCLES"; print("DEVICE", use_gpu(s))
+if not os.path.exists(tag) and glob.glob(os.path.join(glob.escape(out), "f_*.jpg")): raise SystemExit(f"FRAMES in {out} have no revision.txt. Use another folder.")
+if not DRY: os.makedirs(out, exist_ok=True); open(tag, "w").write(stamp); s.render.engine = "CYCLES"; print("DEVICE", use_gpu(s))
 s.cycles.samples, s.cycles.use_animated_seed, s.render.use_persistent_data = spp, True, True
 s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage, s.render.image_settings.file_format = W, H, 100, "JPEG"      # quality 98: a third of the disk space of PNG, no visible loss at film bit rates
 s.render.image_settings.quality = 98
@@ -76,6 +79,7 @@ for f in todo:
     k = state(f)
     if runs and runs[-1][0] == k and runs[-1][2] == f - st: runs[-1][2] = f
     else: runs.append([k, f, f])
+if DRY: print("DRY", stamp, "|", len(todo), "of", len(range(f0, f1 + 1, st)), "frames missing, in", len(runs), "runs:", " ".join(f"{a_}-{b_}" for _k, a_, b_ in runs)); raise SystemExit(0)
 bpy.app.handlers.frame_change_post.append(before); bpy.app.handlers.render_write.append(after)
 for k, a_, b_ in runs:
     if k[-1] == "fade": night.animation_data.action, night.animation_data.action_slot = act, slot
