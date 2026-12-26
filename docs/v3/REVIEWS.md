@@ -343,7 +343,7 @@ An independent reviewer read the program of the page and tried it with a browser
 | C10 | A failure of the 3D view is not read out by a screen reader | it is, and the empty view is out of the way of the keyboard |
 | C11 | The wish to save data is ignored | the page asks before it loads the 26 MB of the model |
 
-Small things of the same review: a second finger no longer turns the view, the next record or picture is read out, the page without JavaScript shows no dead buttons, an open record holds the guided walk, and lost files of the ground or the cut surfaces are named.
+Small things of the same review: a second finger no longer turns the view, the next record or picture is read out, the page without JavaScript shows no dead buttons, an open record holds the guided walk, and lost files of the ground or the cut surfaces are named. Lighthouse gave the public page 100 of 100 for accessibility, good practice and search on a desktop and on a phone size, and still found one thing: the spoken names of the covers differed by one word from what stands under them, which hinders voice control. They are the same now.
 
 ## Round 16: the documents
 
